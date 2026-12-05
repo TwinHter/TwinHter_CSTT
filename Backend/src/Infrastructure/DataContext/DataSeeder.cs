@@ -14,15 +14,7 @@ public static class DataSeeder
         // 1. Đảm bảo database đã được tạo và áp dụng các migration
         context.Database.Migrate();
 
-        // 2. Seed User
-        if (!context.Users.Any())
-        {
-            var defaultUser = new User { Username = "default_user", Role = Core.Enums.UserRole.Admin, Password = "123456" };
-            context.Users.Add(defaultUser);
-            context.SaveChanges();
-        }
-
-        // 3. Seed Topics (Mở rộng)
+        // 2. Seed Topics (Mở rộng)
         if (!context.Topics.Any())
         {
             var topics = new List<Topic>
@@ -106,59 +98,61 @@ public static class DataSeeder
             context.SaveChanges();
         }
 
-        // 5. Seed Checklists (4 mẫu)
+        // 4. Seed Checklists (4 mẫu)
         if (!context.Checklists.Any())
         {
-            // Lấy User và Problem đã seed
-            var defaultUser = context.Users.First(u => u.Username == "default_user");
-            var problemToLink1 = context.Problems.First(p => p.Title == "Đảo ngược mảng");
-            var problemToLink2 = context.Problems.First(p => p.Title == "Kiểm tra chuỗi Palindrome");
-
-            var checklists = new List<Checklist>
+            var defaultUser = context.Users.FirstOrDefault(u => u.Username == "default_user");
+            if (defaultUser != null)
             {
-                // Item 1: Liên kết với ProblemId, không có Description
-                new Checklist
-                {
-                    UserId = defaultUser.Id,
-                    ProblemId = problemToLink1.Id, // Liên kết Problem
-                    Description = null, // Không có description
-                    Status = ChecklistStatus.NotCompleted,
-                    LastUpdated = DateTime.UtcNow
-                },
-                
-                // Item 2: Liên kết với ProblemId, không có Description, đã hoàn thành
-                new Checklist
-                {
-                    UserId = defaultUser.Id,
-                    ProblemId = problemToLink2.Id, // Liên kết Problem
-                    Description = null, // Không có description
-                    Status = ChecklistStatus.Completed,
-                    LastUpdated = DateTime.UtcNow.AddDays(-1) // Cập nhật hôm qua
-                },
+                var problemToLink1 = context.Problems.First(p => p.Title == "Đảo ngược mảng");
+                var problemToLink2 = context.Problems.First(p => p.Title == "Kiểm tra chuỗi Palindrome");
 
-                // Item 3: Raw text, không có ProblemId (ProblemId là null)
-                new Checklist
+                var checklists = new List<Checklist>
                 {
-                    UserId = defaultUser.Id,
-                    ProblemId = null, // <-- Giả định ProblemId là 'int?' (nullable)
-                    Description = "Đọc lại lý thuyết về Quy hoạch động", // Có description
-                    Status = ChecklistStatus.NotCompleted,
-                    LastUpdated = DateTime.UtcNow
-                },
+                    // Item 1: Liên kết với ProblemId, không có Description
+                    new Checklist
+                    {
+                        UserId = defaultUser.Id,
+                        ProblemId = problemToLink1.Id, // Liên kết Problem
+                        Description = null, // Không có description
+                        Status = ChecklistStatus.NotCompleted,
+                        LastUpdated = DateTime.UtcNow
+                    },
+                    
+                    // Item 2: Liên kết với ProblemId, không có Description, đã hoàn thành
+                    new Checklist
+                    {
+                        UserId = defaultUser.Id,
+                        ProblemId = problemToLink2.Id, // Liên kết Problem
+                        Description = null, // Không có description
+                        Status = ChecklistStatus.Completed,
+                        LastUpdated = DateTime.UtcNow.AddDays(-1) // Cập nhật hôm qua
+                    },
 
-                // Item 4: Raw text, không có ProblemId, đã hoàn thành
-                new Checklist
-                {
-                    UserId = defaultUser.Id,
-                    ProblemId = null, // <-- Giả định ProblemId là 'int?' (nullable)
-                    Description = "Làm 5 bài tập về Sắp xếp trên LeetCode", // Có description
-                    Status = ChecklistStatus.Completed,
-                    LastUpdated = DateTime.UtcNow.AddHours(-5) // Cập nhật 5h trước
-                }
-            };
+                    // Item 3: Raw text, không có ProblemId (ProblemId là null)
+                    new Checklist
+                    {
+                        UserId = defaultUser.Id,
+                        ProblemId = null, // <-- Giả định ProblemId là 'int?' (nullable)
+                        Description = "Đọc lại lý thuyết về Quy hoạch động", // Có description
+                        Status = ChecklistStatus.NotCompleted,
+                        LastUpdated = DateTime.UtcNow
+                    },
 
-            context.Checklists.AddRange(checklists);
-            context.SaveChanges();
+                    // Item 4: Raw text, không có ProblemId, đã hoàn thành
+                    new Checklist
+                    {
+                        UserId = defaultUser.Id,
+                        ProblemId = null, // <-- Giả định ProblemId là 'int?' (nullable)
+                        Description = "Làm 5 bài tập về Sắp xếp trên LeetCode", // Có description
+                        Status = ChecklistStatus.Completed,
+                        LastUpdated = DateTime.UtcNow.AddHours(-5) // Cập nhật 5h trước
+                    }
+                };
+
+                context.Checklists.AddRange(checklists);
+                context.SaveChanges();
+            }
         }
     }
 }
