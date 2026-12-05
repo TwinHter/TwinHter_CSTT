@@ -74,3 +74,4 @@ Thumbs.db
 **/appsettings.*.json
 !**/appsettings.example.json
 TODO.md
+docs-local/

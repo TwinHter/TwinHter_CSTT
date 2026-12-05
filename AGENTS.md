@@ -6,11 +6,11 @@ Reply to the user in concise Vietnamese. Keep rules, prompts, and configs in con
 
 | Path | Area | Stack / Entry | CI Workflow |
 | --- | --- | --- | --- |
-| `Frontend/` | Web UI | React 19, TS, Vite 7, Tailwind 3, Radix UI, TanStack Query (`src/main.tsx`, `src/App.tsx`, `components/`, `hooks/`, `lib/`) | `TBD` |
-| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `Dockerfile`, `compose.yaml`) | `TBD` |
-| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `Dockerfile`, `compose.yaml`) | `TBD` |
-| `compose.yaml` | Local Stack | Docker Compose `include` (`infra/`, `python-service/`, `Backend/`) | `TBD` |
-| `infra/` | Local DBs / IaC | PostgreSQL 15.12 Alpine (`infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml`); AWS IaC `TBD` | `TBD` |
+| `Frontend/` | Web UI | React 19, TS, Vite 7, Tailwind 3, Radix UI, TanStack Query (`src/main.tsx`, `src/App.tsx`, `components/`, `hooks/`, `lib/`) | `.github/workflows/ci.yml` |
+| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml` |
+| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml` |
+| `compose.yaml` | Local Stack | Docker Compose `include` (`infra/`, `python-service/`, `Backend/`) | `.github/workflows/ci.yml` |
+| `infra/` | Local DBs / IaC | PostgreSQL 15.12 Alpine (`infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml`); AWS IaC `TBD` | `.github/workflows/ci.yml` |
 
 ## Ops & Log Map (No Secrets)
 

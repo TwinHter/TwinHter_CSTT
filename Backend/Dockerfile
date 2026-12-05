@@ -1,13 +1,12 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0.203-bookworm-slim AS build
 WORKDIR /src
 
-COPY Backend.sln .
 COPY src/Core/Core.csproj src/Core/
 COPY src/Application/Application.csproj src/Application/
 COPY src/Infrastructure/Infrastructure.csproj src/Infrastructure/
 COPY src/Api/Api.csproj src/Api/
 
-RUN dotnet restore Backend.sln
+RUN dotnet restore src/Api/Api.csproj
 
 COPY src/ src/
 RUN dotnet publish src/Api/Api.csproj -c Release -o /app/publish --no-restore
