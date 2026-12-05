@@ -7,19 +7,19 @@ Reply to the user in concise Vietnamese. Keep rules, prompts, and configs in con
 | Path | Area | Stack / Entry | CI Workflow |
 | --- | --- | --- | --- |
 | `Frontend/` | Web UI | React 19, TS, Vite 7, Tailwind 3, Radix UI, TanStack Query (`src/main.tsx`, `src/App.tsx`, `components/`, `hooks/`, `lib/`) | `TBD` |
-| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `src/{Core,Application,Infrastructure,PythonScripts}`) | `TBD` |
-| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `src/services/`, `src/db/`, `prompts/`) | `TBD` |
-| `docker-compose.yml` | Local DBs | PostgreSQL 15 Alpine (`app-db`, `ai-db`) | `TBD` |
-| `infra/` | AWS / IaC | `TBD` | `TBD` |
+| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `Dockerfile`, `compose.yaml`) | `TBD` |
+| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `Dockerfile`, `compose.yaml`) | `TBD` |
+| `compose.yaml` | Local Stack | Docker Compose `include` (`infra/`, `python-service/`, `Backend/`) | `TBD` |
+| `infra/` | Local DBs / IaC | PostgreSQL 15.12 Alpine (`infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml`); AWS IaC `TBD` | `TBD` |
 
 ## Ops & Log Map (No Secrets)
 
 | Service / Component | IaC / Deploy Config | Log Source / CloudWatch Group Prefix | Key Metric / Alarm |
 | --- | --- | --- | --- |
 | `Frontend` | `TBD` | `TBD` | `TBD` |
-| `Backend` (.NET API) | `TBD` | `TBD` | `TBD` |
-| `python-service` (FastAPI) | `TBD` | `TBD` | `TBD` |
-| `app-db` / `ai-db` (Postgres) | `docker-compose.yml` (local); prod `TBD` | Local `docker logs cstt_app_db` / `cstt_ai_db`; prod `TBD` | `TBD` |
+| `Backend` (.NET API) | `Backend/Dockerfile`, `Backend/compose.yaml` (local); prod `TBD` | Local `docker compose -f Backend/compose.yaml logs`; prod `TBD` | `TBD` |
+| `python-service` (FastAPI) | `python-service/Dockerfile`, `python-service/compose.yaml` (local); prod `TBD` | Local `docker compose -f python-service/compose.yaml logs`; prod `TBD` | `TBD` |
+| `app-db` / `ai-db` (Postgres) | `infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml` (local); prod `TBD` | Local `docker compose -f infra/app-db/compose.yaml logs`, `docker compose -f infra/ai-db/compose.yaml logs`; prod `TBD` | `TBD` |
 
 > Never store credentials, tokens, API keys, or sensitive account/resource IDs in this file.
 

@@ -1,0 +1,5 @@
+include:
+  - infra/app-db/compose.yaml
+  - infra/ai-db/compose.yaml
+  - python-service/compose.yaml
+  - Backend/compose.yaml

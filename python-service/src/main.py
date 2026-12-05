@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from config import settings
 from db.db import create_db_and_tables, seed_data, engine
 from routes import router as ai_router
 from sqlalchemy.orm import sessionmaker
@@ -48,7 +49,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_allowed_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -60,9 +61,8 @@ app.include_router(ai_router, prefix="/api", tags=["Solver"])
 @app.get("/")
 async def root():
     return {
-        "status": "online", 
-        "service": "CSTT Solver API",
-        "env": "development"
+        "status": "OK", 
+        "service": "CSTT Solver API"
     }
 
 @app.get("/health")

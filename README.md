@@ -32,81 +32,108 @@ Note: For more details, see [Slide](./docs/CSTT.pdf)
 
 ## **🚀 Setup & Installation**
 
-### **Step 1: Start Infrastructure (Databases)**
+### **Option A: Run with Docker Compose (Recommended)**
 
-We use Docker Compose to spin up two isolated PostgreSQL instances (one for the Core App, one for the AI Knowledge Base) (you must install [Docker Desktop](https://www.docker.com/products/docker-desktop/) first).
-
-```bash
-docker-compose up -d
-```
-
-### **Step 2: Setup AI Service (Python)**
-
-This service is responsible for the AI logic (Syntax Checker & Task Solver).
-
-**1\. Create & Activate Virtual Environment**
+**1. Configure environment variables**
 
 ```bash
-cd python-service
-python -m venv venv
-source venv/bin/activate \# Windows: venv\\Scripts\\activate
+cp infra/app-db/.env.example infra/app-db/.env
+cp infra/ai-db/.env.example infra/ai-db/.env
+cp Backend/.env.example Backend/.env
+cp python-service/.env.example python-service/.env
+cp Frontend/.env.example Frontend/.env
 ```
 
-**2\. Install Dependencies**
+Update each `.env` file with your local credentials (`APP_DB_PASSWORD`, `AI_DB_PASSWORD` / `DB_PASSWORD`, `LLM_API_KEY`, `LLM_MODEL`, and optionally `DATA_DIR`, `VITE_API_BASE_URL`, or port overrides). Each database stack bind-mounts PostgreSQL data under `${DATA_DIR}/<db>/pgdata` (default `../../docker-data`; relative paths resolve from `infra/<db>/`, so use an absolute path like `/srv/twinlearn/data` on servers).
+
+**2. Create the shared Docker network**
 
 ```bash
-pip install -r requirements.txt
+docker network create twinlearn-net
 ```
 
-**3\. Environment Configuration**
-
-Create a .env file in the python-service root directory with the following content:
-
-```python
-LLM_API_KEY=your_api_key_here
-LLM_MODEL=openrouter/aurora-alpha
-
-DB_HOST=localhost
-DB_PORT=5433
-DB_NAME=ai_kb_db
-DB_USER=ai_user
-DB_PASSWORD=ai_pass
-
-LOG_LEVEL=INFO
-```
-
-**4\. Run Service**
+**3. Start all Dockerized services (Databases + AI Service + Core Backend)**
 
 ```bash
-cd src
-
-python -m uvicorn main:app --reload
+docker compose up -d --build
 ```
 
-_Note: The service will automatically seed the Knowledge Base database on startup._
-
-### **Step 3: Setup Core Backend (.NET)**
-
-This service acts as the main gateway and manages user data (History, Checklists, Problems).
+**Or run individual stacks separately** *(each stack reads its own `.env` automatically)*:
 
 ```bash
-cd backend/src/Api
+# App DB only
+docker compose -f infra/app-db/compose.yaml up -d
 
-dotnet restore
-dotnet run
+# AI DB only
+docker compose -f infra/ai-db/compose.yaml up -d
+
+# AI Service only
+docker compose -f python-service/compose.yaml up -d --build
+
+# Core Backend only
+docker compose -f Backend/compose.yaml up -d --build
 ```
 
-_The server will start on http://localhost:5058 (or your configured port)._
+**4. Run Frontend (React)**
 
-### **Step 4: Setup Frontend (React)**
+Ensure `Frontend/.env` is created (see Step 1), then:
 
 ```bash
-cd frontend
-
+cd Frontend
 npm install
 npm run dev
 ```
 
-🚀 **Access the application at:** http://localhost:5173 (or your configured port)
+---
+
+### **Option B: Run Services Locally (Without App Containers)**
+
+**1. Start Databases via Docker**
+
+Ensure `infra/app-db/.env`, `infra/ai-db/.env`, and `twinlearn-net` are created (see Option A), then start only the database stacks:
+
+```bash
+docker compose -f infra/app-db/compose.yaml up -d
+docker compose -f infra/ai-db/compose.yaml up -d
+```
+
+**2. Run AI Service (Python)**
+
+```bash
+cd python-service
+python -m venv venv
+source venv/bin/activate # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Copy `python-service/.env.example` to `python-service/.env`, set `DB_HOST=127.0.0.1` and `DB_PORT=5433`, and fill in `DB_PASSWORD`, `LLM_API_KEY`, `LLM_MODEL` (along with `APP_ENV`, `DB_NAME`, `DB_USER`, `LLM_BASE_URL`, and `CORS_ALLOWED_ORIGINS`), then run:
+
+```bash
+cd src
+python -m uvicorn main:app --reload
+```
+
+**3. Run Core Backend (.NET)**
+
+`Backend/src/Api/appsettings.json` and `Backend/src/Api/appsettings.*.json` are gitignored. Configure your local settings (`ConnectionStrings:DefaultConnection` and `Cors:AllowedOrigins`) using either:
+
+- **Copy `Backend/src/Api/appsettings.example.json` to `Backend/src/Api/appsettings.Development.json`** (gitignored) and update your database password and CORS origins.
+- **Or `dotnet user-secrets`**:
+  ```bash
+  cd Backend/src/Api
+  dotnet user-secrets init
+  dotnet user-secrets set "ConnectionStrings:DefaultConnection" "host=localhost;port=5432;database=cstt_db;username=twinhter;password=your_password;"
+  dotnet user-secrets set "Cors:AllowedOrigins" "http://localhost:5173,http://127.0.0.1:5173"
+  ```
+
+Then start the API:
+
+```bash
+cd Backend/src/Api
+dotnet restore
+dotnet run
+```
+
+_The Backend starts on http://localhost:5058 and the Frontend on http://localhost:5173 (or your configured ports)._
 
 _This project serves as a showcase for Education and Portfolio purpose._
