@@ -77,11 +77,21 @@ if (app.Environment.IsDevelopment())
         catch (Exception ex)
         {
             logger.LogError(ex, "Lỗi khi chạy migrate hoặc seed database.");
+            throw;
         }
     }
 }
 
-app.UseHttpsRedirection();
+var isHttpOnlyContainer =
+    string.Equals(Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"), "true", StringComparison.OrdinalIgnoreCase) &&
+    string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ASPNETCORE_HTTPS_PORTS"));
+
+if (!isHttpOnlyContainer)
+{
+    app.UseHttpsRedirection();
+}
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapControllers();
 

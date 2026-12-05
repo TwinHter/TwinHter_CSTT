@@ -49,7 +49,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -64,3 +64,7 @@ async def root():
         "service": "CSTT Solver API",
         "env": "development"
     }
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}

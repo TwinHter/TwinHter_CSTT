@@ -26,9 +26,8 @@ async def call_llm(system_prompt: str, user_prompt: str, context: str | None = N
 
 async def llm_check_syntax(prompt: str, context: str | None) -> LlmResponse:
     # Logic gọi API thực tế sẽ ở đây (thường là async)
-    try: 
-        start_time = time.perf_counter()
-        
+    start_time = time.perf_counter()
+    try:
         system_prompt = settings.syntax_check_prompt
         result = await call_llm(system_prompt, prompt, context)
         processing_time = (time.perf_counter() - start_time) * 1000
@@ -46,6 +45,7 @@ async def llm_check_syntax(prompt: str, context: str | None) -> LlmResponse:
             ai_model=settings.llm_model
         )
     except Exception as e:
+        processing_time = (time.perf_counter() - start_time) * 1000
         return LlmResponse(
             error=f"Error: {str(e)}",
             processing_time_ms=processing_time,
@@ -53,8 +53,8 @@ async def llm_check_syntax(prompt: str, context: str | None) -> LlmResponse:
         )
 
 async def llm_task_solver(prompt: str, context: str | None) -> LlmResponse:
+    start_time = time.perf_counter()
     try:
-        start_time = time.perf_counter()
         system_prompt = settings.task_solver_prompt
         result = await call_llm(system_prompt, prompt, context)
         processing_time = (time.perf_counter() - start_time) * 1000
@@ -72,6 +72,7 @@ async def llm_task_solver(prompt: str, context: str | None) -> LlmResponse:
             ai_model=settings.llm_model
         )
     except Exception as e:
+        processing_time = (time.perf_counter() - start_time) * 1000
         return LlmResponse(
             error=f"Error: {str(e)}",
             processing_time_ms=processing_time,
