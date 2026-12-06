@@ -10,11 +10,6 @@ services:
     env_file:
       - path: .env
         required: false
-    environment:
-      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
-      ConnectionStrings__DefaultConnection: "host=${APP_DB_HOST:-app-db};port=5432;database=${APP_DB_NAME:-cstt_db};username=${APP_DB_USER:-twinhter};password=${APP_DB_PASSWORD:?APP_DB_PASSWORD is required};"
-      ExternalServices__AiUrl: ${EXTERNAL_AI_URL:?EXTERNAL_AI_URL is required}
-      Cors__AllowedOrigins: ${CORS_ALLOWED_ORIGINS:?CORS_ALLOWED_ORIGINS is required}
     networks:
       - twinlearn-net
 

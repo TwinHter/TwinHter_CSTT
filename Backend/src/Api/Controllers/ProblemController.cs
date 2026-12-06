@@ -1,5 +1,6 @@
 using Application.DTOs;
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -10,6 +11,7 @@ public class ProblemController(ProblemService problemService) : ControllerBase
 {
     // GET /api/problems/5
     [HttpGet("{id}")]
+    [AllowAnonymous]
     public async Task<IActionResult> GetProblemById(int id)
     {
         var problemDto = await problemService.GetProblemByIdAsync(id);
@@ -20,6 +22,7 @@ public class ProblemController(ProblemService problemService) : ControllerBase
     }
     //GET /api/problems?topicId=1&minDiff=2&maxDiff=5&title=abc&source=LeetCode
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> GetProblems([FromQuery] ProblemFilterDto filter)
     {
         var problems = await problemService.GetFilteredProblemsAsync(filter);
@@ -28,6 +31,7 @@ public class ProblemController(ProblemService problemService) : ControllerBase
     }
     // POST /api/problems
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> CreateProblem([FromBody] CreateProblemDto createDto)
     {
         var newProblemDto = await problemService.CreateProblemAsync(createDto);
@@ -35,6 +39,7 @@ public class ProblemController(ProblemService problemService) : ControllerBase
     }
     // PUT /api/problems/5
     [HttpPut("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateProblem(int id, [FromBody] UpdateProblemDto updateDto)
     {
         var updatedProblemDto = await problemService.UpdateProblemAsync(id, updateDto);
@@ -44,6 +49,7 @@ public class ProblemController(ProblemService problemService) : ControllerBase
     }
     // DELETE /api/problems/5
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteProblem(int id)
     {
         var result = await problemService.DeleteProblemAsync(id);

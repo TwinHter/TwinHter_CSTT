@@ -7,51 +7,36 @@ namespace Application.Services;
 
 public class HistoryService(IUnitOfWork unitOfWork, IMapper mapper)
 {
-    private int? _defaultUserId;
-
-    public async Task<int> GetDefaultUserIdAsync()
+    public async Task<IEnumerable<SearchHistoryDto>> GetSearchHistoriesAsync(int userId, int limit = 20)
     {
-        if (_defaultUserId.HasValue)
-            return _defaultUserId.Value;
-
-        var user = await unitOfWork.Users.GetByUsernameAsync("default_user");
-        if (user == null)
-            throw new Exception("User mặc định không tồn tại!");
-
-        _defaultUserId = user.Id;
-        return user.Id;
-    }
-
-    public async Task<IEnumerable<SearchHistoryDto>> GetSearchHistoriesAsync()
-    {
-        var userId = await GetDefaultUserIdAsync();
-        var historyEntities = await unitOfWork.SearchHistories.GetSearchHistoriesByUserIdAsync(userId);
-
+        var historyEntities = await unitOfWork.SearchHistories.GetSearchHistoriesByUserIdAsync(userId, limit);
         return mapper.Map<IEnumerable<SearchHistoryDto>>(historyEntities);
     }
 
-    public async Task<bool> DeleteSearchHistoryAsync(int historyId)
+    public async Task<bool> DeleteSearchHistoryAsync(int userId, int historyId)
     {
         var historyEntity = await unitOfWork.SearchHistories.GetByIdAsync(historyId);
-        if (historyEntity == null) return false;
+        if (historyEntity == null || historyEntity.UserId != userId)
+            return false;
 
         await unitOfWork.SearchHistories.DeleteAsync(historyEntity);
         await unitOfWork.SaveChangesAsync();
         return true;
     }
 
-    public async Task<SearchHistoryDto> CreateSearchHistoryAsync(CreateSearchHistoryDto createDto)
+    public async Task<SearchHistoryDto> CreateSearchHistoryAsync(int userId, CreateSearchHistoryDto createDto)
     {
-        var userId = await GetDefaultUserIdAsync();
-
+        var now = DateTime.UtcNow;
         var historyEntity = mapper.Map<SearchHistory>(createDto);
         historyEntity.UserId = userId;
-        historyEntity.SearchDate = DateTime.UtcNow;
+        historyEntity.SearchDate = now;
+        historyEntity.CreatedAt = now;
+        historyEntity.UpdatedAt = now;
 
         await unitOfWork.SearchHistories.AddAsync(historyEntity);
         await unitOfWork.SaveChangesAsync();
-        var newHistoryEntity = await unitOfWork.SearchHistories.GetByIdAsync(historyEntity.Id);
 
-        return mapper.Map<SearchHistoryDto>(newHistoryEntity);
+        var newHistoryEntity = await unitOfWork.SearchHistories.GetByIdAsync(historyEntity.Id);
+        return mapper.Map<SearchHistoryDto>(newHistoryEntity ?? historyEntity);
     }
 }

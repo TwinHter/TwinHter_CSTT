@@ -1,9 +1,12 @@
+using Api.Extensions;
 using Application.DTOs;
 using Application.Services;
 using Core.Constants;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
+[Authorize]
 [Route("api/[controller]")] // URL: /api/ai
 public class AiController(AiService aiService, HistoryService historyService) : ControllerBase
 {
@@ -11,9 +14,10 @@ public class AiController(AiService aiService, HistoryService historyService) : 
     [HttpPost("gemini")]
     public async Task<IActionResult> GenerateGemini([FromBody] GeminiRequestDto requestDto)
     {
+        var userId = User.GetUserId();
         var responseDto = await aiService.GetGeminiResponseAsync(requestDto);
 
-        await historyService.CreateSearchHistoryAsync(new CreateSearchHistoryDto
+        await historyService.CreateSearchHistoryAsync(userId, new CreateSearchHistoryDto
         {
             UserInput = requestDto.Prompt,
             EngineResponse = responseDto.Response ?? string.Empty,
@@ -34,8 +38,9 @@ public class AiController(AiService aiService, HistoryService historyService) : 
     [HttpPost("kb-fix-bug")]
     public async Task<IActionResult> KbFixBugInCode([FromBody] KbFixBugRequestDto requestDto)
     {
+        var userId = User.GetUserId();
         var responseDto = await aiService.KbFixBugInCodeAsync(requestDto);
-        await historyService.CreateSearchHistoryAsync(new CreateSearchHistoryDto
+        await historyService.CreateSearchHistoryAsync(userId, new CreateSearchHistoryDto
         {
             UserInput = requestDto.SourceCode,
             EngineResponse = responseDto.AnalysisResult ?? responseDto.Error ?? string.Empty,
@@ -51,8 +56,9 @@ public class AiController(AiService aiService, HistoryService historyService) : 
     [HttpPost("kb-solver")]
     public async Task<IActionResult> KbSolveProblem([FromBody] KbSolverRequestDto requestDto)
     {
+        var userId = User.GetUserId();
         var responseDto = await aiService.KbSolveProblemAsync(requestDto);
-        await historyService.CreateSearchHistoryAsync(new CreateSearchHistoryDto
+        await historyService.CreateSearchHistoryAsync(userId, new CreateSearchHistoryDto
         {
             UserInput = System.Text.Json.JsonSerializer.Serialize(requestDto),
             EngineResponse = responseDto.AnalysisResult,

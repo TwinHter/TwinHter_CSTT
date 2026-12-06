@@ -1,8 +1,10 @@
 using Application.DTOs;
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
+[AllowAnonymous]
 [Route("api/[controller]")] // URL: /api/metadata
 public class MetadataController(MetadataService metadataService) : ControllerBase
 {

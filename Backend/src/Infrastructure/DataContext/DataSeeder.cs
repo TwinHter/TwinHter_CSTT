@@ -11,10 +11,7 @@ public static class DataSeeder
 {
     public static void Seed(AppDbContext context)
     {
-        // 1. Đảm bảo database đã được tạo và áp dụng các migration
-        context.Database.Migrate();
-
-        // 2. Seed Topics (Mở rộng)
+        // 1. Seed Topics (Mở rộng)
         if (!context.Topics.Any())
         {
             var topics = new List<Topic>

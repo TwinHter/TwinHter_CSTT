@@ -1,60 +1,34 @@
+using Application.Constants;
 using Application.DTOs;
+using Application.Exceptions;
 using AutoMapper;
 using Core.Enums;
 using Application.Interfaces;
 using Core.Models;
 
-
 namespace Application.Services;
 
 public class ChecklistService(IUnitOfWork unitOfWork, IMapper mapper)
 {
-    private int? _defaultUserId; // Biến tạm để lưu UserId
-
-    private async Task<int> GetDefaultUserIdAsync()
+    public async Task<IEnumerable<ChecklistDto>> GetChecklistAsync(int userId)
     {
-        // Chỉ tìm 1 lần cho mỗi request
-        if (_defaultUserId.HasValue)
-            return _defaultUserId.Value;
-
-        var user = await unitOfWork.Users.GetByUsernameAsync("default_user");
-        if (user == null)
-            throw new Exception("User mặc định không tồn tại!");
-
-        _defaultUserId = user.Id;
-        return user.Id;
-    }
-
-    public async Task<IEnumerable<ChecklistDto>> GetChecklistAsync()
-    {
-        // 1. Lấy UserId
-        var userId = await GetDefaultUserIdAsync();
-
         var checklistEntities = await unitOfWork.Checklists.GetChecklistsByUserIdAsync(userId);
-
         return mapper.Map<IEnumerable<ChecklistDto>>(checklistEntities);
     }
 
-    public async Task<ChecklistDto> CreateChecklistAsync(CreateChecklistDto createDto)
+    public async Task<ChecklistDto> CreateChecklistAsync(int userId, CreateChecklistDto createDto)
     {
-        var userId = await GetDefaultUserIdAsync();
-
         if (createDto.ProblemId.HasValue)
         {
-            // Thêm .Value ở đây
             var problemExists = await unitOfWork.Problems.GetByIdAsync(createDto.ProblemId.Value);
-
             if (problemExists == null)
-                throw new Exception("Problem không tồn tại.");
+                throw new KeyNotFoundException(ErrorCodes.ProblemNotFound);
 
-            // Thêm .Value ở đây
-            var existingItem = await unitOfWork.Checklists.GetChecklistByProblemIdAsync(userId, createDto.ProblemId.Value);
-
+            var existingItem = await unitOfWork.Checklists.GetChecklistByProblemIdAsync(createDto.ProblemId.Value, userId);
             if (existingItem != null)
-                throw new Exception("Đã có trong checklist.");
+                throw new ConflictException(ErrorCodes.ChecklistDuplicateProblem);
         }
 
-        // Dùng Mapper để map các trường chung
         var checklistEntity = mapper.Map<Checklist>(createDto);
         checklistEntity.UserId = userId;
         checklistEntity.LastUpdated = DateTime.UtcNow;
@@ -62,18 +36,16 @@ public class ChecklistService(IUnitOfWork unitOfWork, IMapper mapper)
 
         await unitOfWork.Checklists.AddAsync(checklistEntity);
         await unitOfWork.SaveChangesAsync();
-        return await GetChecklistByIdAsync(checklistEntity.Id);
+
+        var created = await GetChecklistByIdAsync(userId, checklistEntity.Id);
+        return created ?? mapper.Map<ChecklistDto>(checklistEntity);
     }
 
-    public async Task<ChecklistDto> UpdateChecklistAsync(int id, UpdateChecklistDto updateDto)
+    public async Task<ChecklistDto?> UpdateChecklistAsync(int userId, int id, UpdateChecklistDto updateDto)
     {
-        var userId = await GetDefaultUserIdAsync();
         var checklistEntity = await unitOfWork.Checklists.GetByIdAsync(id);
-
-        if (checklistEntity == null)
-            throw new Exception("Checklist không tồn tại.");
-        if (checklistEntity.UserId != userId)
-            throw new Exception("Không có quyền.");
+        if (checklistEntity == null || checklistEntity.UserId != userId)
+            return null;
 
         if (updateDto.Description != null)
         {
@@ -81,24 +53,26 @@ public class ChecklistService(IUnitOfWork unitOfWork, IMapper mapper)
         }
         checklistEntity.Status = updateDto.Status;
         checklistEntity.LastUpdated = DateTime.UtcNow;
-        await unitOfWork.Checklists.UpdateAsync(checklistEntity);
 
+        await unitOfWork.Checklists.UpdateAsync(checklistEntity);
         await unitOfWork.SaveChangesAsync();
 
         return mapper.Map<ChecklistDto>(checklistEntity);
     }
 
-    public async Task<ChecklistDto> GetChecklistByIdAsync(int id)
+    public async Task<ChecklistDto?> GetChecklistByIdAsync(int userId, int id)
     {
         var entity = await unitOfWork.Checklists.GetByIdWithProblemAsync(id);
+        if (entity == null || entity.UserId != userId)
+            return null;
+
         return mapper.Map<ChecklistDto>(entity);
     }
 
-    public async Task<bool> DeleteChecklistAsync(int id)
+    public async Task<bool> DeleteChecklistAsync(int userId, int id)
     {
         var checklistEntity = await unitOfWork.Checklists.GetByIdAsync(id);
-
-        if (checklistEntity == null)
+        if (checklistEntity == null || checklistEntity.UserId != userId)
             return false;
 
         await unitOfWork.Checklists.DeleteAsync(checklistEntity);
@@ -106,9 +80,8 @@ public class ChecklistService(IUnitOfWork unitOfWork, IMapper mapper)
         return true;
     }
 
-    public async Task<IEnumerable<ChecklistDto>> GetChecklistsByStatus(ChecklistStatus status)
+    public async Task<IEnumerable<ChecklistDto>> GetChecklistsByStatus(int userId, ChecklistStatus status)
     {
-        var userId = await GetDefaultUserIdAsync();
         var checklistEntities = await unitOfWork.Checklists.GetChecklistsByStatusAsync(status, userId);
         return mapper.Map<IEnumerable<ChecklistDto>>(checklistEntities);
     }
