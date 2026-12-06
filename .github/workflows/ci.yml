@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -63,22 +63,30 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
       python: ${{ steps.filter.outputs.python }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
       - name: Filter changed paths
         id: filter
-        uses: dorny/paths-filter@v3.0.2
-        with:
-          filters: |
-            frontend:
-              - 'Frontend/**'
-              - '.github/workflows/ci.yml'
-            backend:
-              - 'Backend/**'
-              - '.github/workflows/ci.yml'
-              - '.github/scripts/**'
-            python:
-              - 'python-service/**'
-              - '.github/workflows/ci.yml'
-              - '.github/scripts/**'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only "${BASE_SHA}...${HEAD_SHA}")"
+          echo "Changed files:"
+          echo "${changed}"
+
+          has_match() {
+            echo "${changed}" | grep -Eq "$1" && echo "true" || echo "false"
+          }
+
+          {
+            echo "frontend=$(has_match '^(Frontend/|\.github/workflows/ci\.yml$)')"
+            echo "backend=$(has_match '^(Backend/|\.github/workflows/ci\.yml$|\.github/scripts/)')"
+            echo "python=$(has_match '^(python-service/|\.github/workflows/ci\.yml$|\.github/scripts/)')"
+          } >> "${GITHUB_OUTPUT}"
 
   frontend-ci:
     name: Frontend CI
@@ -89,9 +97,9 @@ jobs:
       run:
         working-directory: Frontend
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4.2.0
+      - uses: actions/setup-node@v5
         with:
           node-version: '22.14.0'
           cache: npm
@@ -112,9 +120,9 @@ jobs:
       run:
         working-directory: Backend
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4.3.1
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '9.0.x'
 
@@ -137,7 +145,7 @@ jobs:
       run:
         working-directory: python-service
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v5.4.0
         with:
@@ -157,7 +165,7 @@ jobs:
     needs: [security-scan, detect-changes]
     if: needs.detect-changes.outputs.backend == 'true' || needs.detect-changes.outputs.python == 'true'
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v5
 
       - name: Build Backend image
         if: needs.detect-changes.outputs.backend == 'true'

@@ -108,6 +108,7 @@ def main() -> int:
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as fh:
             fh.write(output)
+        print("Trivy report written to GitHub Actions Step Summary. Check the Summary tab for details.")
     else:
         print(output)
     return 0
