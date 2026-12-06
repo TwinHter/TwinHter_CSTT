@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 
 import { useSolverData } from "../../hooks/useMetadata";
 import { useKbSolver } from "../../hooks/useAiHelper";
-import { Step } from "../../lib/types";
+import type { Step } from "../../lib/types";
 
 import KbSolverHeader from "./KbSolverHeader";
 import SolverModeGuide from "./SolverModeGuide";

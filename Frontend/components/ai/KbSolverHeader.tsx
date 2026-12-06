@@ -2,7 +2,7 @@
 
 import { BookOpen, CheckCircle2, Tag, X } from "lucide-react";
 import { Card } from "../ui/card";
-import { SolverData } from "../../lib/types";
+import type { SolverData } from "../../lib/types";
 
 interface KbSolverHeaderProps {
     kbData: SolverData | undefined;

@@ -4,13 +4,12 @@ import {
     Play,
     Loader2,
     CheckCircle2,
-    XCircle,
     BookOpen,
     AlertTriangle,
 } from "lucide-react";
 import { Button } from "../ui/button";
-import { ParsedSolverAnalysis } from "../../lib/ai-types";
-import { SolverData } from "../../lib/types";
+import type { ParsedSolverAnalysis } from "../../lib/ai-types";
+import type { SolverData } from "../../lib/types";
 
 interface SolverModeGuideProps {
     selectedProblemId: string;

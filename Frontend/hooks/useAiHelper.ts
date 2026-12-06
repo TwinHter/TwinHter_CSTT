@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import apiClient from "../lib/axios-client";
-import {
+import type {
     GeminiRequest,
     GeminiResponse,
     KbFixBugRequest,
@@ -79,7 +79,7 @@ export function useKbSolver() {
                     if (Array.isArray(parsed)) {
                         steps = parsed;
                     }
-                } catch (error) {}
+                } catch { /* ignore invalid JSON */ }
                 console.log("Parsed Steps:", steps);
 
                 return {
@@ -90,7 +90,7 @@ export function useKbSolver() {
                     steps,
                     error: data.error,
                 } as ParsedSolverAnalysis;
-            } catch (error) {
+            } catch {
                 return {
                     status: "SystemFailed",
                     type: payload.type,

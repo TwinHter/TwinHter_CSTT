@@ -79,7 +79,14 @@ export default function ChecklistPage() {
                         ].map((f) => (
                             <button
                                 key={f.mode}
-                                onClick={() => setFilterMode(f.mode as any)}
+                                onClick={() =>
+                                    setFilterMode(
+                                        f.mode as
+                                            | "all"
+                                            | "completed"
+                                            | "incomplete",
+                                    )
+                                }
                                 className={`px-4 py-2 rounded-lg font-medium text-sm transition-all border ${
                                     filterMode === f.mode
                                         ? "bg-blue-600 text-white border-blue-600 shadow-md"

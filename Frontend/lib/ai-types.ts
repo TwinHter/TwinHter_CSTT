@@ -1,4 +1,4 @@
-import { AiResponseStatus } from "./constants";
+import type { AiResponseStatus } from "./constants";
 
 export interface GeminiRequest {
     prompt: string;

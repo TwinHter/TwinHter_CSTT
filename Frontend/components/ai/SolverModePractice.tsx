@@ -14,8 +14,8 @@ import {
     AlertTriangle,
 } from "lucide-react";
 import { Button } from "../ui/button";
-import { Step, SolverData } from "../../lib/types";
-import { ParsedSolverAnalysis } from "../../lib/ai-types";
+import type { Step, SolverData } from "../../lib/types";
+import type { ParsedSolverAnalysis } from "../../lib/ai-types";
 
 interface SolverModePracticeProps {
     kbData: SolverData | undefined;
