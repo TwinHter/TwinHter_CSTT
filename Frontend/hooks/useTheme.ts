@@ -9,7 +9,7 @@ function getInitialTheme(): "light" | "dark" {
             window.matchMedia("(prefers-color-scheme: dark)").matches
         )
             return "dark";
-    } catch (e) {}
+    } catch { /* ignore storage access error */ }
     return "light";
 }
 
@@ -26,7 +26,7 @@ export default function useTheme() {
                 document.documentElement.classList.remove("dark");
             }
             localStorage.setItem("theme", theme);
-        } catch (e) {}
+        } catch { /* ignore storage access error */ }
     }, [theme]);
 
     const toggle = useCallback(() => {

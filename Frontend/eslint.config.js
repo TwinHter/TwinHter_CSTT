@@ -10,16 +10,13 @@ export default tseslint.config(
         extends: [js.configs.recommended, ...tseslint.configs.recommended],
         files: ["**/*.{ts,tsx}"],
         languageOptions: {
-            ecmaVersion: 2020,
+            ecmaVersion: "latest",
+            sourceType: "module",
             globals: globals.browser,
         },
         plugins: {
             "react-hooks": reactHooks,
             "react-refresh": reactRefresh,
-        },
-        parserOptions: {
-            ecmaVersion: "latest",
-            sourceType: "module", // << BẢO ESLINT ĐỌC KIỂU MỚI
         },
         rules: {
             ...reactHooks.configs.recommended.rules,

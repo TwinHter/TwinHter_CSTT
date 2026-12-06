@@ -1,0 +1,10 @@
+**/bin
+**/obj
+.git
+.vs
+*.user
+.env*
+**/appsettings.json
+**/appsettings.*.json
+**/venv
+tests/

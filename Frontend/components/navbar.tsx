@@ -10,8 +10,6 @@ import {
     useDeleteHistoryItem,
 } from "../hooks/useSearchHistory";
 
-import useTheme from "../hooks/useTheme";
-
 interface NavbarProps {
     history: SearchHistory[];
     sidebarOpen: boolean;
@@ -26,7 +24,6 @@ export default function Navbar({ sidebarOpen, onToggleSidebar }: NavbarProps) {
     const handleDeleteHistory = (id: number) => {
         deleteHistoryMutation.mutate(id);
     };
-    const { theme, toggle } = useTheme();
 
     return (
         <nav className="sticky top-0 z-30 w-full bg-white/70 backdrop-blur-xl border-b border-slate-200 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">

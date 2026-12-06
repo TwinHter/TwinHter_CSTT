@@ -19,7 +19,7 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
     const { data: checkListItems, isLoading } = useChecklist();
     const { mutate: updateItem } = useUpdateChecklistItem();
     const { mutate: addItem } = useAddChecklistItem();
-    const [newItem, setNewItem] = useState<ChecklistItem | null>(null);
+    const [newItem, setNewItem] = useState<string>("");
 
     if (isLoading) {
         return (
@@ -40,8 +40,8 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
 
     const handleAddItem = () => {
         if (!newItem) return;
-        addItem(newItem);
-        setNewItem(null);
+        addItem({ description: newItem });
+        setNewItem("");
     };
 
     const completedCount = checkListItems?.filter(
@@ -116,8 +116,8 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                 <div className="flex gap-2">
                     <Input
                         placeholder="Add new task..."
-                        value={newItem as any}
-                        onChange={(e) => setNewItem(e.target.value as any)}
+                        value={newItem}
+                        onChange={(e) => setNewItem(e.target.value)}
                         className="text-sm bg-white/80 focus:ring-2 focus:ring-blue-400 transition-all"
                     />
                     <Button

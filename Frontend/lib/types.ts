@@ -1,9 +1,7 @@
-import {
-    AiResponseStatus,
+import type {
     ChecklistStatus,
     EngineType,
     ProblemSource,
-    TaskType,
 } from "./constants";
 
 export interface Topic {

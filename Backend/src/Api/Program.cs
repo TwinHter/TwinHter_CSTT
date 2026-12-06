@@ -42,11 +42,20 @@ builder.Services.AddScoped<HistoryService>();
 builder.Services.AddScoped<AiService>();
 builder.Services.AddScoped<MetadataService>();
 
+var corsAllowedOriginsRaw = builder.Configuration["Cors:AllowedOrigins"];
+var allowedOrigins = corsAllowedOriginsRaw?
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+if (allowedOrigins is null || allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Missing required configuration: Cors:AllowedOrigins");
+}
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(allowedOrigins)
              .AllowAnyHeader()
              .AllowAnyMethod();
     });
@@ -59,7 +68,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
 
+if (app.Environment.IsDevelopment() || builder.Configuration.GetValue<bool>("AUTO_MIGRATE"))
+{
     using (var scope = app.Services.CreateScope())
     {
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -77,11 +89,21 @@ if (app.Environment.IsDevelopment())
         catch (Exception ex)
         {
             logger.LogError(ex, "Lỗi khi chạy migrate hoặc seed database.");
+            throw;
         }
     }
 }
 
-app.UseHttpsRedirection();
+var isHttpOnlyContainer =
+    string.Equals(Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"), "true", StringComparison.OrdinalIgnoreCase) &&
+    string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ASPNETCORE_HTTPS_PORTS"));
+
+if (!isHttpOnlyContainer)
+{
+    app.UseHttpsRedirection();
+}
+
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapControllers();
 

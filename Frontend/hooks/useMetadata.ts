@@ -2,13 +2,27 @@
 
 import { useQuery } from "@tanstack/react-query";
 import apiClient from "../lib/axios-client";
-import { SolverData } from "../lib/types";
+import type { DataType, SolverData, Step } from "../lib/types";
+
+interface RawSolverProblem {
+    id: string;
+    title: string;
+    goal: string;
+    initialStates?: string[];
+}
+
+interface RawSolverMetadata {
+    inputStates: DataType[];
+    outputStates: DataType[];
+    steps: Step[];
+    problems: RawSolverProblem[];
+}
 
 export const useSolverData = () => {
     return useQuery<SolverData>({
         queryKey: ["kb-solver-metadata"],
         queryFn: async () => {
-            const { data: rawData } = await apiClient.get(
+            const { data: rawData } = await apiClient.get<RawSolverMetadata>(
                 "/metadata/kb-solver",
             );
 
@@ -17,7 +31,7 @@ export const useSolverData = () => {
                 outputTypes: rawData.outputStates, // Đã là mảng {id, label}
                 steps: rawData.steps, // Đã là mảng {id, label}
 
-                problems: rawData.problems.map((p: any) => {
+                problems: rawData.problems.map((p: RawSolverProblem) => {
                     return {
                         id: p.id,
                         title: p.title,
@@ -25,7 +39,7 @@ export const useSolverData = () => {
                         inputIds: (p.initialStates || []).map(
                             (stateId: string) => {
                                 const foundState = rawData.inputStates.find(
-                                    (s: any) => s.id === stateId,
+                                    (s: DataType) => s.id === stateId,
                                 );
                                 return {
                                     id: stateId,

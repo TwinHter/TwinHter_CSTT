@@ -7,7 +7,7 @@ import { Input } from "../ui/input";
 import { Card } from "../ui/card";
 import { useAnalyzeCode } from "../../hooks/useAiHelper";
 import type { GeminiResponse } from "../../lib/ai-types";
-import { TaskType } from "../../lib/constants";
+import type { TaskType } from "../../lib/constants";
 
 // Thêm processingTimeMs vào interface Message
 interface Message {

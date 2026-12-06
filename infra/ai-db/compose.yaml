@@ -1,0 +1,29 @@
+name: twinlearn-ai-db
+
+services:
+  ai-db:
+    image: postgres:15.12-alpine
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:${AI_DB_PORT:?AI_DB_PORT is required}:5432"
+    environment:
+      POSTGRES_USER: ${AI_DB_USER:-ai_user}
+      POSTGRES_DB: ${AI_DB_NAME:-ai_kb_db}
+      POSTGRES_PASSWORD: ${AI_DB_PASSWORD:?AI_DB_PASSWORD is required}
+    volumes:
+      - "${DATA_DIR:?DATA_DIR is required}/ai-db/pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - twinlearn-net
+
+networks:
+  twinlearn-net:
+    external: true
+    name: twinlearn-net

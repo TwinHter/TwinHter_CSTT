@@ -1,9 +1,11 @@
 import { Button } from "../components/ui/button";
 import { Book, CheckSquare, Cpu, Info } from "lucide-react";
 
+type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
+
 interface NavigationProps {
     currentPage: string;
-    setCurrentPage: (page: any) => void;
+    setCurrentPage: (page: PageType) => void;
     onToggleSidebar: () => void;
 }
 
@@ -27,7 +29,7 @@ export default function Navigation({
                     return (
                         <Button
                             key={id}
-                            onClick={() => setCurrentPage(id as any)}
+                            onClick={() => setCurrentPage(id as PageType)}
                             variant="ghost"
                             className={`flex items-center justify-start gap-3 px-4 py-2 rounded-xl transition-all duration-200 text-sm font-medium
                                 ${
