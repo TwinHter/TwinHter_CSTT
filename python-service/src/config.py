@@ -17,6 +17,7 @@ class Settings:
         self.db_name = self._require_env("DB_NAME")
         self.db_user = self._require_env("DB_USER")
         self.db_password = self._require_env("DB_PASSWORD")
+        self.db_sslmode = os.getenv("DB_SSLMODE", "").strip()
         self.llm_api_key = self._require_env("LLM_API_KEY")
         self.llm_base_url = self._require_env("LLM_BASE_URL")
         self.llm_model = self._require_env("LLM_MODEL")
@@ -33,11 +34,20 @@ class Settings:
 
     @property
     def database_url(self) -> str:
-        return (
+        if self.db_host.startswith("/"):
+            return (
+                f"postgresql+psycopg2://"
+                f"{self.db_user}:{self.db_password}"
+                f"@/{self.db_name}?host={self.db_host}"
+            )
+        url = (
             f"postgresql+psycopg2://"
             f"{self.db_user}:{self.db_password}"
             f"@{self.db_host}:{self.db_port}/{self.db_name}"
         )
+        if self.db_sslmode:
+            url += f"?sslmode={self.db_sslmode}"
+        return url
 
     def _load_prompt(self, filename: str) -> str:
         path = PROMPT_DIR / filename
