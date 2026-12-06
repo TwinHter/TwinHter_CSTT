@@ -1,19 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import Navigation from "../components/navigation";
 import Navbar from "../components/navbar";
 import ChecklistPage from "../components/checklist-page";
 import ProblemsPage from "../components/problems-page";
 import AiHelperPage from "../components/ai-helper-page";
 import IntroductionPage from "../components/introduction-page";
+import AuthPage from "../components/auth-page";
+import { useAuth } from "../contexts/auth-context";
 import { useSearchHistory } from "../hooks/useSearchHistory";
 import type { SearchHistory } from "lib/types";
 import { motion, AnimatePresence } from "framer-motion";
 
 type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
 
-export default function App() {
+function AuthenticatedApp() {
     const [currentPage, setCurrentPage] = useState<PageType>("introduction");
     const { data: history } = useSearchHistory();
     const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
@@ -103,4 +106,27 @@ export default function App() {
             </div>
         </main>
     );
+}
+
+export default function App() {
+    const { isAuthenticated, isLoading } = useAuth();
+
+    if (isLoading) {
+        return (
+            <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
+                <div className="flex flex-col items-center gap-3 text-slate-600">
+                    <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+                    <p className="text-sm font-medium">
+                        Đang kiểm tra phiên đăng nhập...
+                    </p>
+                </div>
+            </main>
+        );
+    }
+
+    if (!isAuthenticated) {
+        return <AuthPage />;
+    }
+
+    return <AuthenticatedApp />;
 }
