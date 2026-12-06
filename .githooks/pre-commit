@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+set -eu
+
+# 1. Block direct commits on protected branches
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+case "$branch" in
+  main|prod|staging|develop)
+    echo "ERROR: Direct commits to '$branch' are blocked." >&2
+    echo "  Create a feature/fix branch and open a Pull Request instead." >&2
+    exit 1
+    ;;
+esac
+
+# 2. Check staged files for sensitive files and oversized blobs (> 5MB)
+max_bytes=5242880
+failed=0
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$staged_files" ]; then
+  exit 0
+fi
+
+printf '%s\n' "$staged_files" | while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  base="$(basename "$file")"
+
+  # Sensitive file check (allow *.example*)
+  case "$base" in
+    .env.example|appsettings.example.json)
+      ;;
+    .env|.env.*|appsettings.json|appsettings.*.json|*.pem|*.key|*.p12|*.pfx|id_rsa|id_ed25519)
+      echo "ERROR: Sensitive file staged for commit: $file" >&2
+      exit 1
+      ;;
+  esac
+
+  # Large file check (> 5MB)
+  size="$(git cat-file -s ":0:$file" 2>/dev/null || echo 0)"
+  if [ "$size" -gt "$max_bytes" ]; then
+    echo "ERROR: File exceeds 5MB limit ($size bytes): $file" >&2
+    exit 1
+  fi
+done
