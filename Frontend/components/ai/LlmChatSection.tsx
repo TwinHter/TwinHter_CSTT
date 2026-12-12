@@ -99,18 +99,18 @@ export default function LlmChatSection() {
     };
 
     return (
-        <Card className="flex-1 flex flex-col p-5 overflow-hidden bg-white/70 backdrop-blur-md border border-slate-200 shadow-sm rounded-2xl h-[600px]">
+        <Card className="flex-1 flex flex-col p-5 overflow-hidden bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl h-[600px]">
             {/* Header / Toolbar (Mới) */}
-            <div className="flex justify-between items-center pb-4 mb-4 border-b border-slate-100 shrink-0">
-                <div className="flex gap-2 bg-slate-100 p-1 rounded-lg">
+            <div className="flex justify-between items-center pb-4 mb-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                <div className="flex gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
                     <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => setTaskType("syntax_check_llm")}
                         className={`text-xs px-3 py-1 h-8 rounded-md transition-all ${
                             taskType === "syntax_check_llm"
-                                ? "bg-white shadow-sm text-blue-600 font-medium hover:bg-white hover:text-blue-700"
-                                : "text-slate-500 hover:text-slate-700"
+                                ? "bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400 font-medium hover:bg-white dark:hover:bg-slate-900 hover:text-blue-700 dark:hover:text-blue-300"
+                                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                         }`}
                     >
                         <Code className="w-4 h-4 mr-1.5" />
@@ -122,8 +122,8 @@ export default function LlmChatSection() {
                         onClick={() => setTaskType("task_solver_llm")}
                         className={`text-xs px-3 py-1 h-8 rounded-md transition-all ${
                             taskType === "task_solver_llm"
-                                ? "bg-white shadow-sm text-blue-600 font-medium hover:bg-white hover:text-blue-700"
-                                : "text-slate-500 hover:text-slate-700"
+                                ? "bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400 font-medium hover:bg-white dark:hover:bg-slate-900 hover:text-blue-700 dark:hover:text-blue-300"
+                                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                         }`}
                     >
                         <Lightbulb className="w-4 h-4 mr-1.5" />
@@ -136,7 +136,7 @@ export default function LlmChatSection() {
                         onClick={handleNewConversation}
                         variant="ghost"
                         size="sm"
-                        className="text-slate-500 hover:text-slate-700 hover:bg-slate-100 h-8 text-xs"
+                        className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 h-8 text-xs"
                     >
                         <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Làm mới
                     </Button>
@@ -146,8 +146,8 @@ export default function LlmChatSection() {
             {/* Chat List */}
             <div className="flex-1 overflow-y-auto mb-4 space-y-4 pr-2 scroll-smooth">
                 {messages.length === 0 ? (
-                    <div className="h-full flex flex-col items-center justify-center text-center text-slate-500">
-                        <div className="bg-slate-100 p-4 rounded-full mb-3">
+                    <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 dark:text-slate-400">
+                        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-full mb-3">
                             {taskType === "syntax_check_llm" ? (
                                 <Code className="w-6 h-6 text-blue-500" />
                             ) : (
@@ -178,7 +178,7 @@ export default function LlmChatSection() {
                                 className={`max-w-[85%] px-4 py-2.5 rounded-2xl shadow-sm text-sm whitespace-pre-wrap break-words leading-relaxed ${
                                     message.role === "user"
                                         ? "bg-blue-600 text-white rounded-br-sm"
-                                        : "bg-slate-100 text-slate-800 rounded-bl-sm border border-slate-200"
+                                        : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm border border-slate-200 dark:border-slate-800"
                                 }`}
                             >
                                 {/* Nội dung tin nhắn */}
@@ -186,7 +186,7 @@ export default function LlmChatSection() {
 
                                 {/* Thông tin Metadata của Bot (Model & Time) */}
                                 {message.role === "assistant" && (
-                                    <div className="flex items-center gap-3 mt-2 pt-2 border-t border-slate-200/60 text-[10px] text-slate-500 font-medium">
+                                    <div className="flex items-center gap-3 mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
                                         {message.modelUsed && (
                                             <span className="flex items-center gap-1">
                                                 🤖 {message.modelUsed}
@@ -212,9 +212,9 @@ export default function LlmChatSection() {
                 {/* Loading Indicator */}
                 {loading && (
                     <div className="flex justify-start animate-pulse">
-                        <div className="bg-slate-100 text-slate-800 px-4 py-3 rounded-2xl rounded-bl-sm border border-slate-200 shadow-sm flex items-center gap-2">
-                            <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-                            <span className="text-xs font-medium text-slate-500">
+                        <div className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-4 py-3 rounded-2xl rounded-bl-sm border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-2">
+                            <Loader2 className="w-4 h-4 animate-spin text-blue-600 dark:text-blue-400" />
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                                 Đang phân tích...
                             </span>
                         </div>
@@ -240,12 +240,12 @@ export default function LlmChatSection() {
                         }
                     }}
                     disabled={loading}
-                    className="flex-1 rounded-xl focus-visible:ring-blue-500 bg-slate-50"
+                    className="flex-1 rounded-xl focus-visible:ring-blue-500 bg-slate-50 dark:bg-slate-950"
                 />
                 <Button
                     onClick={handleSendMessage}
                     disabled={loading || !input.trim()}
-                    className="bg-blue-600 hover:bg-blue-700 rounded-xl px-4 shadow-sm"
+                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4 shadow-sm"
                 >
                     <Send className="w-4 h-4" />
                 </Button>

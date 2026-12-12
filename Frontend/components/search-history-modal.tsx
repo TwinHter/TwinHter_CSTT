@@ -81,19 +81,19 @@ export default function SearchHistoryModal({
     if (selectedItem) {
         return createPortal(
             <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
-                <Card className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl shadow-2xl border-0 bg-white overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-                    <div className="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50/50">
+                <Card className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl shadow-2xl border-0 bg-white dark:bg-slate-900 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+                    <div className="flex justify-between items-center p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
                         <div className="flex items-center gap-2">
-                            <div className="p-2 bg-blue-100 text-blue-600 rounded-lg">
+                            <div className="p-2 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-lg">
                                 <Search className="w-4 h-4" />
                             </div>
-                            <h2 className="text-lg font-semibold text-slate-800">
+                            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
                                 Chi tiết hỏi AI
                             </h2>
                         </div>
                         <button
                             onClick={() => setSelectedItem(null)}
-                            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors"
+                            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -101,11 +101,11 @@ export default function SearchHistoryModal({
 
                     <div className="flex-1 overflow-y-auto p-6 space-y-6">
                         {/* Section Câu hỏi */}
-                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
                                 Your Question
                             </h3>
-                            <p className="whitespace-pre-wrap leading-relaxed text-slate-800 font-medium">
+                            <p className="whitespace-pre-wrap leading-relaxed text-slate-800 dark:text-slate-100 font-medium">
                                 {selectedItem.userInput}
                             </p>
                         </div>
@@ -119,15 +119,15 @@ export default function SearchHistoryModal({
                                 <span
                                     className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase ${
                                         selectedItem.engineUsed === "Gemini"
-                                            ? "bg-blue-100 text-blue-700"
-                                            : "bg-purple-100 text-purple-700"
+                                            ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300"
+                                            : "bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300"
                                     }`}
                                 >
                                     {selectedItem.engineUsed}
                                 </span>
                             </div>
                             <div className="prose prose-sm max-w-none prose-slate">
-                                <p className="whitespace-pre-wrap leading-relaxed text-slate-600 bg-white border border-slate-100 p-4 rounded-xl shadow-sm">
+                                <p className="whitespace-pre-wrap leading-relaxed text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-4 rounded-xl shadow-sm">
                                     {selectedItem.engineResponse}
                                 </p>
                             </div>
@@ -140,7 +140,7 @@ export default function SearchHistoryModal({
                         </div>
                     </div>
 
-                    <div className="flex justify-between items-center p-4 border-t border-slate-100 bg-slate-50">
+                    <div className="flex justify-between items-center p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                         <Button
                             onClick={() =>
                                 copyResponse(
@@ -151,8 +151,8 @@ export default function SearchHistoryModal({
                             variant="outline"
                             className={`gap-2 rounded-xl transition-all ${
                                 copied === selectedItem.id
-                                    ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
-                                    : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                                    ? "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800 hover:bg-green-100 dark:hover:bg-green-900/40"
+                                    : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"
                             }`}
                         >
                             {copied === selectedItem.id ? (
@@ -168,7 +168,7 @@ export default function SearchHistoryModal({
                         </Button>
                         <Button
                             variant="ghost"
-                            className="rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200"
+                            className="rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700"
                             onClick={() => setSelectedItem(null)}
                         >
                             Đóng chi tiết
@@ -183,33 +183,33 @@ export default function SearchHistoryModal({
     // --- History List (Modal chính) ---
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 transition-all">
-            <Card className="w-full max-w-3xl h-[85vh] flex flex-col rounded-2xl shadow-2xl border-0 bg-white overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <Card className="w-full max-w-3xl h-[85vh] flex flex-col rounded-2xl shadow-2xl border-0 bg-white dark:bg-slate-900 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* Header */}
-                <div className="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50/50 shrink-0">
+                <div className="flex justify-between items-center p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 shrink-0">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800">
+                        <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
                             AI Search History
                         </h2>
-                        <p className="text-sm text-slate-500 mt-0.5">
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                             Xem lại các câu hỏi và câu trả lời trước đây
                         </p>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-full transition-colors"
+                        className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors"
                     >
                         <X className="w-6 h-6" />
                     </button>
                 </div>
 
                 {/* List Body */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/30">
+                <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/30 dark:bg-slate-950/30">
                     {history.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center h-full text-center text-slate-500 space-y-3">
-                            <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-2">
-                                <Search className="w-8 h-8 text-slate-300" />
+                        <div className="flex flex-col items-center justify-center h-full text-center text-slate-500 dark:text-slate-400 space-y-3">
+                            <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-2">
+                                <Search className="w-8 h-8 text-slate-300 dark:text-slate-500" />
                             </div>
-                            <p className="text-base font-medium text-slate-700">
+                            <p className="text-base font-medium text-slate-700 dark:text-slate-200">
                                 Chưa có lịch sử hỏi nào
                             </p>
                             <p className="text-sm text-slate-400 max-w-xs">
@@ -221,7 +221,7 @@ export default function SearchHistoryModal({
                         history.map((item) => (
                             <Card
                                 key={item.id}
-                                className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-200 hover:border-blue-300 bg-white hover:bg-blue-50/30 hover:shadow-md transition-all rounded-xl cursor-pointer gap-4 overflow-hidden"
+                                className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 bg-white dark:bg-slate-900 hover:bg-blue-50/30 dark:hover:bg-blue-950/30 hover:shadow-md transition-all rounded-xl cursor-pointer gap-4 overflow-hidden"
                                 onClick={() => setSelectedItem(item)}
                             >
                                 {/* Cột nội dung bên trái */}
@@ -230,21 +230,21 @@ export default function SearchHistoryModal({
                                         <span
                                             className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
                                                 item.engineUsed === "Gemini"
-                                                    ? "bg-blue-100 text-blue-700"
-                                                    : "bg-purple-100 text-purple-700"
+                                                    ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300"
+                                                    : "bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300"
                                             }`}
                                         >
                                             {item.engineUsed}
                                         </span>
                                         <h3
-                                            className="font-semibold text-slate-800 truncate"
+                                            className="font-semibold text-slate-800 dark:text-slate-100 truncate"
                                             title={item.userInput}
                                         >
                                             {truncateText(item.userInput, 60)}
                                         </h3>
                                     </div>
                                     <p
-                                        className="text-sm text-slate-500 truncate"
+                                        className="text-sm text-slate-500 dark:text-slate-400 truncate"
                                         title={item.engineResponse}
                                     >
                                         {truncateText(item.engineResponse, 100)}
@@ -265,11 +265,11 @@ export default function SearchHistoryModal({
                                                 item.engineResponse,
                                             );
                                         }}
-                                        className="p-2 hover:bg-slate-100 text-slate-400 hover:text-slate-700 rounded-lg transition-colors"
+                                        className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors"
                                         title="Sao chép câu trả lời"
                                     >
                                         {copied === item.id ? (
-                                            <Check className="w-4 h-4 text-green-600" />
+                                            <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
                                         ) : (
                                             <Copy className="w-4 h-4" />
                                         )}
@@ -279,12 +279,12 @@ export default function SearchHistoryModal({
                                             e.stopPropagation();
                                             deleteItem(item.id);
                                         }}
-                                        className="p-2 hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-lg transition-colors"
+                                        className="p-2 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-400 hover:text-red-500 rounded-lg transition-colors"
                                         title="Xóa lịch sử này"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
-                                    <div className="p-2 text-slate-300">
+                                    <div className="p-2 text-slate-300 dark:text-slate-500">
                                         <ChevronRight className="w-5 h-5" />
                                     </div>
                                 </div>
@@ -294,10 +294,10 @@ export default function SearchHistoryModal({
                 </div>
 
                 {/* Footer */}
-                <div className="p-4 border-t border-slate-100 bg-white shrink-0 flex justify-end">
+                <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0 flex justify-end">
                     <Button
                         variant="ghost"
-                        className="bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl px-6"
+                        className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl px-6"
                         onClick={onClose}
                     >
                         Đóng cửa sổ

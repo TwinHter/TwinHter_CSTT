@@ -22,7 +22,7 @@ export default function Navigation({
     ];
 
     return (
-        <aside className="w-64 h-screen bg-white/80 backdrop-blur-lg border-r border-slate-200 shadow-md flex flex-col justify-between">
+        <aside className="w-64 h-screen bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-r border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
             <div className="flex flex-col gap-2 p-4">
                 {navItems.map(({ id, label, icon: Icon }) => {
                     const isActive = currentPage === id;
@@ -35,7 +35,7 @@ export default function Navigation({
                                 ${
                                     isActive
                                         ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md hover:shadow-lg"
-                                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                                 }
                             `}
                         >
@@ -43,7 +43,7 @@ export default function Navigation({
                                 className={`w-4 h-4 ${
                                     isActive
                                         ? "text-white"
-                                        : "text-slate-500 group-hover:text-slate-800"
+                                        : "text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-100"
                                 }`}
                             />
                             <span>{label}</span>
@@ -56,7 +56,7 @@ export default function Navigation({
                 <Button
                     variant="outline"
                     size="sm"
-                    className="w-full text-slate-600 border-slate-300 hover:bg-slate-100 hover:border-slate-400 rounded-xl"
+                    className="w-full text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 rounded-xl"
                     onClick={onToggleSidebar}
                 >
                     Ẩn sidebar

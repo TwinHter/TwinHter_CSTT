@@ -52,9 +52,9 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
         : 0;
 
     return (
-        <div className="h-full flex flex-col bg-gradient-to-br from-slate-50 to-white text-foreground shadow-inner rounded-lg overflow-hidden">
+        <div className="h-full flex flex-col bg-gradient-to-br from-slate-50 dark:from-slate-950 to-white dark:to-slate-900 text-foreground shadow-inner rounded-lg overflow-hidden">
             {/* Header */}
-            <div className="flex justify-between items-center p-4 border-b border-border bg-white/60 backdrop-blur-sm">
+            <div className="flex justify-between items-center p-4 border-b border-border bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
                 <h3 className="font-semibold text-base">Your Checklist</h3>
                 <button
                     onClick={onClose}
@@ -65,7 +65,7 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
             </div>
 
             {/* Progress */}
-            <div className="p-4 border-b border-border bg-white/40 backdrop-blur-sm">
+            <div className="p-4 border-b border-border bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm">
                 <div className="flex justify-between items-center text-sm mb-2">
                     <span className="text-muted-foreground">Progress</span>
                     <span className="font-medium">{completionPercent}%</span>
@@ -82,18 +82,18 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
             </div>
 
             {/* Checklist items */}
-            <div className="flex-1 overflow-auto p-4 space-y-2 bg-white/30 backdrop-blur-sm">
+            <div className="flex-1 overflow-auto p-4 space-y-2 bg-white/30 dark:bg-slate-900/30 backdrop-blur-sm">
                 {checkListItems?.map((item) => (
                     <div
                         key={item.id}
-                        className="flex items-center gap-3 p-2 rounded-lg transition-colors group cursor-pointer hover:bg-blue-50 hover:shadow-sm"
+                        className="flex items-center gap-3 p-2 rounded-lg transition-colors group cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:shadow-sm"
                     >
                         <button
                             onClick={() => toggleItem(item)}
-                            className="text-muted-foreground hover:text-blue-600 transition-colors shrink-0"
+                            className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
                         >
                             {item.status === "Completed" ? (
-                                <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                                <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                             ) : (
                                 <Circle className="w-5 h-5" />
                             )}
@@ -112,18 +112,18 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
             </div>
 
             {/* Input */}
-            <div className="p-4 border-t border-border bg-white/60 backdrop-blur-sm">
+            <div className="p-4 border-t border-border bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
                 <div className="flex gap-2">
                     <Input
                         placeholder="Add new task..."
                         value={newItem}
                         onChange={(e) => setNewItem(e.target.value)}
-                        className="text-sm bg-white/80 focus:ring-2 focus:ring-blue-400 transition-all"
+                        className="text-sm bg-white/80 dark:bg-slate-900/80 focus:ring-2 focus:ring-blue-400 transition-all"
                     />
                     <Button
                         onClick={handleAddItem}
                         size="sm"
-                        className="px-3 rounded-lg bg-blue-600 hover:bg-blue-700 transition-colors"
+                        className="px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
                     >
                         <Plus className="w-4 h-4 text-white" />
                     </Button>

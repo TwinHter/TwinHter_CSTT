@@ -142,7 +142,7 @@ export default function KbSolverSection() {
                         </Button>
                     </div>
 
-                    <div className="flex-1 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div className="flex-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
                         {mode === "guide" ? (
                             <SolverModeGuide
                                 selectedProblemId={selectedProblemId}
@@ -167,11 +167,11 @@ export default function KbSolverSection() {
                     </div>
                 </div>
             ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/30 m-4 animate-in fade-in duration-500">
-                    <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
-                        <Puzzle className="w-10 h-10 text-slate-300" />
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/30 dark:bg-slate-950/30 m-4 animate-in fade-in duration-500">
+                    <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
+                        <Puzzle className="w-10 h-10 text-slate-300 dark:text-slate-500" />
                     </div>
-                    <h3 className="text-lg font-medium text-slate-600 mb-1">
+                    <h3 className="text-lg font-medium text-slate-600 dark:text-slate-300 mb-1">
                         Bắt đầu khám phá
                     </h3>
                     <p className="text-sm max-w-md text-center">
