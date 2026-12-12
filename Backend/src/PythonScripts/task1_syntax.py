@@ -2,8 +2,9 @@ import subprocess
 import json
 import re
 import os
+from pathlib import Path
 
-KB_FILE = "syntax_kb.json"
+KB_FILE = Path(__file__).resolve().parents[3] / "python-service/src/db/data/syntax_kb.json"
 INPUT_FILE = "input_code.txt"
 OUTPUT_FILE = "result.json"
 
