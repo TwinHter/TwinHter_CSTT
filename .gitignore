@@ -49,13 +49,8 @@ bin/
 obj/
 .vs/
 .vscode/
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/tasks.json
 docker-data/
 **/docker-data/
-**/data/
 docker-compose.override.yml
 *.dump
 *.backup

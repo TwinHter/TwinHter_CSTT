@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+from pathlib import Path
 
 # =========================================================
 # CẤU HÌNH ĐƯỜNG DẪN (QUAN TRỌNG CHO BACKEND C#)
@@ -10,7 +11,7 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 INPUT_FILE = os.path.join(CURRENT_DIR, 'task2_input.json')
 OUTPUT_FILE = os.path.join(CURRENT_DIR, 'solver_result.json')
-KNOWLEDGE_FILE = os.path.join(CURRENT_DIR, 'solver_kb.json')
+KNOWLEDGE_FILE = Path(__file__).resolve().parents[3] / "python-service/src/db/data/solver_kb.json"
 
 # =========================================================
 # HÀM HỖ TRỢ GHI KẾT QUẢ
