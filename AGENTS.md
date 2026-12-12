@@ -4,11 +4,11 @@ Reply to the user in concise Vietnamese. Keep rules, prompts, and configs in con
 
 ## Project Map
 
-| Path | Area | Stack / Entry | CI Workflow |
+| Path | Area | Stack / Entry | CI/CD Workflow |
 | --- | --- | --- | --- |
-| `Frontend/` | Web UI | React 19, TS, Vite 7, Tailwind 3, Radix UI, TanStack Query (`src/main.tsx`, `src/App.tsx`, `components/`, `hooks/`, `lib/`) | `.github/workflows/ci.yml` |
-| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml` |
-| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml` |
+| `Frontend/` | Web UI | React 19, TS, Vite 7, Tailwind 3, Radix UI, TanStack Query (`src/main.tsx`, `src/App.tsx`, `components/`, `hooks/`, `lib/`) | `.github/workflows/ci.yml`, `.github/workflows/cd-fe-gcp-dev.yml` |
+| `Backend/` | Core API | .NET 9 Web API, Clean Architecture, EF Core (`Backend.sln`, `src/Api/Api.csproj`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml`, `.github/workflows/cd-be-gcp-dev.yml` |
+| `python-service/` | AI Service | Python FastAPI, SQLModel, OpenRouter/OpenAI SDK (`src/main.py`, `src/routes.py`, `Dockerfile`, `compose.yaml`) | `.github/workflows/ci.yml`, `.github/workflows/cd-ai-gcp-dev.yml` |
 | `compose.yaml` | Local Stack | Docker Compose `include` (`infra/`, `python-service/`, `Backend/`) | `.github/workflows/ci.yml` |
 | `infra/` | Local DBs / IaC | PostgreSQL 15.12 Alpine (`infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml`); AWS IaC `TBD` | `.github/workflows/ci.yml` |
 
@@ -16,9 +16,9 @@ Reply to the user in concise Vietnamese. Keep rules, prompts, and configs in con
 
 | Service / Component | IaC / Deploy Config | Log Source / CloudWatch Group Prefix | Key Metric / Alarm |
 | --- | --- | --- | --- |
-| `Frontend` | `TBD` | `TBD` | `TBD` |
-| `Backend` (.NET API) | `Backend/Dockerfile`, `Backend/compose.yaml` (local); prod `TBD` | Local `docker compose -f Backend/compose.yaml logs`; prod `TBD` | `TBD` |
-| `python-service` (FastAPI) | `python-service/Dockerfile`, `python-service/compose.yaml` (local); prod `TBD` | Local `docker compose -f python-service/compose.yaml logs`; prod `TBD` | `TBD` |
+| `Frontend` | `Frontend/firebase.json`, `.github/workflows/cd-fe-gcp-dev.yml` | GitHub Actions `CD Frontend GCP Dev` run logs | Hosting HTTP smoke check |
+| `Backend` (.NET API) | `Backend/Dockerfile`, `Backend/compose.yaml` (local); `Backend/deploy.sh`, `.github/workflows/cd-be-gcp-dev.yml` (dev VM CD) | Local Compose logs; GitHub Actions `CD Backend GCP Dev` run logs | Docker healthcheck; image rollback |
+| `python-service` (FastAPI) | `python-service/Dockerfile`, `python-service/compose.yaml` (local); `python-service/deploy.sh`, `.github/workflows/cd-ai-gcp-dev.yml` (dev VM CD) | Local Compose logs; GitHub Actions `CD Python GCP Dev` run logs | Docker healthcheck; image rollback |
 | `app-db` / `ai-db` (Postgres) | `infra/app-db/compose.yaml`, `infra/ai-db/compose.yaml` (local); prod `TBD` | Local `docker compose -f infra/app-db/compose.yaml logs`, `docker compose -f infra/ai-db/compose.yaml logs`; prod `TBD` | `TBD` |
 
 > Never store credentials, tokens, API keys, or sensitive account/resource IDs in this file.
