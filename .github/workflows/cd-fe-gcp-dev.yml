@@ -1,10 +1,9 @@
-name: CD Frontend GCP
+name: CD Frontend GCP Dev
 
 on:
   push:
     branches:
       - develop
-      - 'release/**'
     paths:
       - 'Frontend/**'
 
