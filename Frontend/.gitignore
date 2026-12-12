@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Local agent tooling
+.agents/
+.claude/
+skills-lock.json
+
+# Firebase local cache
+.firebase/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
