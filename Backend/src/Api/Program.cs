@@ -103,6 +103,7 @@ if (!isHttpOnlyContainer)
     app.UseHttpsRedirection();
 }
 
+// Liveness endpoint used by Docker deployment health checks.
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapControllers();

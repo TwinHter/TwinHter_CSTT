@@ -65,6 +65,7 @@ async def root():
         "service": "CSTT Solver API"
     }
 
+# Liveness endpoint used by Docker deployment health checks.
 @app.get("/health")
 async def health():
     return {"status": "ok"}
