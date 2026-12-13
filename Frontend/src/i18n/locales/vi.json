@@ -34,6 +34,7 @@
     "problems": "Bài tập",
     "checklist": "Danh sách luyện tập",
     "aiHelper": "Trợ lý AI",
+    "adminDiagnostics": "Giám sát lỗi",
     "openMenu": "Mở menu điều hướng",
     "closeMenu": "Đóng menu điều hướng",
     "collapseSidebar": "Thu gọn thanh điều hướng",
@@ -395,6 +396,55 @@
       "connectionError": "Không thể kết nối tới máy chủ, vui lòng kiểm tra kết nối mạng",
       "serverError": "Lỗi máy chủ, vui lòng thử lại sau",
       "unknownError": "Đã xảy ra lỗi, vui lòng thử lại"
+    }
+  },
+  "diagnostics": {
+    "title": "Chẩn đoán lỗi & Nhật ký hệ thống",
+    "description": "Kích hoạt có kiểm soát các lỗi HTTP, ngoại lệ chưa xử lý và độ trễ trên từng dịch vụ để kiểm tra log có cấu trúc và trace ID.",
+    "adminBadge": "Chỉ quản trị viên",
+    "forbiddenTitle": "Yêu cầu quyền quản trị viên",
+    "forbiddenDesc": "Khu vực chẩn đoán này chỉ dành cho tài khoản quản trị viên. Vui lòng chuyển sang tài khoản Admin để tiếp tục.",
+    "noticeTitle": "Cô lập chẩn đoán an toàn",
+    "noticeMessage": "Các yêu cầu gửi từ trang này bỏ qua làm mới phiên tự động và thông báo lỗi toàn cục. Sao chép Trace ID bên dưới để đối chiếu trực tiếp trong log Docker hoặc CloudWatch.",
+    "burstTest": "Kiểm thử loạt (5x)",
+    "burstRunning": "Đang chạy loạt...",
+    "clearLogs": "Xóa nhật ký",
+    "traceCopied": "Đã sao chép Trace ID: {{traceId}}",
+    "copyFailed": "Không thể sao chép Trace ID vào bộ nhớ tạm",
+    "backend": {
+      "title": "Backend (.NET API)",
+      "description": "Kiểm tra middleware ASP.NET Core, mã trạng thái HTTP, ngoại lệ chưa xử lý và độ trễ yêu cầu.",
+      "endpointHint": "POST /admin/diagnostics/backend-error",
+      "unhandled": "Ngoại lệ chưa xử lý (500)"
+    },
+    "python": {
+      "title": "Dịch vụ Python AI",
+      "description": "Chuyển tiếp yêu cầu chẩn đoán từ .NET sang FastAPI để kiểm tra lan truyền lỗi liên dịch vụ.",
+      "endpointHint": "POST /admin/diagnostics/python-error",
+      "unhandled": "Ngoại lệ chưa xử lý (RuntimeError)"
+    },
+    "actions": {
+      "primaryHeading": "Kịch bản nhanh",
+      "specificHeading": "Mã trạng thái HTTP cụ thể",
+      "random4xx": "Ngẫu nhiên 4xx",
+      "random5xx": "Ngẫu nhiên 5xx",
+      "randomAny": "Ngẫu nhiên bất kỳ",
+      "slowRequest": "Phản hồi chậm (1.5s)"
+    },
+    "logs": {
+      "title": "Nhật ký yêu cầu & phản hồi trực tiếp",
+      "description": "Các mục mới nhất hiển thị đầu tiên (tối đa 50 yêu cầu gần nhất).",
+      "total": "Tổng: {{count}}",
+      "count2xx": "2xx: {{count}}",
+      "count4xx": "4xx: {{count}}",
+      "count5xx": "5xx / Lỗi: {{count}}",
+      "emptyTitle": "Chưa có yêu cầu chẩn đoán nào",
+      "emptyDesc": "Kích hoạt một kịch bản từ hai thẻ dịch vụ phía trên hoặc chạy Kiểm thử loạt (5x) để xem phản hồi trực tiếp và trace ID.",
+      "networkStatus": "MẠNG",
+      "latencyMs": "{{ms}} ms",
+      "traceLabel": "Trace",
+      "noTrace": "Không có trace ID",
+      "copyTraceAria": "Sao chép trace ID {{traceId}}"
     }
   }
 }

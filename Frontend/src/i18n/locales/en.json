@@ -34,6 +34,7 @@
     "problems": "Problems",
     "checklist": "Checklist",
     "aiHelper": "AI Assistant",
+    "adminDiagnostics": "Error Lab",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "collapseSidebar": "Collapse sidebar",
@@ -395,6 +396,55 @@
       "connectionError": "Unable to connect to the server. Please check your network connection.",
       "serverError": "Server error, please try again later.",
       "unknownError": "Something went wrong, please try again."
+    }
+  },
+  "diagnostics": {
+    "title": "Error & Logging Diagnostics",
+    "description": "Trigger controlled HTTP errors, unhandled exceptions, and latency across services to verify structured logs and trace IDs.",
+    "adminBadge": "Admin only",
+    "forbiddenTitle": "Admin access required",
+    "forbiddenDesc": "This diagnostics lab is restricted to Admin accounts. Please switch to an administrator account to continue.",
+    "noticeTitle": "Safe diagnostics isolation",
+    "noticeMessage": "Requests fired from this page skip automatic auth refresh and global server-error toasts. Copy any Trace ID below to correlate entries directly in Docker or CloudWatch logs.",
+    "burstTest": "Burst Test (5x)",
+    "burstRunning": "Running burst...",
+    "clearLogs": "Clear Logs",
+    "traceCopied": "Copied Trace ID: {{traceId}}",
+    "copyFailed": "Unable to copy Trace ID to clipboard",
+    "backend": {
+      "title": "Backend (.NET API)",
+      "description": "Exercise ASP.NET Core middleware, status codes, unhandled exceptions, and request latency.",
+      "endpointHint": "POST /admin/diagnostics/backend-error",
+      "unhandled": "Unhandled Exception (500)"
+    },
+    "python": {
+      "title": "Python AI Service",
+      "description": "Proxy diagnostic triggers through .NET to FastAPI to inspect cross-service error propagation.",
+      "endpointHint": "POST /admin/diagnostics/python-error",
+      "unhandled": "Unhandled Exception (RuntimeError)"
+    },
+    "actions": {
+      "primaryHeading": "Quick scenarios",
+      "specificHeading": "Specific HTTP status",
+      "random4xx": "Random 4xx",
+      "random5xx": "Random 5xx",
+      "randomAny": "Random Any",
+      "slowRequest": "Slow Request (1.5s)"
+    },
+    "logs": {
+      "title": "Live Request & Response Log",
+      "description": "Newest entries appear first (up to 50 recent requests).",
+      "total": "Total: {{count}}",
+      "count2xx": "2xx: {{count}}",
+      "count4xx": "4xx: {{count}}",
+      "count5xx": "5xx / Err: {{count}}",
+      "emptyTitle": "No diagnostic requests yet",
+      "emptyDesc": "Trigger a scenario from either service card above or run Burst Test (5x) to inspect live responses and trace IDs.",
+      "networkStatus": "NET",
+      "latencyMs": "{{ms}} ms",
+      "traceLabel": "Trace",
+      "noTrace": "No trace ID",
+      "copyTraceAria": "Copy trace ID {{traceId}}"
     }
   }
 }

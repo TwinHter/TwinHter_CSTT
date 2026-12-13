@@ -10,10 +10,13 @@ import ChecklistPage from "../components/checklist-page";
 import ProblemsPage from "../components/problems-page";
 import AiHelperPage from "../components/ai-helper-page";
 import IntroductionPage from "../components/introduction-page";
+import AdminDiagnosticsPage from "../components/admin-diagnostics-page";
 import AuthPage from "../components/auth-page";
 import { useAuth } from "../contexts/auth-context";
 
 function AuthenticatedApp() {
+    const { user } = useAuth();
+    const isAdmin = user?.role === "Admin";
     const [currentPage, setCurrentPage] = useState<PageType>("introduction");
     const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
@@ -79,6 +82,23 @@ function AuthenticatedApp() {
                                 transition={{ duration: 0.2 }}
                             >
                                 <AiHelperPage />
+                            </motion.div>
+                        )}
+                        {currentPage === "admin-diagnostics" && (
+                            <motion.div
+                                key="admin-diagnostics"
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.2 }}
+                            >
+                                {isAdmin ? (
+                                    <AdminDiagnosticsPage />
+                                ) : (
+                                    <IntroductionPage
+                                        onNavigate={setCurrentPage}
+                                    />
+                                )}
                             </motion.div>
                         )}
                     </AnimatePresence>

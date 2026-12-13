@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
 from db.db import engine
+from diagnostics_routes import router as diagnostics_router
+from middleware import RequestLoggingMiddleware
 from routes import router as ai_router
 from sqlalchemy.orm import sessionmaker
 from cache import KbCache
@@ -44,8 +46,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(RequestLoggingMiddleware)
 
 app.include_router(ai_router, prefix="/api", tags=["Solver"])
+app.include_router(diagnostics_router, prefix="/api/diagnostics", tags=["Diagnostics"])
 
 # Health Check
 @app.get("/")
