@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" fill="none">
+  <defs>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #64748B; }
+      .group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+      .card-title { font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .card-sub { font-size: 11px; font-weight: 500; fill: #64748B; }
+      .pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="1" y="1" width="1158" height="558" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font title">TwinLearn — GCP Cloud Architecture</text>
+  <text x="36" y="56" class="font subtitle">Firebase Hosting · Compute Engine (Docker Compose) · Cloud SQL · Secret Manager · Cloud Observability</text>
+
+  <!-- Center Zone: Compute Engine VM -->
+  <rect x="296" y="96" width="450" height="354" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="442" y="85" width="286" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="454" y="100" class="font group-label" fill="#334155">COMPUTE ENGINE VM · DOCKER COMPOSE</text>
+
+  <!-- Right Zone: GCP Services -->
+  <rect x="836" y="96" width="288" height="354" rx="14" fill="#F0F9FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="852" y="85" width="114" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="862" y="100" class="font group-label" fill="#1D4ED8">GCP SERVICES</text>
+
+  <!-- ================= CONNECTORS (drawn under cards/pills) ================= -->
+
+  <!-- 1. User Browser <-> Firebase Hosting -->
+  <path d="M 126 196 L 126 276" stroke="#2563EB" stroke-width="1.8" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+
+  <!-- 2. User Browser -> Caddy Proxy -->
+  <path d="M 216 158 L 318 158" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Uptime Check -.-> Caddy Proxy (clean top lane, clear of VM badge) -->
+  <path d="M 860 148 L 800 148 Q 790 148 790 138 L 790 79 Q 790 69 780 69 L 392 69 Q 382 69 382 79 L 382 124" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- Caddy Proxy -> .NET Web API -->
+  <path d="M 495 158 L 543 158" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- .NET Web API -> Cloud SQL Proxy -->
+  <path d="M 632 190 L 632 248" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- .NET Web API -> Python AI Service -->
+  <path d="M 580 190 L 580 212 Q 580 220 572 220 L 415 220 Q 407 220 407 228 L 407 248" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Python AI Service -> Cloud SQL Proxy -->
+  <path d="M 495 282 L 543 282" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Cloud SQL Proxy -> Cloud SQL -->
+  <path d="M 720 276 L 858 276" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- VM -.-> Artifact Registry -->
+  <path d="M 746 212 L 858 212" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
+
+  <!-- VM -.-> Secret Manager -->
+  <path d="M 746 340 L 858 340" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-slate)"/>
+
+  <!-- Ops Agent -> Cloud Logging & Monitoring -->
+  <path d="M 720 404 L 858 404" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Python AI Service -> OpenRouter LLM (clean bottom L-elbow) -->
+  <path d="M 407 314 L 407 492 Q 407 502 417 502 L 858 502" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ================= CARDS ================= -->
+
+  <!-- Left: User Browser -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="126" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="36" y="126" width="5" height="64" rx="2.5" fill="#2563EB"/>
+    <text x="56" y="154" class="font card-title">User Browser</text>
+    <text x="56" y="172" class="font card-sub">HTTPS Client</text>
+  </g>
+
+  <!-- Left: Firebase Hosting -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="280" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+    <rect x="36" y="280" width="5" height="64" rx="2.5" fill="#F59E0B"/>
+    <text x="56" y="308" class="font card-title">Firebase Hosting</text>
+    <text x="56" y="326" class="font card-sub">React 19 SPA</text>
+  </g>
+
+  <!-- VM Row 1: Caddy Proxy -->
+  <g filter="url(#shadow)">
+    <rect x="320" y="126" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <rect x="320" y="126" width="5" height="64" rx="2.5" fill="#0D9488"/>
+    <text x="338" y="154" class="font card-title">Caddy Proxy</text>
+    <text x="338" y="172" class="font card-sub">Auto HTTPS · 80 / 443</text>
+  </g>
+
+  <!-- VM Row 1: .NET Web API -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="126" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="545" y="126" width="5" height="64" rx="2.5" fill="#4F46E5"/>
+    <text x="563" y="154" class="font card-title">.NET Web API</text>
+    <text x="563" y="172" class="font card-sub">Clean Arch · :8080</text>
+  </g>
+
+  <!-- VM Row 2: Python AI Service -->
+  <g filter="url(#shadow)">
+    <rect x="320" y="250" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="320" y="250" width="5" height="64" rx="2.5" fill="#059669"/>
+    <text x="338" y="278" class="font card-title">Python AI Service</text>
+    <text x="338" y="296" class="font card-sub">FastAPI + g++ · :8000</text>
+  </g>
+
+  <!-- VM Row 2: Cloud SQL Proxy -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="250" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="545" y="250" width="5" height="64" rx="2.5" fill="#0284C7"/>
+    <text x="563" y="278" class="font card-title">Cloud SQL Proxy</text>
+    <text x="563" y="296" class="font card-sub">Auth Tunnel · :5432</text>
+  </g>
+
+  <!-- VM Row 3: Ops Agent -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="374" width="175" height="58" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <rect x="545" y="374" width="5" height="58" rx="2.5" fill="#7C3AED"/>
+    <text x="563" y="400" class="font card-title">Ops Agent</text>
+    <text x="563" y="418" class="font card-sub">Metrics &amp; Docker Logs</text>
+  </g>
+
+  <!-- GCP Services (5 stacked cards) -->
+  <g filter="url(#shadow)">
+    <rect x="860" y="124" width="240" height="48" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+    <rect x="860" y="124" width="5" height="48" rx="2.5" fill="#D97706"/>
+    <text x="878" y="146" class="font card-title">Uptime Check</text>
+    <text x="878" y="162" class="font card-sub">/health · 5m Probe · Email Alert</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="188" width="240" height="48" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="860" y="188" width="5" height="48" rx="2.5" fill="#2563EB"/>
+    <text x="878" y="210" class="font card-title">Artifact Registry</text>
+    <text x="878" y="226" class="font card-sub">Immutable SHA Images</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="252" width="240" height="48" rx="9" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="860" y="252" width="5" height="48" rx="2.5" fill="#0284C7"/>
+    <text x="878" y="274" class="font card-title">Cloud SQL</text>
+    <text x="878" y="290" class="font card-sub">PostgreSQL (cstt_db · ai_kb_db)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="316" width="240" height="48" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+    <rect x="860" y="316" width="5" height="48" rx="2.5" fill="#E11D48"/>
+    <text x="878" y="338" class="font card-title">Secret Manager</text>
+    <text x="878" y="354" class="font card-sub">Versioned Runtime Secrets</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="380" width="240" height="48" rx="9" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <rect x="860" y="380" width="5" height="48" rx="2.5" fill="#7C3AED"/>
+    <text x="878" y="402" class="font card-title">Cloud Logging &amp; Monitoring</text>
+    <text x="878" y="418" class="font card-sub">Logs Explorer · CPU · RAM · Disk</text>
+  </g>
+
+  <!-- External: OpenRouter LLM -->
+  <g filter="url(#shadow)">
+    <rect x="860" y="474" width="240" height="54" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="860" y="474" width="5" height="54" rx="2.5" fill="#6366F1"/>
+    <text x="878" y="498" class="font card-title">OpenRouter LLM</text>
+    <text x="878" y="516" class="font card-sub">External Generative AI API</text>
+  </g>
+
+  <!-- ================= CONNECTOR LABELS (PILLS) ================= -->
+
+  <!-- 1. Load SPA -->
+  <rect x="78" y="224" width="96" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="126" y="239" text-anchor="middle" class="font pill-text" fill="#1D4ED8">1. Load SPA</text>
+
+  <!-- 2. API HTTPS -->
+  <rect x="224" y="147" width="84" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="266" y="162" text-anchor="middle" class="font pill-text" fill="#1D4ED8">2. HTTPS</text>
+
+  <!-- /health probe -->
+  <rect x="556" y="58" width="96" height="22" rx="11" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="604" y="73" text-anchor="middle" class="font pill-text" fill="#B45309">/health probe</text>
+
+  <!-- Pull -->
+  <rect x="768" y="201" width="66" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="801" y="216" text-anchor="middle" class="font pill-text">Pull</text>
+
+  <!-- Secrets -->
+  <rect x="768" y="329" width="66" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="801" y="344" text-anchor="middle" class="font pill-text">Secrets</text>
+
+  <!-- HTTPS (OpenRouter) -->
+  <rect x="596" y="491" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="630" y="506" text-anchor="middle" class="font pill-text">HTTPS</text>
+</svg>

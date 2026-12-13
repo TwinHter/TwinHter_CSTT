@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480" fill="none">
+  <defs>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #64748B; }
+      .group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+      .card-title { font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .card-sub { font-size: 11px; font-weight: 500; fill: #64748B; }
+      .pill-text { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    </style>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1078" height="478" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font title">TwinLearn — Core Backend (.NET 9 Clean Architecture)</text>
+  <text x="36" y="56" class="font subtitle">ASP.NET Core 9 · JWT Bearer Auth &amp; Ownership · EF Core / PostgreSQL · One-Shot Migration CLI</text>
+
+  <!-- Center Zone: Clean Architecture -->
+  <rect x="284" y="92" width="484" height="356" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="300" y="81" width="218" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="310" y="96" class="font group-label" fill="#334155">CLEAN ARCHITECTURE (.NET 9)</text>
+
+  <!-- ================= CONNECTORS ================= -->
+
+  <!-- Caddy -> API Layer -->
+  <path d="M 216 146 L 310 146" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- CD Pipeline -> DatabaseCommands CLI -->
+  <path d="M 216 398 L 310 398" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- API -> Application -->
+  <path d="M 526 176 L 526 196" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Application -> Domain Core -->
+  <path d="M 412 258 L 412 280" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Application <-> Infrastructure (DI) -->
+  <path d="M 636 260 L 636 278" stroke="#475569" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- Infrastructure -> Domain Core -->
+  <path d="M 532 314 L 512 314" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- Infrastructure -> Python AI Service -->
+  <path d="M 740 298 L 792 298 Q 800 298 800 290 L 800 232 Q 800 224 808 224 L 848 224" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Infrastructure -> PostgreSQL -->
+  <path d="M 740 326 L 848 326" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- DatabaseCommands CLI -> PostgreSQL -->
+  <path d="M 740 398 L 792 398 Q 800 398 800 390 L 800 354 Q 800 346 808 346 L 848 346" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- ================= CARDS ================= -->
+
+  <!-- Left: Caddy Proxy -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="114" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <rect x="36" y="114" width="5" height="64" rx="2.5" fill="#0D9488"/>
+    <text x="54" y="142" class="font card-title">Caddy Proxy</text>
+    <text x="54" y="160" class="font card-sub">HTTPS · JWT Bearer</text>
+  </g>
+
+  <!-- Left: CD Pipeline -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="366" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+    <rect x="36" y="366" width="5" height="64" rx="2.5" fill="#D97706"/>
+    <text x="54" y="394" class="font card-title">CD deploy.sh</text>
+    <text x="54" y="412" class="font card-sub">db current | migrate</text>
+  </g>
+
+  <!-- Center Tier 1: API Layer -->
+  <g filter="url(#shadow)">
+    <rect x="312" y="116" width="428" height="60" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="312" y="116" width="5" height="60" rx="2.5" fill="#4F46E5"/>
+    <text x="330" y="142" class="font card-title">API Layer (Presentation)</text>
+    <text x="330" y="160" class="font card-sub">REST Controllers · JWT Auth &amp; Ownership · Swagger · GET /health</text>
+  </g>
+
+  <!-- Center Tier 2: Application Layer -->
+  <g filter="url(#shadow)">
+    <rect x="312" y="198" width="428" height="60" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="312" y="198" width="5" height="60" rx="2.5" fill="#2563EB"/>
+    <text x="330" y="224" class="font card-title">Application Layer</text>
+    <text x="330" y="242" class="font card-sub">Auth · Problem · Checklist · History · AI Services · DTOs · Interfaces</text>
+  </g>
+
+  <!-- Center Tier 3 Left: Domain Core -->
+  <g filter="url(#shadow)">
+    <rect x="312" y="282" width="198" height="64" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="312" y="282" width="5" height="64" rx="2.5" fill="#059669"/>
+    <text x="330" y="310" class="font card-title">Domain Core</text>
+    <text x="330" y="328" class="font card-sub">User · Problem · Checklist</text>
+  </g>
+
+  <!-- Center Tier 3 Right: Infrastructure -->
+  <g filter="url(#shadow)">
+    <rect x="532" y="282" width="208" height="64" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <rect x="532" y="282" width="5" height="64" rx="2.5" fill="#7C3AED"/>
+    <text x="550" y="310" class="font card-title">Infrastructure</text>
+    <text x="550" y="328" class="font card-sub">EF Core · JWT · AI Clients</text>
+  </g>
+
+  <!-- Center Bottom: DatabaseCommands CLI -->
+  <g filter="url(#shadow)">
+    <rect x="312" y="368" width="428" height="58" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="330" y="393" class="font card-title" fill="#92400E">DatabaseCommands CLI (One-Shot)</text>
+    <text x="330" y="411" class="font card-sub" fill="#B45309">Runs EF Core migrate / rollback before API host starts</text>
+  </g>
+
+  <!-- Right: Python AI Service -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="192" width="194" height="64" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="850" y="192" width="5" height="64" rx="2.5" fill="#059669"/>
+    <text x="868" y="220" class="font card-title">Python AI Service</text>
+    <text x="868" y="238" class="font card-sub">FastAPI · Internal HTTP</text>
+  </g>
+
+  <!-- Right: Cloud SQL / Postgres -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="302" width="194" height="64" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="850" y="302" width="5" height="64" rx="2.5" fill="#0284C7"/>
+    <text x="868" y="330" class="font card-title">PostgreSQL</text>
+    <text x="868" y="348" class="font card-sub">App DB (cstt_db)</text>
+  </g>
+
+  <!-- Pills -->
+  <rect x="774" y="213" width="52" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="800" y="228" text-anchor="middle" class="font pill-text">HTTP</text>
+
+  <rect x="768" y="315" width="64" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="800" y="330" text-anchor="middle" class="font pill-text">EF Core</text>
+
+  <rect x="770" y="387" width="60" height="22" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="800" y="402" text-anchor="middle" class="font pill-text" fill="#B45309">Migrate</text>
+</svg>
