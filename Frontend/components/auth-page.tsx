@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
-import { BookOpen, Loader2, Lock, Mail, User } from "lucide-react";
+import { ArrowLeft, BookOpen, Loader2, Lock, Mail, User } from "lucide-react";
 import {
     Card,
     CardContent,
@@ -25,9 +25,17 @@ import { MESSAGES, resolveApiErrorMessage } from "../lib/messages";
 
 type AuthMode = "login" | "register";
 
+export interface AuthPageProps {
+    initialMode?: AuthMode;
+    onBackToLanding?: () => void;
+}
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function AuthPage() {
+export default function AuthPage({
+    initialMode = "login",
+    onBackToLanding,
+}: AuthPageProps) {
     const { t } = useTranslation();
     const { login, register } = useAuth();
 
@@ -36,7 +44,7 @@ export default function AuthPage() {
         { value: "register", label: t("auth.registerTab") },
     ];
 
-    const [mode, setMode] = useState<AuthMode>("login");
+    const [mode, setMode] = useState<AuthMode>(initialMode);
     const [usernameOrEmail, setUsernameOrEmail] = useState("");
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -138,6 +146,22 @@ export default function AuthPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-brand-accent/5 blur-3xl"
             />
+
+            {/* Back to Landing Button */}
+            {onBackToLanding && (
+                <div className="absolute top-4 left-4 z-10">
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={onBackToLanding}
+                        className="gap-1.5 rounded-xl text-muted-foreground hover:text-foreground"
+                    >
+                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                        <span>{t("auth.backToLanding")}</span>
+                    </Button>
+                </div>
+            )}
 
             {/* Compact Language & Theme Controls */}
             <div className="absolute top-4 right-4 z-10 flex items-center gap-2">

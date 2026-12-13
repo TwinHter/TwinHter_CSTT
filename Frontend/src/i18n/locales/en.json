@@ -75,6 +75,7 @@
     "switchToRegister": "Sign up now",
     "switchToLogin": "Log in",
     "loadingSession": "Checking your session...",
+    "backToLanding": "Back to home",
     "messages": {
       "loginSuccess": "Logged in successfully",
       "registerSuccess": "Account created successfully",
@@ -445,6 +446,114 @@
       "traceLabel": "Trace",
       "noTrace": "No trace ID",
       "copyTraceAria": "Copy trace ID {{traceId}}"
+    }
+  },
+  "landing": {
+    "nav": {
+      "ariaLabel": "Landing page navigation",
+      "features": "Features",
+      "aiEngine": "Hybrid AI",
+      "howItWorks": "How It Works",
+      "signIn": "Sign In",
+      "getStarted": "Get Started"
+    },
+    "hero": {
+      "eyebrow": "Competitive Programming & Hybrid AI",
+      "titleStart": "Master algorithms faster with",
+      "titleHighlight": "structured practice & hybrid AI",
+      "subtitle": "TwinLearn unifies a curated Codeforces & LeetCode problem bank, a personal practice checklist, and a dual-engine AI assistant so you build real problem-solving fluency every day.",
+      "primaryCta": "Get Started Free",
+      "secondaryCta": "Sign In",
+      "highlights": {
+        "problemBank": "Curated CF & LC problem bank",
+        "hybridAi": "Hybrid LLM + Rule-Based KB AI",
+        "bilingualTheme": "Light/Dark themes & EN/VI"
+      }
+    },
+    "preview": {
+      "headerTitle": "Practice Workspace",
+      "statusBadge": "Active Streak",
+      "problemTitle": "Minimum Time to Complete Trips",
+      "problemMeta": "Codeforces · Binary Search on Answer",
+      "tagBinarySearch": "Binary Search",
+      "tagGreedy": "Greedy",
+      "progressLabel": "Weekly Algorithm Goal",
+      "progressMeta": "15 / 20 solved",
+      "aiHintLabel": "AI Hint",
+      "aiHintBody": "Monotonic predicate holds—avoid overflow with l + (r - l) / 2 and tighten the upper bound."
+    },
+    "features": {
+      "eyebrow": "Core Platform",
+      "title": "Everything you need to level up systematically",
+      "subtitle": "Three focused workspaces designed to eliminate scattered tabs and keep your practice consistent.",
+      "cards": {
+        "problemBank": {
+          "title": "Curated Problem Bank",
+          "desc": "Browse, filter by topic or rating, and inspect curated Codeforces and LeetCode problems with clean metadata and difficulty indicators."
+        },
+        "checklist": {
+          "title": "Personal Practice Checklist",
+          "desc": "Organize your own study roadmap, track completion states, and monitor daily progress with visual progress bars."
+        },
+        "hybridAi": {
+          "title": "Hybrid AI Assistant",
+          "desc": "Combine conversational LLM guidance with a deterministic C/C++ knowledge base for fast, reliable debugging and algorithm hints."
+        }
+      }
+    },
+    "aiEngine": {
+      "eyebrow": "Dual-Engine Intelligence",
+      "title": "Two AI modes working together for accuracy",
+      "subtitle": "Switch effortlessly between flexible natural-language coaching and deterministic rule-based code diagnostics.",
+      "llm": {
+        "badge": "Conversational",
+        "title": "LLM Assistant",
+        "desc": "Interactive reasoning for open-ended algorithm questions, complexity trade-offs, and guided debugging.",
+        "points": {
+          "chat": "Multi-turn Q&A tailored to competitive programming concepts",
+          "hints": "Progressive code hints that guide your intuition instead of spoiling solutions",
+          "context": "Explain edge cases, time/space complexity, and alternative approaches"
+        }
+      },
+      "kb": {
+        "badge": "Deterministic",
+        "title": "Rule-Based Knowledge Base",
+        "desc": "Structured, predictable feedback powered by TwinLearn's built-in syntax and algorithm knowledge base.",
+        "points": {
+          "syntax": "Instant C/C++ syntax bug analysis with clear error explanations",
+          "solver": "Step-by-step algorithm solver walking through canonical patterns",
+          "practice": "Guided practice mode to reinforce fundamentals without hallucinations"
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Simple Workflow",
+      "title": "From problem discovery to mastery in 3 steps",
+      "subtitle": "A repeatable daily loop built for students and competitive programmers.",
+      "steps": {
+        "step1": {
+          "title": "Pick targeted problems",
+          "desc": "Filter the problem bank by topic and difficulty rating to match your current skill level."
+        },
+        "step2": {
+          "title": "Track in your checklist",
+          "desc": "Save problems to your personal checklist, update statuses as you solve, and watch your progress climb."
+        },
+        "step3": {
+          "title": "Debug & learn with Hybrid AI",
+          "desc": "Stuck on a tricky bug or pattern? Query the LLM Assistant or C/C++ Knowledge Base for instant clarity."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to build a consistent algorithm habit?",
+      "subtitle": "Create your TwinLearn account in seconds and start practicing with structured checklists and hybrid AI support.",
+      "primary": "Create Free Account",
+      "secondary": "Sign In"
+    },
+    "footer": {
+      "tagline": "Smart Competitive Programming Learning Platform",
+      "copyright": "© {{year}} TwinLearn. Built for algorithmic mastery."
     }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BookOpen, Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,7 +12,10 @@ import AiHelperPage from "../components/ai-helper-page";
 import IntroductionPage from "../components/introduction-page";
 import AdminDiagnosticsPage from "../components/admin-diagnostics-page";
 import AuthPage from "../components/auth-page";
+import LandingPage from "../components/landing-page";
 import { useAuth } from "../contexts/auth-context";
+
+type PublicView = "landing" | "login" | "register";
 
 function AuthenticatedApp() {
     const { user } = useAuth();
@@ -111,6 +114,13 @@ function AuthenticatedApp() {
 export default function App() {
     const { t } = useTranslation();
     const { isAuthenticated, isLoading } = useAuth();
+    const [publicView, setPublicView] = useState<PublicView>("landing");
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            setPublicView("landing");
+        }
+    }, [isAuthenticated]);
 
     if (isLoading) {
         return (
@@ -137,7 +147,21 @@ export default function App() {
     }
 
     if (!isAuthenticated) {
-        return <AuthPage />;
+        if (publicView === "landing") {
+            return (
+                <LandingPage
+                    onOpenAuth={(mode) => setPublicView(mode)}
+                />
+            );
+        }
+
+        return (
+            <AuthPage
+                key={publicView}
+                initialMode={publicView}
+                onBackToLanding={() => setPublicView("landing")}
+            />
+        );
     }
 
     return <AuthenticatedApp />;

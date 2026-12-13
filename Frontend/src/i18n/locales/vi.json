@@ -75,6 +75,7 @@
     "switchToRegister": "Đăng ký ngay",
     "switchToLogin": "Đăng nhập",
     "loadingSession": "Đang kiểm tra phiên đăng nhập...",
+    "backToLanding": "Về trang chủ",
     "messages": {
       "loginSuccess": "Đăng nhập thành công",
       "registerSuccess": "Đăng ký tài khoản thành công",
@@ -445,6 +446,114 @@
       "traceLabel": "Trace",
       "noTrace": "Không có trace ID",
       "copyTraceAria": "Sao chép trace ID {{traceId}}"
+    }
+  },
+  "landing": {
+    "nav": {
+      "ariaLabel": "Điều hướng trang chủ",
+      "features": "Tính năng",
+      "aiEngine": "AI Lai",
+      "howItWorks": "Cách hoạt động",
+      "signIn": "Đăng nhập",
+      "getStarted": "Bắt đầu ngay"
+    },
+    "hero": {
+      "eyebrow": "Lập trình thi đấu & Trợ lý AI lai",
+      "titleStart": "Làm chủ thuật toán nhanh hơn với",
+      "titleHighlight": "lộ trình rõ ràng & AI lai",
+      "subtitle": "TwinLearn kết hợp kho bài tập Codeforces & LeetCode chọn lọc, danh sách luyện tập cá nhân và trợ lý AI hai động cơ giúp bạn rèn tư duy giải bài mỗi ngày.",
+      "primaryCta": "Bắt đầu miễn phí",
+      "secondaryCta": "Đăng nhập",
+      "highlights": {
+        "problemBank": "Kho bài tập CF & LC chọn lọc",
+        "hybridAi": "AI lai LLM + Cơ sở tri thức",
+        "bilingualTheme": "Chế độ Sáng/Tối & Anh/Việt"
+      }
+    },
+    "preview": {
+      "headerTitle": "Không gian luyện tập",
+      "statusBadge": "Đang duy trì",
+      "problemTitle": "Minimum Time to Complete Trips",
+      "problemMeta": "Codeforces · Tìm kiếm nhị phân trên đáp án",
+      "tagBinarySearch": "Tìm kiếm nhị phân",
+      "tagGreedy": "Tham lam",
+      "progressLabel": "Mục tiêu thuật toán tuần này",
+      "progressMeta": "15 / 20 bài",
+      "aiHintLabel": "Gợi ý AI",
+      "aiHintBody": "Điều kiện đơn điệu thỏa mãn—tránh tràn số bằng l + (r - l) / 2 và siết chặt cận trên."
+    },
+    "features": {
+      "eyebrow": "Nền tảng cốt lõi",
+      "title": "Mọi công cụ cần thiết để tiến bộ có hệ thống",
+      "subtitle": "Ba không gian tập trung giúp loại bỏ sự phân tán và giữ nhịp luyện tập ổn định.",
+      "cards": {
+        "problemBank": {
+          "title": "Kho bài tập chọn lọc",
+          "desc": "Duyệt, lọc theo chủ đề hoặc mức rating và xem chi tiết các bài toán Codeforces, LeetCode với nhãn độ khó trực quan."
+        },
+        "checklist": {
+          "title": "Danh sách luyện tập cá nhân",
+          "desc": "Xây dựng lộ trình học riêng, cập nhật trạng thái hoàn thành và theo dõi tiến độ mỗi ngày qua thanh tiến trình."
+        },
+        "hybridAi": {
+          "title": "Trợ lý AI lai thông minh",
+          "desc": "Kết hợp tư vấn hội thoại từ LLM và cơ sở tri thức C/C++ xác định để gỡ lỗi nhanh và nhận gợi ý thuật toán đáng tin cậy."
+        }
+      }
+    },
+    "aiEngine": {
+      "eyebrow": "Trí tuệ hai động cơ",
+      "title": "Hai chế độ AI phối hợp cho độ chính xác cao",
+      "subtitle": "Chuyển đổi linh hoạt giữa hướng dẫn ngôn ngữ tự nhiên và phân tích mã nguồn theo luật xác định.",
+      "llm": {
+        "badge": "Hội thoại",
+        "title": "Trợ lý LLM",
+        "desc": "Tương tác linh hoạt cho các câu hỏi thuật toán mở, phân tích độ phức tạp và gỡ lỗi từng bước.",
+        "points": {
+          "chat": "Hỏi đáp nhiều lượt tối ưu cho các khái niệm lập trình thi đấu",
+          "hints": "Gợi ý mã nguồn từng nấc giúp mở khóa tư duy thay vì lộ lời giải",
+          "context": "Giải thích trường hợp biên, độ phức tạp thời gian/bộ nhớ và hướng tiếp cận khác"
+        }
+      },
+      "kb": {
+        "badge": "Xác định",
+        "title": "Cơ sở tri thức theo luật",
+        "desc": "Phản hồi nhất quán, có cấu trúc từ bộ quy tắc cú pháp và thuật toán tích hợp sẵn trong TwinLearn.",
+        "points": {
+          "syntax": "Phân tích lỗi cú pháp C/C++ tức thì kèm giải thích rõ ràng",
+          "solver": "Trình giải thuật toán từng bước đi qua các khuôn mẫu kinh điển",
+          "practice": "Chế độ luyện tập có hướng dẫn giúp củng cố nền tảng không lo ảo giác AI"
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Quy trình tinh gọn",
+      "title": "Từ chọn bài đến làm chủ trong 3 bước",
+      "subtitle": "Vòng lặp luyện tập mỗi ngày dành cho sinh viên và người học lập trình thi đấu.",
+      "steps": {
+        "step1": {
+          "title": "Chọn bài tập đúng mục tiêu",
+          "desc": "Lọc kho bài theo chủ đề và mức độ khó phù hợp với trình độ hiện tại của bạn."
+        },
+        "step2": {
+          "title": "Theo dõi trong danh sách riêng",
+          "desc": "Lưu bài vào danh sách cá nhân, đánh dấu tiến độ khi giải xong và theo sát mục tiêu tuần."
+        },
+        "step3": {
+          "title": "Gỡ lỗi & học sâu cùng AI lai",
+          "desc": "Gặp bug khó hay vướng ý tưởng? Tra cứu ngay Trợ lý LLM hoặc Cơ sở tri thức C/C++."
+        }
+      }
+    },
+    "cta": {
+      "title": "Sẵn sàng xây dựng thói quen luyện thuật toán bền vững?",
+      "subtitle": "Tạo tài khoản TwinLearn chỉ trong vài giây và bắt đầu luyện tập với danh sách cá nhân cùng trợ lý AI lai.",
+      "primary": "Tạo tài khoản miễn phí",
+      "secondary": "Đăng nhập"
+    },
+    "footer": {
+      "tagline": "Nền tảng học lập trình thi đấu thông minh",
+      "copyright": "© {{year}} TwinLearn. Xây dựng cho hành trình chinh phục thuật toán."
     }
   }
 }
