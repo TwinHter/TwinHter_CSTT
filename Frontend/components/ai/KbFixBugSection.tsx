@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
     Loader2,
     Bug,
@@ -24,6 +25,7 @@ import { useKbFixBug } from "../../hooks/useAiHelper";
 import type { KbFixBugItem } from "../../lib/ai-types";
 
 export default function KbFixBugSection() {
+    const { t, i18n } = useTranslation();
     const [code, setCode] = useState<string>("");
     const { mutate, isPending, isError, data: result } = useKbFixBug();
 
@@ -32,13 +34,13 @@ export default function KbFixBugSection() {
         mutate({ sourceCode: code });
     };
 
-    const getStatusBadge = (status: string) => {
+    const getStatusBadge = (status: string, errorCount?: number) => {
         switch (status.toLowerCase()) {
             case "success":
                 return (
                     <Badge variant="success" className="gap-1.5 px-3 py-1">
                         <CheckCircle className="h-3.5 w-3.5" />
-                        Mã nguồn hợp lệ
+                        {t("ai.kbFixBug.noErrorsTitle")}
                     </Badge>
                 );
             case "error":
@@ -48,7 +50,9 @@ export default function KbFixBugSection() {
                         className="gap-1.5 px-3 py-1"
                     >
                         <AlertCircle className="h-3.5 w-3.5" />
-                        Phát hiện lỗi
+                        {t("ai.kbFixBug.errorsFound", {
+                            count: errorCount ?? 0,
+                        })}
                     </Badge>
                 );
             case "failed":
@@ -56,7 +60,7 @@ export default function KbFixBugSection() {
                 return (
                     <Badge variant="warning" className="gap-1.5 px-3 py-1">
                         <AlertTriangle className="h-3.5 w-3.5" />
-                        Lỗi hệ thống
+                        {t("errors.network.serverError")}
                     </Badge>
                 );
             default:
@@ -79,7 +83,7 @@ export default function KbFixBugSection() {
                             <FileCode className="h-4 w-4" />
                         </div>
                         <CardTitle className="text-base font-bold tracking-tight text-foreground">
-                            Mã nguồn (C/C++)
+                            {t("ai.kbFixBug.codeLabel")}
                         </CardTitle>
                     </div>
                     <Button
@@ -91,12 +95,12 @@ export default function KbFixBugSection() {
                         {isPending ? (
                             <>
                                 <Loader2 className="h-4 w-4 animate-spin" />
-                                Đang phân tích...
+                                {t("ai.kbFixBug.analyzing")}
                             </>
                         ) : (
                             <>
                                 <Bug className="h-4 w-4" />
-                                Kiểm tra lỗi
+                                {t("ai.kbFixBug.analyze")}
                             </>
                         )}
                     </Button>
@@ -105,14 +109,14 @@ export default function KbFixBugSection() {
                 <CardContent>
                     <div className="relative">
                         <CodeTextarea
-                            aria-label="Nhập mã nguồn C/C++"
+                            aria-label={t("ai.kbFixBug.codeLabel")}
                             className="h-56 resize-y"
                             value={code}
                             onChange={(e) => setCode(e.target.value)}
-                            placeholder="// Nhập mã nguồn C/C++ của bạn vào đây..."
+                            placeholder={t("ai.kbFixBug.codePlaceholder")}
                         />
                         <div className="mt-2 flex justify-end text-xs font-medium text-muted-foreground">
-                            {code.length} ký tự
+                            {code.length}
                         </div>
                     </div>
                 </CardContent>
@@ -122,9 +126,9 @@ export default function KbFixBugSection() {
             {isError && (
                 <InlineAlert
                     variant="destructive"
-                    title="Không thể phân tích mã nguồn"
-                    message="Đã xảy ra lỗi khi gửi yêu cầu đến máy chủ. Vui lòng thử lại."
-                    actionLabel="Thử lại"
+                    title={t("ai.kbFixBug.errorBanner")}
+                    message={t("errors.network.serverError")}
+                    actionLabel={t("common.retry")}
                     onAction={handleAnalyze}
                 />
             )}
@@ -134,9 +138,12 @@ export default function KbFixBugSection() {
                 <div className="flex flex-1 flex-col gap-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-lg font-bold tracking-tight text-foreground">
-                            Kết quả phân tích
+                            {t("ai.kbFixBug.resultTitle")}
                         </h3>
-                        {getStatusBadge(result.status)}
+                        {getStatusBadge(
+                            result.status,
+                            result.analysisResult?.length,
+                        )}
                     </div>
 
                     {/* Case 1: Success */}
@@ -146,11 +153,10 @@ export default function KbFixBugSection() {
                                 <CheckCircle className="h-7 w-7" />
                             </div>
                             <h4 className="text-base font-bold text-success">
-                                Mã nguồn hợp lệ!
+                                {t("ai.kbFixBug.noErrorsTitle")}
                             </h4>
                             <p className="mt-1 text-sm text-muted-foreground">
-                                Không tìm thấy lỗi cú pháp nào trong đoạn mã
-                                nguồn của bạn.
+                                {t("ai.kbFixBug.noErrorsDesc")}
                             </p>
                         </Card>
                     )}
@@ -173,13 +179,10 @@ export default function KbFixBugSection() {
                         <Card className="p-4">
                             <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                                 <Terminal className="h-4 w-4" />
-                                Nhật ký đầu ra chi tiết
+                                {t("ai.kbFixBug.resultTitle")}
                             </div>
                             <CodeBlock
-                                code={
-                                    result.raw_log ||
-                                    "Không có dữ liệu nhật ký trả về."
-                                }
+                                code={result.raw_log || t("common.noResults")}
                                 copyable
                                 preClassName="whitespace-pre-wrap text-xs sm:text-xs"
                             />
@@ -191,12 +194,16 @@ export default function KbFixBugSection() {
                         <span className="inline-flex items-center gap-1">
                             <Clock className="h-3.5 w-3.5" />
                             {result.processingTimeMs
-                                ? `${result.processingTimeMs.toFixed(2)} ms`
-                                : "Không rõ"}
+                                ? t("ai.llm.timeMs", {
+                                      ms: result.processingTimeMs.toFixed(2),
+                                  })
+                                : t("common.unknown")}
                         </span>
                         <span>•</span>
                         <span>
-                            {new Date(result.createdAt).toLocaleString("vi-VN")}
+                            {new Date(result.createdAt).toLocaleString(
+                                i18n.language === "vi" ? "vi-VN" : "en-US",
+                            )}
                         </span>
                     </div>
                 </div>
@@ -206,6 +213,7 @@ export default function KbFixBugSection() {
 }
 
 function ErrorCard({ error }: { error: KbFixBugItem }) {
+    const { t } = useTranslation();
     const isError = error.level?.toLowerCase().includes("error");
 
     return (
@@ -227,7 +235,9 @@ function ErrorCard({ error }: { error: KbFixBugItem }) {
                         {error.line ?? "?"}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                        Dòng {error.line ?? "không xác định"}
+                        {t("ai.kbFixBug.lineLabel", {
+                            line: error.line ?? t("common.unknown"),
+                        })}
                     </span>
                 </div>
                 {error.level && (
@@ -250,7 +260,7 @@ function ErrorCard({ error }: { error: KbFixBugItem }) {
                 <div className="overflow-hidden rounded-lg border border-info/30 bg-info/10">
                     <div className="flex items-center gap-1.5 border-b border-info/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-info">
                         <CheckCircle className="h-3.5 w-3.5" />
-                        Gợi ý chỉnh sửa
+                        {t("ai.kbFixBug.suggestionLabel")}
                     </div>
                     <div className="bg-card/80 p-3 font-mono text-sm text-foreground">
                         {error.fix}
@@ -265,7 +275,7 @@ function ErrorCard({ error }: { error: KbFixBugItem }) {
                         <span className="transition-transform group-open:rotate-90">
                             ▶
                         </span>
-                        Chi tiết trình biên dịch
+                        {t("common.viewDetails")}
                     </summary>
                     <CodeBlock
                         code={error.raw}

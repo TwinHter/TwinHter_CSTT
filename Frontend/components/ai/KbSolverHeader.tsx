@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { BookOpen, CheckCircle2, Tag, X } from "lucide-react";
 import { Card } from "../ui/card";
 import { NativeSelect } from "../common";
@@ -26,6 +27,8 @@ export default function KbSolverHeader({
     onRemoveInput,
     onOutputChange,
 }: KbSolverHeaderProps) {
+    const { t } = useTranslation();
+
     if (!kbData) return null;
 
     const getInputLabel = (id: string) => {
@@ -42,14 +45,16 @@ export default function KbSolverHeader({
                         className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
                     >
                         <BookOpen className="h-3.5 w-3.5 text-primary" />
-                        1. Chọn bài toán
+                        {t("ai.kbSolver.header.problemStep")}
                     </label>
                     <NativeSelect
                         id="kb-problem-select"
                         value={selectedProblemId}
                         onChange={(e) => onProblemChange(e.target.value)}
                     >
-                        <option value="">-- Tùy chỉnh --</option>
+                        <option value="">
+                            -- {t("ai.kbSolver.header.customOption")} --
+                        </option>
                         {kbData.problems.map((p) => (
                             <option key={p.id} value={p.id}>
                                 {p.title}
@@ -57,8 +62,7 @@ export default function KbSolverHeader({
                         ))}
                     </NativeSelect>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        Chọn bài toán mẫu để tự động điền đầu vào và mục tiêu,
-                        hoặc tự cấu hình bên cạnh.
+                        {t("ai.kbSolver.header.problemHint")}
                     </p>
                 </div>
 
@@ -69,13 +73,13 @@ export default function KbSolverHeader({
                         className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
                     >
                         <Tag className="h-3.5 w-3.5 text-info" />
-                        2. Dữ liệu đầu vào
+                        {t("ai.kbSolver.header.inputsStep")}
                     </label>
 
                     <div className="mb-2.5 flex min-h-[42px] flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-subtle p-2">
                         {selectedInputs.length === 0 && (
                             <span className="pl-1 text-xs italic text-muted-foreground">
-                                Chưa chọn dữ liệu đầu vào...
+                                {t("ai.kbSolver.header.noInputs")}
                             </span>
                         )}
 
@@ -88,7 +92,7 @@ export default function KbSolverHeader({
                                 <button
                                     type="button"
                                     onClick={() => onRemoveInput(inputId)}
-                                    aria-label={`Xóa đầu vào ${getInputLabel(inputId)}`}
+                                    aria-label={`${t("common.delete")} ${getInputLabel(inputId)}`}
                                     className="rounded-full p-0.5 text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     <X className="h-3 w-3" />
@@ -103,7 +107,9 @@ export default function KbSolverHeader({
                         value=""
                         onChange={(e) => onAddInput(e.target.value)}
                     >
-                        <option value="">+ Thêm dữ liệu đầu vào...</option>
+                        <option value="">
+                            + {t("ai.kbSolver.header.addInputPlaceholder")}
+                        </option>
                         {kbData.inputTypes
                             .filter((i) => !selectedInputs.includes(i.id))
                             .map((i) => (
@@ -121,14 +127,17 @@ export default function KbSolverHeader({
                         className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
                     >
                         <CheckCircle2 className="h-3.5 w-3.5 text-success" />
-                        3. Mục tiêu đầu ra
+                        {t("ai.kbSolver.header.outputStep")}
                     </label>
                     <NativeSelect
                         id="kb-output-select"
                         value={selectedOutputId}
                         onChange={(e) => onOutputChange(e.target.value)}
                     >
-                        <option value="">-- Chọn mục tiêu --</option>
+                        <option value="">
+                            -- {t("ai.kbSolver.header.selectOutputPlaceholder")}{" "}
+                            --
+                        </option>
                         {kbData.outputTypes.map((o) => (
                             <option key={o.id} value={o.id}>
                                 {o.label}

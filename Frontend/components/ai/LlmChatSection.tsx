@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
     Send,
     Loader2,
@@ -37,25 +38,29 @@ interface ChatErrorState {
     lastPrompt: string;
 }
 
-const TASK_TYPE_OPTIONS: SegmentedTabOption<TaskType>[] = [
-    {
-        value: "syntax_check_llm",
-        label: "Kiểm tra cú pháp",
-        icon: <Code className="h-3.5 w-3.5" />,
-    },
-    {
-        value: "task_solver_llm",
-        label: "Giải bài toán",
-        icon: <Lightbulb className="h-3.5 w-3.5" />,
-    },
-];
-
 export default function LlmChatSection() {
+    const { t } = useTranslation();
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
     const [errorState, setErrorState] = useState<ChatErrorState | null>(null);
     const [taskType, setTaskType] = useState<TaskType>("syntax_check_llm");
+
+    const taskTypeOptions = useMemo<SegmentedTabOption<TaskType>[]>(
+        () => [
+            {
+                value: "syntax_check_llm",
+                label: t("ai.llm.syntaxCheck"),
+                icon: <Code className="h-3.5 w-3.5" />,
+            },
+            {
+                value: "task_solver_llm",
+                label: t("ai.llm.solver"),
+                icon: <Lightbulb className="h-3.5 w-3.5" />,
+            },
+        ],
+        [t],
+    );
 
     const analyzeCodeMutation = useAnalyzeCode();
 
@@ -96,8 +101,7 @@ export default function LlmChatSection() {
                 const assistantMessage: Message = {
                     id: (Date.now() + 1).toString(),
                     role: "assistant",
-                    content:
-                        aiResponse.response || "Không có nội dung phản hồi.",
+                    content: aiResponse.response || t("ai.llm.noResponse"),
                     modelUsed: aiResponse.modelVersionUsed,
                     createdAt: aiResponse.timestamp,
                     processingTimeMs: aiResponse.processingTimeMs,
@@ -106,15 +110,13 @@ export default function LlmChatSection() {
             } else {
                 setErrorState({
                     message:
-                        aiResponse.errorMessage ||
-                        "Yêu cầu không thành công. Vui lòng thử lại.",
+                        aiResponse.errorMessage || t("ai.llm.requestFailed"),
                     lastPrompt: trimmed,
                 });
             }
         } catch {
             setErrorState({
-                message:
-                    "Không thể kết nối đến máy chủ AI. Vui lòng kiểm tra kết nối và thử lại.",
+                message: t("ai.llm.connectionError"),
                 lastPrompt: trimmed,
             });
         } finally {
@@ -136,10 +138,10 @@ export default function LlmChatSection() {
             {/* Header / Toolbar */}
             <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <SegmentedTabs
-                    options={TASK_TYPE_OPTIONS}
+                    options={taskTypeOptions}
                     value={taskType}
                     onChange={setTaskType}
-                    ariaLabel="Chọn chức năng hỏi đáp AI"
+                    ariaLabel={t("ai.llm.taskLabel")}
                 />
 
                 {messages.length > 0 && (
@@ -151,7 +153,7 @@ export default function LlmChatSection() {
                         className="h-8 text-xs text-muted-foreground hover:text-foreground"
                     >
                         <RotateCcw className="h-3.5 w-3.5" />
-                        Cuộc trò chuyện mới
+                        {t("ai.llm.newChat")}
                     </Button>
                 )}
             </div>
@@ -160,9 +162,9 @@ export default function LlmChatSection() {
             {errorState && (
                 <InlineAlert
                     variant="destructive"
-                    title="Gửi yêu cầu thất bại"
+                    title={t("ai.llm.requestFailed")}
                     message={errorState.message}
-                    actionLabel="Thử lại"
+                    actionLabel={t("common.retry")}
                     onAction={handleRetry}
                     onDismiss={() => setErrorState(null)}
                     className="mb-4 shrink-0"
@@ -183,12 +185,8 @@ export default function LlmChatSection() {
                                     <Lightbulb className="h-6 w-6 text-warning" />
                                 )
                             }
-                            title={
-                                taskType === "syntax_check_llm"
-                                    ? "Chế độ kiểm tra cú pháp"
-                                    : "Chế độ giải bài toán"
-                            }
-                            description="Nhập đoạn mã nguồn hoặc câu hỏi thuật toán của bạn bên dưới để bắt đầu phân tích cùng trợ lý AI."
+                            title={t("ai.llm.emptyTitle")}
+                            description={t("ai.llm.emptyDesc")}
                             className="w-full max-w-md border-none bg-transparent"
                         />
                     </div>
@@ -219,6 +217,7 @@ export default function LlmChatSection() {
                                             {message.modelUsed && (
                                                 <span className="inline-flex items-center gap-1">
                                                     <Bot className="h-3 w-3" />
+                                                    {t("ai.llm.modelLabel")}:{" "}
                                                     {message.modelUsed}
                                                 </span>
                                             )}
@@ -226,10 +225,11 @@ export default function LlmChatSection() {
                                                 undefined && (
                                                 <span className="inline-flex items-center gap-1">
                                                     <Clock className="h-3 w-3" />
-                                                    {message.processingTimeMs.toFixed(
-                                                        2,
-                                                    )}{" "}
-                                                    ms
+                                                    {t("ai.llm.timeMs", {
+                                                        ms: message.processingTimeMs.toFixed(
+                                                            2,
+                                                        ),
+                                                    })}
                                                 </span>
                                             )}
                                         </div>
@@ -244,7 +244,7 @@ export default function LlmChatSection() {
                         <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm border border-border bg-surface-subtle px-4 py-3 text-foreground shadow-sm">
                             <Loader2 className="h-4 w-4 animate-spin text-primary" />
                             <span className="text-xs font-medium text-muted-foreground">
-                                Đang phân tích...
+                                {t("ai.llm.sending")}
                             </span>
                         </div>
                     </div>
@@ -254,12 +254,8 @@ export default function LlmChatSection() {
             {/* Input Area */}
             <div className="mt-auto flex shrink-0 gap-2 pt-2">
                 <Input
-                    placeholder={
-                        taskType === "syntax_check_llm"
-                            ? "Nhập đoạn mã nguồn cần kiểm tra..."
-                            : "Nhập đề bài hoặc câu hỏi thuật toán..."
-                    }
-                    aria-label="Nội dung gửi tới trợ lý AI"
+                    placeholder={t("ai.llm.inputPlaceholder")}
+                    aria-label={t("ai.llm.inputPlaceholder")}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -276,11 +272,13 @@ export default function LlmChatSection() {
                     variant="brand"
                     onClick={handleSendMessage}
                     disabled={loading || !input.trim()}
-                    aria-label="Gửi tin nhắn"
+                    aria-label={loading ? t("ai.llm.sending") : t("ai.llm.send")}
                     className="h-10 shrink-0 rounded-lg px-4"
                 >
                     <Send className="h-4 w-4" />
-                    <span className="hidden sm:inline">Gửi</span>
+                    <span className="hidden sm:inline">
+                        {loading ? t("ai.llm.sending") : t("ai.llm.send")}
+                    </span>
                 </Button>
             </div>
         </Card>

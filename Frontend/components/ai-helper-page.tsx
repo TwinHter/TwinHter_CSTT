@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Bot, GraduationCap, Puzzle } from "lucide-react";
 import {
     PageContainer,
@@ -14,51 +15,51 @@ import KbSolverSection from "./ai/KbSolverSection";
 
 type AiMode = "llm" | "kb_fix_bug" | "kb_solver";
 
-const MODE_OPTIONS: {
-    id: AiMode;
-    title: string;
-    shortDesc: string;
-    fullDesc: string;
-    iconBg: string;
-    icon: typeof Bot;
-}[] = [
-    {
-        id: "llm",
-        title: "Hỏi đáp AI (LLM)",
-        shortDesc: "Trò chuyện & kiểm tra cú pháp",
-        fullDesc:
-            "Trợ lý AI hỗ trợ kiểm tra cú pháp và giải đáp thắc mắc về bài toán lập trình.",
-        iconBg: "bg-primary/10 text-primary",
-        icon: Bot,
-    },
-    {
-        id: "kb_fix_bug",
-        title: "Sửa lỗi mã nguồn C++",
-        shortDesc: "Phân tích lỗi từ Cơ sở tri thức",
-        fullDesc:
-            "Hệ thống chuyên gia phân tích, phát hiện và gợi ý sửa lỗi cú pháp mã nguồn C/C++.",
-        iconBg: "bg-info/15 text-info",
-        icon: GraduationCap,
-    },
-    {
-        id: "kb_solver",
-        title: "Học giải thuật (Cơ sở tri thức)",
-        shortDesc: "Hướng dẫn & tự luyện quy trình",
-        fullDesc:
-            "Hệ thống suy luận hướng dẫn và tự luyện xây dựng quy trình giải thuật từ dữ liệu đầu vào đến mục tiêu.",
-        iconBg: "bg-warning/15 text-warning",
-        icon: Puzzle,
-    },
-];
+const MODE_ICONS = {
+    llm: Bot,
+    kb_fix_bug: GraduationCap,
+    kb_solver: Puzzle,
+} as const;
 
 export default function AiHelperPage() {
+    const { t } = useTranslation();
     const [mode, setMode] = useState<AiMode>("llm");
 
+    const modeOptions = useMemo(
+        () => [
+            {
+                id: "llm" as const,
+                title: t("ai.modes.llm.title"),
+                shortDesc: t("ai.modes.llm.shortDesc"),
+                fullDesc: t("ai.modes.llm.fullDesc"),
+                iconBg: "bg-primary/10 text-primary",
+                icon: MODE_ICONS.llm,
+            },
+            {
+                id: "kb_fix_bug" as const,
+                title: t("ai.modes.kb_fix_bug.title"),
+                shortDesc: t("ai.modes.kb_fix_bug.shortDesc"),
+                fullDesc: t("ai.modes.kb_fix_bug.fullDesc"),
+                iconBg: "bg-info/15 text-info",
+                icon: MODE_ICONS.kb_fix_bug,
+            },
+            {
+                id: "kb_solver" as const,
+                title: t("ai.modes.kb_solver.title"),
+                shortDesc: t("ai.modes.kb_solver.shortDesc"),
+                fullDesc: t("ai.modes.kb_solver.fullDesc"),
+                iconBg: "bg-warning/15 text-warning",
+                icon: MODE_ICONS.kb_solver,
+            },
+        ],
+        [t],
+    );
+
     const activeOption =
-        MODE_OPTIONS.find((item) => item.id === mode) ?? MODE_OPTIONS[0];
+        modeOptions.find((item) => item.id === mode) ?? modeOptions[0];
     const ActiveIcon = activeOption.icon;
 
-    const modeTabOptions: SegmentedTabOption<AiMode>[] = MODE_OPTIONS.map(
+    const modeTabOptions: SegmentedTabOption<AiMode>[] = modeOptions.map(
         (option) => {
             const Icon = option.icon;
             return {
@@ -74,7 +75,7 @@ export default function AiHelperPage() {
     return (
         <PageContainer fillHeight>
             <PageHeader
-                title="Trợ lý AI"
+                title={t("ai.title")}
                 description={activeOption.fullDesc}
                 icon={<ActiveIcon className="h-5 w-5" />}
             />
@@ -85,7 +86,7 @@ export default function AiHelperPage() {
                 options={modeTabOptions}
                 value={mode}
                 onChange={setMode}
-                ariaLabel="Chọn chế độ trợ lý AI"
+                ariaLabel={t("ai.modeSwitcherLabel")}
             />
 
             {/* Main Content Area */}

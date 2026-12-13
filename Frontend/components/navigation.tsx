@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { BookOpen, CheckSquare, Cpu, Info } from "lucide-react";
 import { Button } from "../components/ui/button";
 import {
@@ -21,13 +22,13 @@ export interface NavigationProps {
 
 const NAV_ITEMS: Array<{
     id: PageType;
-    label: string;
+    labelKey: "nav.intro" | "nav.problems" | "nav.checklist" | "nav.aiHelper";
     icon: typeof Info;
 }> = [
-    { id: "introduction", label: "Giới thiệu", icon: Info },
-    { id: "problems", label: "Bài tập", icon: BookOpen },
-    { id: "checklist", label: "Danh sách luyện tập", icon: CheckSquare },
-    { id: "ai-helper", label: "Trợ lý AI", icon: Cpu },
+    { id: "introduction", labelKey: "nav.intro", icon: Info },
+    { id: "problems", labelKey: "nav.problems", icon: BookOpen },
+    { id: "checklist", labelKey: "nav.checklist", icon: CheckSquare },
+    { id: "ai-helper", labelKey: "nav.aiHelper", icon: Cpu },
 ];
 
 export default function Navigation({
@@ -37,14 +38,19 @@ export default function Navigation({
     isMobileMenuOpen = false,
     onCloseMobileMenu,
 }: NavigationProps) {
+    const { t } = useTranslation();
+
     const handleSelect = (page: PageType) => {
         setCurrentPage(page);
         onCloseMobileMenu?.();
     };
 
     const renderNavList = () => (
-        <nav aria-label="Điều hướng chính" className="flex flex-col gap-1.5 p-3">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+        <nav
+            aria-label={t("nav.navigationLabel")}
+            className="flex flex-col gap-1.5 p-3"
+        >
+            {NAV_ITEMS.map(({ id, labelKey, icon: Icon }) => {
                 const isActive = currentPage === id;
                 return (
                     <Button
@@ -69,7 +75,7 @@ export default function Navigation({
                                     : "text-muted-foreground group-hover:text-foreground"
                             )}
                         />
-                        <span className="truncate">{label}</span>
+                        <span className="truncate">{t(labelKey)}</span>
                     </Button>
                 );
             })}
@@ -80,7 +86,7 @@ export default function Navigation({
         <>
             {/* Desktop collapsible sidebar */}
             <aside
-                aria-label="Thanh điều hướng"
+                aria-label={t("nav.sidebarLabel")}
                 className={cn(
                     "hidden h-screen shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 md:flex",
                     isSidebarOpen
@@ -90,7 +96,7 @@ export default function Navigation({
             >
                 <div className="flex h-16 shrink-0 items-center border-b border-border px-4">
                     <span className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Điều hướng
+                        {t("nav.navigationHeading")}
                     </span>
                 </div>
                 <div className="flex-1 overflow-y-auto">{renderNavList()}</div>
@@ -110,10 +116,10 @@ export default function Navigation({
                         </div>
                         <div className="min-w-0">
                             <DialogTitle className="truncate text-base font-bold tracking-tight text-foreground">
-                                TwinLearn
+                                {t("nav.mobileMenuTitle")}
                             </DialogTitle>
                             <DialogDescription className="sr-only">
-                                Menu điều hướng các trang trong ứng dụng TwinLearn
+                                {t("nav.mobileMenuDesc")}
                             </DialogDescription>
                         </div>
                     </div>

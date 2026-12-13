@@ -2,6 +2,7 @@
 
 import type * as React from "react";
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
     Puzzle,
     RotateCcw,
@@ -40,6 +41,7 @@ export default function SolverModePractice({
     onValidate,
     onReset,
 }: SolverModePracticeProps) {
+    const { t } = useTranslation();
     const [stepSearchTerm, setStepSearchTerm] = useState("");
 
     const isSuccess = aiResult?.status === "Success";
@@ -70,7 +72,7 @@ export default function SolverModePractice({
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                     <h3 className="flex items-center gap-2 text-base font-bold tracking-tight text-foreground">
                         <Puzzle className="h-5 w-5 text-warning" />
-                        Quy trình thiết kế của bạn
+                        {t("ai.kbSolver.practice.yourSteps")}
                     </h3>
                     <div className="flex items-center gap-2">
                         <Button
@@ -82,7 +84,7 @@ export default function SolverModePractice({
                             className="text-muted-foreground hover:text-foreground"
                         >
                             <RotateCcw className="h-4 w-4" />
-                            Làm lại
+                            {t("ai.kbSolver.practice.resetButton")}
                         </Button>
                         <Button
                             type="button"
@@ -101,25 +103,25 @@ export default function SolverModePractice({
                             {isAnalyzing ? (
                                 <>
                                     <Loader2 className="h-4 w-4 animate-spin" />
-                                    Đang kiểm tra...
+                                    {t("ai.kbSolver.practice.checking")}
                                 </>
                             ) : isSuccess ? (
                                 <>
                                     <CheckCircle2 className="h-4 w-4" />
-                                    Chính xác
+                                    {t("ai.kbSolver.practice.correctTitle")}
                                 </>
                             ) : isError ? (
                                 <>
                                     <XCircle className="h-4 w-4" />
-                                    Chưa đúng
+                                    {t("ai.kbSolver.practice.incorrectTitle")}
                                 </>
                             ) : isFailed ? (
                                 <>
                                     <AlertTriangle className="h-4 w-4" />
-                                    Lỗi hệ thống
+                                    {t("errors.network.serverError")}
                                 </>
                             ) : (
-                                "Kiểm tra"
+                                t("ai.kbSolver.practice.checkButton")
                             )}
                         </Button>
                     </div>
@@ -147,16 +149,16 @@ export default function SolverModePractice({
                         <div className="min-w-0">
                             <p className="font-bold">
                                 {isSuccess
-                                    ? "Tuyệt vời!"
+                                    ? t("ai.kbSolver.practice.correctTitle")
                                     : isError
-                                      ? "Quy trình chưa chính xác"
-                                      : "Lỗi hệ thống"}
+                                      ? t("ai.kbSolver.practice.incorrectTitle")
+                                      : t("errors.network.serverError")}
                             </p>
                             <p className="mt-0.5 text-xs leading-relaxed text-foreground">
                                 {isSuccess
-                                    ? "Bạn đã xây dựng quy trình giải quyết bài toán hoàn toàn chính xác."
+                                    ? t("ai.kbSolver.guide.goalReached")
                                     : aiResult?.error ||
-                                      "Không có thông tin chi tiết."}
+                                      t("errors.network.unknownError")}
                             </p>
                         </div>
                     </div>
@@ -178,8 +180,8 @@ export default function SolverModePractice({
                                 variant="empty"
                                 compact
                                 icon={<Plus className="h-5 w-5" />}
-                                title="Chưa có bước nào trong quy trình"
-                                description="Chọn các bước từ Thư viện bước giải ở bên cạnh để ghép thành quy trình hoàn chỉnh."
+                                title={t("ai.kbSolver.practice.emptySelected")}
+                                description={t("ai.kbSolver.practice.subtitle")}
                                 className="border-none bg-transparent"
                             />
                         </div>
@@ -205,8 +207,8 @@ export default function SolverModePractice({
                                         );
                                         if (!isSuccess) onReset();
                                     }}
-                                    aria-label={`Xóa bước ${step.label}`}
-                                    title="Xóa bước này"
+                                    aria-label={`${t("common.delete")} ${step.label}`}
+                                    title={t("common.delete")}
                                     className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100"
                                 >
                                     <Trash2 className="h-4 w-4" />
@@ -223,7 +225,7 @@ export default function SolverModePractice({
                 <div className="border-b border-border bg-surface-subtle/60 p-3">
                     <div className="mb-2.5 flex items-center justify-between gap-2">
                         <h4 className="text-sm font-bold tracking-tight text-foreground">
-                            Thư viện bước giải
+                            {t("ai.kbSolver.practice.availableSteps")}
                         </h4>
                         <Badge variant="neutral" className="font-mono">
                             {filteredSteps.length}
@@ -231,8 +233,8 @@ export default function SolverModePractice({
                     </div>
                     <IconInput
                         type="text"
-                        placeholder="Tìm kiếm bước giải..."
-                        aria-label="Tìm kiếm bước giải"
+                        placeholder={t("common.search")}
+                        aria-label={t("common.search")}
                         value={stepSearchTerm}
                         onChange={(e) => setStepSearchTerm(e.target.value)}
                         leftIcon={<Search className="h-3.5 w-3.5" />}
@@ -241,7 +243,7 @@ export default function SolverModePractice({
                                 <button
                                     type="button"
                                     onClick={() => setStepSearchTerm("")}
-                                    aria-label="Xóa từ khóa tìm kiếm"
+                                    aria-label={t("common.close")}
                                     className="rounded p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
                                 >
                                     <X className="h-3.5 w-3.5" />
@@ -259,6 +261,7 @@ export default function SolverModePractice({
                             <button
                                 type="button"
                                 key={step.id}
+                                title={t("ai.kbSolver.practice.addStep")}
                                 onClick={() => {
                                     setUserPipeline((prev) => [...prev, step]);
                                     if (aiResult?.status !== "Success") {
@@ -282,9 +285,13 @@ export default function SolverModePractice({
                         <StateMessage
                             variant="empty"
                             compact
-                            title="Không tìm thấy bước giải"
-                            description="Thử từ khóa khác hoặc xóa bộ lọc tìm kiếm."
-                            actionLabel={stepSearchTerm ? "Xóa tìm kiếm" : undefined}
+                            title={t("common.noResults")}
+                            description={t("problems.emptyFilteredDesc")}
+                            actionLabel={
+                                stepSearchTerm
+                                    ? t("common.clearFilters")
+                                    : undefined
+                            }
                             onAction={
                                 stepSearchTerm
                                     ? () => setStepSearchTerm("")

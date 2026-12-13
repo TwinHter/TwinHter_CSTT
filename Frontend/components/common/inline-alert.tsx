@@ -5,6 +5,7 @@ import {
     Info,
     X,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
@@ -70,6 +71,7 @@ export function InlineAlert({
     onDismiss,
     className,
 }: InlineAlertProps) {
+    const { t } = useTranslation();
     const styles = VARIANT_STYLES[variant];
 
     return (
@@ -117,8 +119,8 @@ export function InlineAlert({
                 <button
                     type="button"
                     onClick={onDismiss}
-                    aria-label="Đóng thông báo"
-                    title="Đóng thông báo"
+                    aria-label={t("common.dismissAlert")}
+                    title={t("common.dismissAlert")}
                     className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     <X className="h-4 w-4" />

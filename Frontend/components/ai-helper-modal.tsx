@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Check, Copy, Loader2, RefreshCw, Sparkles } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { AppDialog } from "../components/common/app-dialog";
@@ -15,17 +16,20 @@ export default function AiHelperModal({
     problem,
     onClose,
 }: AiHelperModalProps) {
+    const { t, i18n } = useTranslation();
     const [analysis, setAnalysis] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    const primaryTopic = problem.topics?.[0]?.name ?? "thuật toán cơ bản";
+    const primaryTopic = problem.topics?.[0]?.name ?? t("common.other");
 
     const analyzeCode = async () => {
         setLoading(true);
         await new Promise((resolve) => setTimeout(resolve, 1500));
         setAnalysis(
-            `## Phân tích bài toán "${problem.title}"\n\n**Hướng tiếp cận:**\nBài toán này vận dụng kiến thức về ${primaryTopic}. Lời giải tối ưu thường chia bài toán lớn thành các bài toán con và kết hợp kết quả hợp lý.\n\n**Độ phức tạp dự kiến:**\n- Thời gian: O(n log n)\n- Bộ nhớ: O(n)\n\n**Các bước thực hiện chính:**\n- Đọc và chuẩn hóa dữ liệu đầu vào\n- Áp dụng thuật toán phù hợp với giới hạn bài toán\n- Kiểm tra biên và xuất kết quả\n\n**Lỗi thường gặp:**\n- Quên xử lý trường hợp đầu vào rỗng hoặc kích thước nhỏ\n- Tràn số nguyên với dữ liệu lớn\n- Lỗi lệch chỉ số (off-by-one) trong vòng lặp`
+            i18n.language === "vi"
+                ? `## Phân tích bài toán "${problem.title}"\n\n**Hướng tiếp cận:**\nBài toán này vận dụng kiến thức về ${primaryTopic}. Lời giải tối ưu thường chia bài toán lớn thành các bài toán con và kết hợp kết quả hợp lý.\n\n**Độ phức tạp dự kiến:**\n- Thời gian: O(n log n)\n- Bộ nhớ: O(n)\n\n**Các bước thực hiện chính:**\n- Đọc và chuẩn hóa dữ liệu đầu vào\n- Áp dụng thuật toán phù hợp với giới hạn bài toán\n- Kiểm tra biên và xuất kết quả\n\n**Lỗi thường gặp:**\n- Quên xử lý trường hợp đầu vào rỗng hoặc kích thước nhỏ\n- Tràn số nguyên với dữ liệu lớn\n- Lỗi lệch chỉ số (off-by-one) trong vòng lặp`
+                : `## Problem Analysis: "${problem.title}"\n\n**Approach:**\nThis problem builds on ${primaryTopic}. An optimal solution typically breaks the problem into smaller subproblems and combines their results efficiently.\n\n**Expected Complexity:**\n- Time: O(n log n)\n- Space: O(n)\n\n**Key Implementation Steps:**\n- Read and normalize the input data\n- Apply an algorithm suited to the problem constraints\n- Verify edge cases and output the result\n\n**Common Pitfalls:**\n- Missing empty or minimal input edge cases\n- Integer overflow on large inputs\n- Off-by-one errors in loops`
         );
         setLoading(false);
     };
@@ -48,8 +52,7 @@ export default function AiHelperModal({
             icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
             title={problem.title}
             description={
-                problem.description?.trim() ||
-                "Nhận phân tích hướng tiếp cận và gợi ý giải bài từ Trợ lý AI"
+                problem.description?.trim() || t("ai.modal.description")
             }
             footer={
                 <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -67,7 +70,7 @@ export default function AiHelperModal({
                                             className="h-4 w-4 text-success"
                                             aria-hidden="true"
                                         />
-                                        <span>Đã sao chép</span>
+                                        <span>{t("common.copied")}</span>
                                     </>
                                 ) : (
                                     <>
@@ -75,7 +78,7 @@ export default function AiHelperModal({
                                             className="h-4 w-4"
                                             aria-hidden="true"
                                         />
-                                        <span>Sao chép phân tích</span>
+                                        <span>{t("common.copy")}</span>
                                     </>
                                 )}
                             </Button>
@@ -103,8 +106,8 @@ export default function AiHelperModal({
                                 )}
                                 <span>
                                     {loading
-                                        ? "Đang phân tích..."
-                                        : "Phân tích lại"}
+                                        ? t("ai.kbFixBug.analyzing")
+                                        : t("common.retry")}
                                 </span>
                             </Button>
                         )}
@@ -113,7 +116,7 @@ export default function AiHelperModal({
                             variant="outline"
                             onClick={onClose}
                         >
-                            Đóng
+                            {t("common.close")}
                         </Button>
                     </div>
                 </div>
@@ -125,11 +128,10 @@ export default function AiHelperModal({
                         <Sparkles className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <h3 className="text-base font-bold text-foreground">
-                        Phân tích bài toán cùng Trợ lý AI
+                        {t("ai.modal.title")}
                     </h3>
                     <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
-                        Nhận gợi ý hướng tiếp cận, đánh giá độ phức tạp và các
-                        lỗi thường gặp cho bài toán này.
+                        {t("ai.modal.description")}
                     </p>
                     <Button
                         type="button"
@@ -145,7 +147,7 @@ export default function AiHelperModal({
                                     className="h-4 w-4 animate-spin"
                                     aria-hidden="true"
                                 />
-                                <span>Đang phân tích...</span>
+                                <span>{t("ai.kbFixBug.analyzing")}</span>
                             </>
                         ) : (
                             <>
@@ -153,7 +155,7 @@ export default function AiHelperModal({
                                     className="h-4 w-4"
                                     aria-hidden="true"
                                 />
-                                <span>Phân tích cùng AI</span>
+                                <span>{t("ai.modal.title")}</span>
                             </>
                         )}
                     </Button>

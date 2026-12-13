@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { BookOpen, Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navigation, { type PageType } from "../components/navigation";
@@ -88,6 +89,7 @@ function AuthenticatedApp() {
 }
 
 export default function App() {
+    const { t } = useTranslation();
     const { isAuthenticated, isLoading } = useAuth();
 
     if (isLoading) {
@@ -106,7 +108,7 @@ export default function App() {
                             aria-hidden="true"
                         />
                         <p className="text-sm font-medium text-foreground">
-                            Đang kiểm tra phiên đăng nhập...
+                            {t("auth.loadingSession")}
                         </p>
                     </div>
                 </div>

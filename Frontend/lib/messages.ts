@@ -1,46 +1,116 @@
 import { isAxiosError } from "axios";
 
-export const ERROR_CODES = {
-    "AUTH.USERNAME_EXISTS": "Tên đăng nhập đã tồn tại",
-    "AUTH.EMAIL_EXISTS": "Email đã được sử dụng",
-    "AUTH.INVALID_CREDENTIALS": "Tên đăng nhập/email hoặc mật khẩu không đúng",
-    "AUTH.INVALID_REFRESH_TOKEN":
-        "Phiên đăng nhập không hợp lệ, vui lòng đăng nhập lại",
-    "AUTH.USER_NOT_FOUND": "Không tìm thấy tài khoản",
-    "AUTH.UNAUTHORIZED": "Bạn cần đăng nhập để tiếp tục",
-    "CHECKLIST.NOT_FOUND": "Không tìm thấy danh sách bài tập",
-    "CHECKLIST.FORBIDDEN": "Bạn không có quyền truy cập danh sách bài tập này",
-    "CHECKLIST.DUPLICATE_PROBLEM": "Bài tập này đã có trong danh sách",
-    "HISTORY.NOT_FOUND": "Không tìm thấy lịch sử luyện tập",
-    "HISTORY.FORBIDDEN": "Bạn không có quyền truy cập lịch sử này",
+import i18n from "../src/i18n";
+
+const ERROR_CODE_KEYS = {
+    "AUTH.USERNAME_EXISTS": "errors.codes.AUTH_USERNAME_EXISTS",
+    "AUTH.EMAIL_EXISTS": "errors.codes.AUTH_EMAIL_EXISTS",
+    "AUTH.INVALID_CREDENTIALS": "errors.codes.AUTH_INVALID_CREDENTIALS",
+    "AUTH.INVALID_REFRESH_TOKEN": "errors.codes.AUTH_INVALID_REFRESH_TOKEN",
+    "AUTH.USER_NOT_FOUND": "errors.codes.AUTH_USER_NOT_FOUND",
+    "AUTH.UNAUTHORIZED": "errors.codes.AUTH_UNAUTHORIZED",
+    "CHECKLIST.NOT_FOUND": "errors.codes.CHECKLIST_NOT_FOUND",
+    "CHECKLIST.FORBIDDEN": "errors.codes.CHECKLIST_FORBIDDEN",
+    "CHECKLIST.DUPLICATE_PROBLEM": "errors.codes.CHECKLIST_DUPLICATE_PROBLEM",
+    "HISTORY.NOT_FOUND": "errors.codes.HISTORY_NOT_FOUND",
+    "HISTORY.FORBIDDEN": "errors.codes.HISTORY_FORBIDDEN",
 } as const;
 
-export type ErrorCode = keyof typeof ERROR_CODES;
+export type ErrorCode = keyof typeof ERROR_CODE_KEYS;
+
+export const ERROR_CODES: Readonly<Record<ErrorCode, string>> = {
+    get "AUTH.USERNAME_EXISTS"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.USERNAME_EXISTS"]);
+    },
+    get "AUTH.EMAIL_EXISTS"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.EMAIL_EXISTS"]);
+    },
+    get "AUTH.INVALID_CREDENTIALS"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.INVALID_CREDENTIALS"]);
+    },
+    get "AUTH.INVALID_REFRESH_TOKEN"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.INVALID_REFRESH_TOKEN"]);
+    },
+    get "AUTH.USER_NOT_FOUND"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.USER_NOT_FOUND"]);
+    },
+    get "AUTH.UNAUTHORIZED"() {
+        return i18n.t(ERROR_CODE_KEYS["AUTH.UNAUTHORIZED"]);
+    },
+    get "CHECKLIST.NOT_FOUND"() {
+        return i18n.t(ERROR_CODE_KEYS["CHECKLIST.NOT_FOUND"]);
+    },
+    get "CHECKLIST.FORBIDDEN"() {
+        return i18n.t(ERROR_CODE_KEYS["CHECKLIST.FORBIDDEN"]);
+    },
+    get "CHECKLIST.DUPLICATE_PROBLEM"() {
+        return i18n.t(ERROR_CODE_KEYS["CHECKLIST.DUPLICATE_PROBLEM"]);
+    },
+    get "HISTORY.NOT_FOUND"() {
+        return i18n.t(ERROR_CODE_KEYS["HISTORY.NOT_FOUND"]);
+    },
+    get "HISTORY.FORBIDDEN"() {
+        return i18n.t(ERROR_CODE_KEYS["HISTORY.FORBIDDEN"]);
+    },
+};
 
 export const MESSAGES = {
     auth: {
-        loginSuccess: "Đăng nhập thành công",
-        registerSuccess: "Đăng ký tài khoản thành công",
-        logoutSuccess: "Đã đăng xuất",
-        sessionExpired: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
-        loginFailed: "Đăng nhập thất bại, vui lòng thử lại",
-        registerFailed: "Đăng ký thất bại, vui lòng thử lại",
-        invalidCredentials: "Tên đăng nhập/email hoặc mật khẩu không đúng",
-        accountExists: "Tên đăng nhập hoặc email đã tồn tại",
+        get loginSuccess() {
+            return i18n.t("auth.messages.loginSuccess");
+        },
+        get registerSuccess() {
+            return i18n.t("auth.messages.registerSuccess");
+        },
+        get logoutSuccess() {
+            return i18n.t("auth.messages.logoutSuccess");
+        },
+        get sessionExpired() {
+            return i18n.t("auth.messages.sessionExpired");
+        },
+        get loginFailed() {
+            return i18n.t("auth.messages.loginFailed");
+        },
+        get registerFailed() {
+            return i18n.t("auth.messages.registerFailed");
+        },
+        get invalidCredentials() {
+            return i18n.t("auth.messages.invalidCredentials");
+        },
+        get accountExists() {
+            return i18n.t("auth.messages.accountExists");
+        },
     },
     validation: {
-        usernameOrEmailRequired: "Vui lòng nhập tên đăng nhập hoặc email",
-        usernameRequired: "Vui lòng nhập tên đăng nhập",
-        usernameLength: "Tên đăng nhập phải từ 3 đến 50 ký tự",
-        emailInvalid: "Vui lòng nhập địa chỉ email hợp lệ",
-        passwordMinLength: "Mật khẩu phải có ít nhất 6 ký tự",
-        passwordMismatch: "Mật khẩu xác nhận không khớp",
+        get usernameOrEmailRequired() {
+            return i18n.t("auth.validation.usernameOrEmailRequired");
+        },
+        get usernameRequired() {
+            return i18n.t("auth.validation.usernameRequired");
+        },
+        get usernameLength() {
+            return i18n.t("auth.validation.usernameLength");
+        },
+        get emailInvalid() {
+            return i18n.t("auth.validation.emailInvalid");
+        },
+        get passwordMinLength() {
+            return i18n.t("auth.validation.passwordMinLength");
+        },
+        get passwordMismatch() {
+            return i18n.t("auth.validation.passwordMismatch");
+        },
     },
     network: {
-        connectionError:
-            "Không thể kết nối tới máy chủ, vui lòng kiểm tra kết nối mạng",
-        serverError: "Lỗi máy chủ, vui lòng thử lại sau",
-        unknownError: "Đã xảy ra lỗi, vui lòng thử lại",
+        get connectionError() {
+            return i18n.t("errors.network.connectionError");
+        },
+        get serverError() {
+            return i18n.t("errors.network.serverError");
+        },
+        get unknownError() {
+            return i18n.t("errors.network.unknownError");
+        },
     },
 } as const;
 
@@ -52,7 +122,7 @@ interface ApiErrorPayload {
 }
 
 function isErrorCode(value: string): value is ErrorCode {
-    return Object.prototype.hasOwnProperty.call(ERROR_CODES, value);
+    return Object.prototype.hasOwnProperty.call(ERROR_CODE_KEYS, value);
 }
 
 export function resolveApiErrorMessage(
@@ -63,11 +133,11 @@ export function resolveApiErrorMessage(
         const data = error.response?.data as ApiErrorPayload | undefined;
 
         if (data?.code && isErrorCode(data.code)) {
-            return ERROR_CODES[data.code];
+            return i18n.t(ERROR_CODE_KEYS[data.code]);
         }
         if (data?.message) {
             return isErrorCode(data.message)
-                ? ERROR_CODES[data.message]
+                ? i18n.t(ERROR_CODE_KEYS[data.message])
                 : data.message;
         }
         if (data?.error) {

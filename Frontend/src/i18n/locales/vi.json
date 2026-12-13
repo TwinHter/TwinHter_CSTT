@@ -1,0 +1,400 @@
+{
+  "common": {
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "add": "Thêm",
+    "delete": "Xóa",
+    "confirm": "Xác nhận",
+    "retry": "Thử lại",
+    "back": "Quay lại",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyCode": "Sao chép mã",
+    "copiedCode": "Đã sao chép mã",
+    "dismissAlert": "Đóng thông báo",
+    "progress": "Tiến độ",
+    "loading": "Đang tải...",
+    "unknown": "Không rõ",
+    "all": "Tất cả",
+    "other": "Khác",
+    "search": "Tìm kiếm",
+    "clearFilters": "Xóa bộ lọc",
+    "noResults": "Không tìm thấy kết quả",
+    "switchThemeLight": "Bật chế độ sáng",
+    "switchThemeDark": "Bật chế độ tối",
+    "switchLanguage": "Chuyển ngôn ngữ sang {{language}}",
+    "languageEn": "Tiếng Anh",
+    "languageVi": "Tiếng Việt",
+    "viewDetails": "Xem chi tiết"
+  },
+  "nav": {
+    "brand": "TwinLearn",
+    "intro": "Giới thiệu",
+    "problems": "Bài tập",
+    "checklist": "Danh sách luyện tập",
+    "aiHelper": "Trợ lý AI",
+    "openMenu": "Mở menu điều hướng",
+    "closeMenu": "Đóng menu điều hướng",
+    "collapseSidebar": "Thu gọn thanh điều hướng",
+    "expandSidebar": "Mở rộng thanh điều hướng",
+    "searchHistory": "Lịch sử tìm kiếm",
+    "account": "Tài khoản",
+    "logout": "Đăng xuất",
+    "navigationLabel": "Điều hướng chính",
+    "sidebarLabel": "Thanh điều hướng",
+    "navigationHeading": "Điều hướng",
+    "mobileMenuTitle": "TwinLearn",
+    "mobileMenuDesc": "Menu điều hướng các trang trong ứng dụng TwinLearn"
+  },
+  "auth": {
+    "tagline": "Nền tảng học lập trình thi đấu thông minh",
+    "tabsLabel": "Chọn đăng nhập hoặc đăng ký",
+    "loginTab": "Đăng nhập",
+    "registerTab": "Đăng ký",
+    "loginTitle": "Chào mừng trở lại",
+    "loginDesc": "Đăng nhập để tiếp tục theo dõi tiến độ luyện tập của bạn.",
+    "registerTitle": "Tạo tài khoản mới",
+    "registerDesc": "Bắt đầu xây dựng lộ trình ôn tập thuật toán cá nhân.",
+    "identifierLabel": "Tên đăng nhập hoặc Email",
+    "identifierPlaceholder": "Nhập tên đăng nhập hoặc email",
+    "usernameLabel": "Tên đăng nhập",
+    "usernamePlaceholder": "vd: coder_vn",
+    "emailLabel": "Email",
+    "emailPlaceholder": "ten@example.com",
+    "passwordLabel": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "confirmPasswordLabel": "Xác nhận mật khẩu",
+    "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+    "loginSubmit": "Đăng nhập",
+    "registerSubmit": "Đăng ký",
+    "submitting": "Đang xử lý...",
+    "noAccount": "Chưa có tài khoản?",
+    "hasAccount": "Đã có tài khoản?",
+    "switchToRegister": "Đăng ký ngay",
+    "switchToLogin": "Đăng nhập",
+    "loadingSession": "Đang kiểm tra phiên đăng nhập...",
+    "messages": {
+      "loginSuccess": "Đăng nhập thành công",
+      "registerSuccess": "Đăng ký tài khoản thành công",
+      "logoutSuccess": "Đã đăng xuất",
+      "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
+      "loginFailed": "Đăng nhập thất bại, vui lòng thử lại",
+      "registerFailed": "Đăng ký thất bại, vui lòng thử lại",
+      "invalidCredentials": "Tên đăng nhập/email hoặc mật khẩu không đúng",
+      "accountExists": "Tên đăng nhập hoặc email đã tồn tại"
+    },
+    "validation": {
+      "usernameOrEmailRequired": "Vui lòng nhập tên đăng nhập hoặc email",
+      "usernameRequired": "Vui lòng nhập tên đăng nhập",
+      "usernameLength": "Tên đăng nhập phải từ 3 đến 50 ký tự",
+      "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ",
+      "passwordMinLength": "Mật khẩu phải có ít nhất 6 ký tự",
+      "passwordMismatch": "Mật khẩu xác nhận không khớp"
+    }
+  },
+  "intro": {
+    "badge": "Nền tảng học thuật toán thông minh",
+    "heroTitle": "TwinLearn",
+    "heroSubtitle": "Nền tảng học lập trình thi đấu giúp bạn rèn luyện tư duy thuật toán qua kho bài tập chọn lọc, danh sách luyện tập cá nhân và trợ lý AI hỗ trợ tức thì.",
+    "exploreProblems": "Khám phá bài tập",
+    "openChecklist": "Mở danh sách luyện tập",
+    "featuresTitle": "Tính năng nổi bật",
+    "featuresSubtitle": "Mọi công cụ cần thiết để luyện tập thuật toán hiệu quả",
+    "features": {
+      "problems": {
+        "title": "Kho bài tập phong phú",
+        "desc": "Duyệt, lọc theo chủ đề và quản lý hàng ngàn bài toán từ các nền tảng quen thuộc như Codeforces và LeetCode."
+      },
+      "checklist": {
+        "title": "Danh sách luyện tập cá nhân",
+        "desc": "Xây dựng lộ trình ôn tập riêng, cập nhật trạng thái hoàn thành và theo dõi tiến độ mỗi ngày."
+      },
+      "ai": {
+        "title": "Trợ lý AI thông minh",
+        "desc": "Kiểm tra cú pháp, tra cứu cơ sở tri thức và nhận gợi ý giải bài nhanh chóng ngay trong quá trình luyện tập."
+      }
+    },
+    "workflowTitle": "Quy trình luyện tập hiệu quả",
+    "workflowSubtitle": "Ba bước đơn giản để duy trì thói quen học thuật toán",
+    "steps": {
+      "step1": {
+        "title": "Chọn bài tập phù hợp",
+        "desc": "Tìm kiếm theo độ khó, nguồn đề hoặc chủ đề thuật toán bạn đang muốn cải thiện."
+      },
+      "step2": {
+        "title": "Lưu vào danh sách luyện tập",
+        "desc": "Ghi chú mục tiêu và theo dõi các bài toán đang làm hoặc đã hoàn thành một cách trực quan."
+      },
+      "step3": {
+        "title": "Phân tích cùng Trợ lý AI",
+        "desc": "Khi gặp khó khăn, hỏi Trợ lý AI để kiểm tra lỗi cú pháp hoặc tìm hướng tiếp cận tối ưu."
+      }
+    },
+    "ctaTitle": "Sẵn sàng bắt đầu luyện tập hôm nay?",
+    "ctaSubtitle": "Chọn một bài toán phù hợp với trình độ hoặc hỏi Trợ lý AI để bắt đầu ngay.",
+    "ctaButton": "Khám phá bài tập ngay"
+  },
+  "problems": {
+    "title": "Kho bài tập",
+    "description": "Tìm kiếm, lọc theo chủ đề hoặc độ khó và lưu bài tập vào danh sách luyện tập cá nhân.",
+    "searchPlaceholder": "Tìm theo tên bài, chủ đề hoặc nguồn đề...",
+    "sourceLabel": "Nguồn đề",
+    "difficultyLabel": "Độ khó",
+    "topicLabel": "Chủ đề",
+    "allTopics": "Tất cả chủ đề",
+    "sourceOther": "Khác",
+    "minDifficulty": "Độ khó tối thiểu",
+    "maxDifficulty": "Độ khó tối đa",
+    "any": "Bất kỳ",
+    "apply": "Áp dụng",
+    "clearFilters": "Xóa bộ lọc",
+    "presets": {
+      "easy": "Dễ",
+      "medium": "Trung bình",
+      "hard": "Khó"
+    },
+    "loadingTitle": "Đang tải danh sách bài tập...",
+    "loadingDesc": "Vui lòng đợi trong giây lát.",
+    "errorTitle": "Không thể tải danh sách bài tập",
+    "errorDesc": "Đã xảy ra lỗi khi tải kho bài tập.",
+    "emptyTitle": "Chưa có bài tập nào",
+    "emptyDesc": "Hiện chưa có bài tập nào trong hệ thống.",
+    "emptyFilteredTitle": "Không tìm thấy bài tập phù hợp",
+    "emptyFilteredDesc": "Thử thay đổi từ khóa tìm kiếm hoặc xóa bộ lọc đang áp dụng.",
+    "count": "{{count}} bài tập",
+    "viewDetail": "Xem chi tiết",
+    "addToChecklist": "Thêm vào danh sách",
+    "openExternal": "Mở đề bài"
+  },
+  "problemDetail": {
+    "title": "Chi tiết bài tập",
+    "description": "Xem đề bài, chủ đề và lời giải tham khảo.",
+    "statement": "Đề bài",
+    "noDescription": "Chưa có mô tả chi tiết cho bài tập này.",
+    "topics": "Chủ đề",
+    "solutionCode": "Lời giải tham khảo",
+    "solutionSpoilerHint": "Hãy thử tự giải bài tập trước khi xem lời giải tham khảo.",
+    "viewSolution": "Xem lời giải",
+    "confirmSolutionTitle": "Xem lời giải tham khảo?",
+    "confirmSolutionDesc": "Bạn có chắc muốn mở lời giải tham khảo không? Tự suy nghĩ trước sẽ giúp rèn tư duy giải thuật tốt hơn.",
+    "noSolution": "Chưa có lời giải tham khảo cho bài tập này.",
+    "openLink": "Mở đề bài gốc",
+    "askAi": "Hỏi Trợ lý AI",
+    "addToChecklist": "Thêm vào danh sách",
+    "removeFromChecklist": "Xóa khỏi danh sách",
+    "addedToChecklist": "Đã thêm vào danh sách",
+    "confirmTitle": "Thêm vào danh sách luyện tập",
+    "confirmDesc": "Bạn có chắc muốn thêm bài tập này vào danh sách luyện tập không?"
+  },
+  "checklist": {
+    "title": "Danh sách luyện tập",
+    "description": "Lập kế hoạch ôn tập, cập nhật trạng thái hoàn thành và duy trì tiến độ.",
+    "addNew": "Thêm mục mới",
+    "yourTasks": "Mục tiêu của bạn",
+    "panelTitle": "Tiến độ luyện tập",
+    "progressLabel": "Tiến độ tổng thể",
+    "completedCount": "{{completed}} / {{total}} hoàn thành",
+    "filterLabel": "Lọc công việc theo trạng thái",
+    "filters": {
+      "all": "Tất cả",
+      "incomplete": "Chưa xong",
+      "completed": "Hoàn thành"
+    },
+    "status": {
+      "Completed": "Hoàn thành",
+      "InProgress": "Đang làm",
+      "NotCompleted": "Chưa làm"
+    },
+    "loadingTitle": "Đang tải danh sách luyện tập...",
+    "loadingDesc": "Đang lấy dữ liệu luyện tập của bạn.",
+    "errorTitle": "Không thể tải danh sách luyện tập",
+    "errorDesc": "Đã xảy ra lỗi khi tải danh sách luyện tập.",
+    "emptyTitle": "Danh sách luyện tập đang trống",
+    "emptyDesc": "Thêm mục tiêu cá nhân hoặc chọn bài tập từ kho để bắt đầu.",
+    "emptyFilteredTitle": "Không có mục nào khớp bộ lọc",
+    "emptyFilteredDesc": "Chọn bộ lọc trạng thái khác để xem thêm.",
+    "deleteItem": "Xóa mục",
+    "toggleComplete": "Đánh dấu hoàn thành",
+    "viewProblem": "Xem bài tập",
+    "statsTitle": "Thống kê",
+    "totalTasks": "Tổng số mục",
+    "completedTasks": "Đã hoàn thành",
+    "remainingTasks": "Còn lại",
+    "addModal": {
+      "title": "Thêm vào danh sách luyện tập",
+      "desc": "Tạo ghi chú cá nhân hoặc chọn bài tập từ kho đề.",
+      "tabManual": "Ghi chú tự nhập",
+      "tabFromProblems": "Từ kho bài tập",
+      "noteLabel": "Nội dung ghi chú",
+      "notePlaceholder": "vd: Ôn lại quy hoạch động trên cây...",
+      "searchProblemLabel": "Tìm kiếm bài tập",
+      "searchProblemPlaceholder": "Nhập tên bài hoặc chủ đề...",
+      "selectedProblem": "Bài tập đã chọn",
+      "submit": "Thêm vào danh sách",
+      "submitting": "Đang thêm...",
+      "emptyProblems": "Chưa có bài tập nào để chọn.",
+      "noMatchingProblems": "Không tìm thấy bài tập phù hợp."
+    }
+  },
+  "history": {
+    "title": "Lịch sử tìm kiếm",
+    "description": "Xem lại các câu hỏi và phản hồi trước đây với Trợ lý AI.",
+    "detailTitle": "Chi tiết câu hỏi AI",
+    "askedAt": "Đã hỏi {{time}}",
+    "searchPlaceholder": "Tìm theo câu hỏi, phản hồi hoặc công cụ...",
+    "loadingTitle": "Đang tải lịch sử...",
+    "emptyTitle": "Chưa có lịch sử nào",
+    "emptyDesc": "Các câu hỏi bạn gửi cho Trợ lý AI sẽ xuất hiện tại đây.",
+    "noMatchTitle": "Không tìm thấy lịch sử phù hợp",
+    "noMatchDesc": "Thử tìm kiếm với từ khóa khác.",
+    "inputLabel": "Câu hỏi của bạn",
+    "responseLabel": "Phản hồi từ AI",
+    "engineLabel": "Công cụ",
+    "backToList": "Quay lại danh sách",
+    "itemCount": "{{count}} mục",
+    "engineGemini": "Trợ lý AI",
+    "engineKb": "Cơ sở tri thức",
+    "justNow": "Vừa xong",
+    "secondsAgo": "{{count}} giây trước",
+    "minutesAgo": "{{count}} phút trước",
+    "hoursAgo": "{{count}} giờ trước",
+    "daysAgo": "{{count}} ngày trước"
+  },
+  "ai": {
+    "title": "Trợ lý AI",
+    "modeSwitcherLabel": "Chọn chế độ trợ lý AI",
+    "modes": {
+      "llm": {
+        "title": "Hỏi đáp AI (LLM)",
+        "shortDesc": "Trò chuyện & kiểm tra cú pháp",
+        "fullDesc": "Trợ lý AI hỗ trợ kiểm tra cú pháp và giải đáp thắc mắc về bài toán lập trình."
+      },
+      "kb_fix_bug": {
+        "title": "Sửa lỗi mã nguồn C++",
+        "shortDesc": "Phân tích lỗi từ Cơ sở tri thức",
+        "fullDesc": "Hệ thống chuyên gia phân tích, phát hiện và gợi ý sửa lỗi cú pháp mã nguồn C/C++."
+      },
+      "kb_solver": {
+        "title": "Học giải thuật (Cơ sở tri thức)",
+        "shortDesc": "Hướng dẫn & tự luyện quy trình",
+        "fullDesc": "Hệ thống suy luận hướng dẫn và tự luyện xây dựng quy trình giải thuật từ dữ liệu đầu vào đến mục tiêu."
+      }
+    },
+    "llm": {
+      "title": "Trò chuyện AI",
+      "taskLabel": "Loại tác vụ",
+      "syntaxCheck": "Kiểm tra cú pháp",
+      "solver": "Hỗ trợ giải bài",
+      "newChat": "Cuộc trò chuyện mới",
+      "emptyTitle": "Bắt đầu cuộc trò chuyện",
+      "emptyDesc": "Dán mã nguồn để kiểm tra cú pháp hoặc đặt bất kỳ câu hỏi nào về thuật toán.",
+      "inputPlaceholder": "Nhập câu hỏi hoặc dán mã nguồn của bạn...",
+      "send": "Gửi",
+      "sending": "Đang gửi...",
+      "connectionError": "Không thể kết nối tới dịch vụ AI. Vui lòng kiểm tra kết nối và thử lại.",
+      "requestFailed": "Không thể xử lý yêu cầu. Vui lòng thử lại.",
+      "noResponse": "Không nhận được phản hồi từ dịch vụ AI.",
+      "modelLabel": "Mô hình",
+      "timeMs": "{{ms}} ms"
+    },
+    "kbFixBug": {
+      "title": "Phân tích cú pháp C/C++",
+      "subtitle": "Dán mã nguồn C/C++ bên dưới để phát hiện lỗi và nhận gợi ý sửa lỗi.",
+      "codeLabel": "Mã nguồn C/C++",
+      "codePlaceholder": "Dán mã nguồn C/C++ của bạn vào đây...",
+      "analyze": "Phân tích mã",
+      "analyzing": "Đang phân tích...",
+      "clear": "Xóa",
+      "resultTitle": "Kết quả phân tích",
+      "noErrorsTitle": "Không phát hiện lỗi cú pháp",
+      "noErrorsDesc": "Mã nguồn của bạn đã vượt qua các kiểm tra cú pháp của cơ sở tri thức.",
+      "errorsFound": "Phát hiện {{count}} lỗi",
+      "lineLabel": "Dòng {{line}}",
+      "suggestionLabel": "Gợi ý sửa",
+      "fixedCodeTitle": "Mã nguồn gợi ý sau khi sửa",
+      "errorBanner": "Không thể phân tích mã nguồn. Vui lòng thử lại.",
+      "emptyInputError": "Vui lòng nhập mã nguồn C/C++ trước khi phân tích.",
+      "sampleCode": "Dùng mã mẫu"
+    },
+    "kbSolver": {
+      "loadingTitle": "Đang tải cơ sở tri thức...",
+      "loadingDesc": "Đang chuẩn bị các luật giải thuật và bài toán mẫu.",
+      "errorTitle": "Không thể tải Cơ sở tri thức",
+      "errorDesc": "Đã xảy ra lỗi khi tải dữ liệu giải thuật.",
+      "modeLabel": "Chế độ học",
+      "guideMode": "Chế độ hướng dẫn",
+      "practiceMode": "Chế độ tự luyện",
+      "header": {
+        "problemStep": "1. Chọn bài toán",
+        "customOption": "Bài toán tùy chỉnh",
+        "problemHint": "Chọn bài toán mẫu hoặc tùy chỉnh dữ liệu đầu vào và mục tiêu.",
+        "inputsStep": "2. Dữ liệu đã biết",
+        "noInputs": "Chưa chọn dữ liệu đầu vào",
+        "addInputPlaceholder": "Thêm dữ liệu đã biết...",
+        "outputStep": "3. Kết quả mục tiêu",
+        "selectOutputPlaceholder": "Chọn kết quả mục tiêu..."
+      },
+      "guide": {
+        "title": "Hướng dẫn giải từng bước",
+        "inputsCount": "{{count}} đầu vào",
+        "subtitle": "Chạy bộ suy luận để xem lộ trình biến đổi từ dữ liệu đầu vào đến kết quả mục tiêu.",
+        "runButton": "Chạy giải thuật",
+        "running": "Đang suy luận...",
+        "emptyTitle": "Chưa có lời giải",
+        "emptyDesc": "Chọn dữ liệu đầu vào và mục tiêu, sau đó nhấn Chạy giải thuật.",
+        "resultTitle": "Các bước suy luận",
+        "stepLabel": "Bước {{step}}",
+        "goalReached": "Đã đạt kết quả mục tiêu!"
+      },
+      "practice": {
+        "title": "Tự xây dựng quy trình giải",
+        "subtitle": "Chọn các bước giải thuật theo đúng thứ tự để đi tới mục tiêu.",
+        "availableSteps": "Các luật / bước khả dụng",
+        "yourSteps": "Các bước bạn đã chọn",
+        "checkButton": "Kiểm tra lời giải",
+        "checking": "Đang kiểm tra...",
+        "resetButton": "Làm lại",
+        "emptySelected": "Chọn các bước từ danh sách để xây dựng lời giải của bạn.",
+        "correctTitle": "Lời giải chính xác!",
+        "incorrectTitle": "Lời giải chưa chính xác",
+        "hintLabel": "Gợi ý",
+        "addStep": "Thêm bước"
+      }
+    },
+    "modal": {
+      "title": "Hỏi Trợ lý AI",
+      "description": "Nhận gợi ý, giải thích hoặc hỗ trợ gỡ lỗi cho bài tập này.",
+      "contextPrefix": "Ngữ cảnh bài tập",
+      "askPlaceholder": "Đặt câu hỏi về bài tập này...",
+      "send": "Gửi",
+      "emptyState": "Đặt một câu hỏi về bài tập này để bắt đầu."
+    }
+  },
+  "difficulty": {
+    "easy": "Dễ",
+    "medium": "Trung bình",
+    "hard": "Khó",
+    "unknown": "Không rõ"
+  },
+  "errors": {
+    "codes": {
+      "AUTH_USERNAME_EXISTS": "Tên đăng nhập đã tồn tại",
+      "AUTH_EMAIL_EXISTS": "Email đã được sử dụng",
+      "AUTH_INVALID_CREDENTIALS": "Tên đăng nhập/email hoặc mật khẩu không đúng",
+      "AUTH_INVALID_REFRESH_TOKEN": "Phiên đăng nhập không hợp lệ, vui lòng đăng nhập lại",
+      "AUTH_USER_NOT_FOUND": "Không tìm thấy tài khoản",
+      "AUTH_UNAUTHORIZED": "Bạn cần đăng nhập để tiếp tục",
+      "CHECKLIST_NOT_FOUND": "Không tìm thấy danh sách bài tập",
+      "CHECKLIST_FORBIDDEN": "Bạn không có quyền truy cập danh sách bài tập này",
+      "CHECKLIST_DUPLICATE_PROBLEM": "Bài tập này đã có trong danh sách",
+      "HISTORY_NOT_FOUND": "Không tìm thấy lịch sử luyện tập",
+      "HISTORY_FORBIDDEN": "Bạn không có quyền truy cập lịch sử này"
+    },
+    "network": {
+      "connectionError": "Không thể kết nối tới máy chủ, vui lòng kiểm tra kết nối mạng",
+      "serverError": "Lỗi máy chủ, vui lòng thử lại sau",
+      "unknownError": "Đã xảy ra lỗi, vui lòng thử lại"
+    }
+  }
+}

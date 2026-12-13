@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "../../lib/utils";
 
@@ -18,6 +19,7 @@ export function CodeBlock({
     className,
     preClassName,
 }: CodeBlockProps) {
+    const { t } = useTranslation();
     const [copied, setCopied] = React.useState(false);
     const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -64,19 +66,21 @@ export function CodeBlock({
                             type="button"
                             onClick={handleCopy}
                             aria-label={
-                                copied ? "Đã sao chép mã" : "Sao chép mã"
+                                copied
+                                    ? t("common.copiedCode")
+                                    : t("common.copyCode")
                             }
                             className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-code-border bg-code px-2.5 py-1 text-xs font-medium text-code-muted transition-colors hover:border-code-muted/50 hover:text-code-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                             {copied ? (
                                 <>
                                     <Check className="h-3.5 w-3.5 text-success" />
-                                    <span>Đã sao chép</span>
+                                    <span>{t("common.copied")}</span>
                                 </>
                             ) : (
                                 <>
                                     <Copy className="h-3.5 w-3.5" />
-                                    <span>Sao chép</span>
+                                    <span>{t("common.copy")}</span>
                                 </>
                             )}
                         </button>

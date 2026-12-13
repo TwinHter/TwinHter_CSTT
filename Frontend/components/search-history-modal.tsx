@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
     ArrowLeft,
     Check,
@@ -24,22 +25,23 @@ export interface SearchHistoryModalProps {
     onDeleteHistory: (id: number) => void;
 }
 
-function formatEngineLabel(engineUsed?: string) {
-    if (!engineUsed) return "Trợ lý AI";
-    if (engineUsed === "KnowledgeBase") return "Cơ sở tri thức";
-    return engineUsed;
-}
-
 export default function SearchHistoryModal({
     onClose,
     history,
     onDeleteHistory,
 }: SearchHistoryModalProps) {
+    const { t, i18n } = useTranslation();
     const [copied, setCopied] = useState<number | null>(null);
     const [selectedItem, setSelectedItem] = useState<SearchHistory | null>(
         null
     );
     const [searchQuery, setSearchQuery] = useState("");
+
+    const formatEngineLabel = (engineUsed?: string) => {
+        if (!engineUsed) return t("history.engineGemini");
+        if (engineUsed === "KnowledgeBase") return t("history.engineKb");
+        return engineUsed;
+    };
 
     const filteredHistory = useMemo(() => {
         const keyword = searchQuery.trim().toLowerCase();
@@ -71,26 +73,37 @@ export default function SearchHistoryModal({
         const diffMs = now.getTime() - inputDate.getTime();
 
         if (diffMs < 60000) {
-            if (diffMs < 1000) return "Vừa xong";
-            return `${Math.floor(diffMs / 1000)} giây trước`;
+            if (diffMs < 1000) return t("history.justNow");
+            return t("history.secondsAgo", {
+                count: Math.floor(diffMs / 1000),
+            });
         }
 
         const diffMins = Math.floor(diffMs / 60000);
-        if (diffMins < 60) return `${diffMins} phút trước`;
+        if (diffMins < 60) {
+            return t("history.minutesAgo", { count: diffMins });
+        }
 
         const diffHours = Math.floor(diffMs / 3600000);
-        if (diffHours < 24) return `${diffHours} giờ trước`;
+        if (diffHours < 24) {
+            return t("history.hoursAgo", { count: diffHours });
+        }
 
         const diffDays = Math.floor(diffMs / 86400000);
-        if (diffDays < 7) return `${diffDays} ngày trước`;
+        if (diffDays < 7) {
+            return t("history.daysAgo", { count: diffDays });
+        }
 
-        return inputDate.toLocaleDateString("vi-VN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-        });
+        return inputDate.toLocaleDateString(
+            i18n.language === "vi" ? "vi-VN" : "en-US",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+            }
+        );
     };
 
     const truncateText = (text: string, maxLength: number) => {
@@ -109,8 +122,10 @@ export default function SearchHistoryModal({
                 }}
                 size="2xl"
                 icon={<Search className="h-5 w-5" aria-hidden="true" />}
-                title="Chi tiết câu hỏi AI"
-                description={`Đã hỏi ${formatDate(selectedItem.searchDate)}`}
+                title={t("history.detailTitle")}
+                description={t("history.askedAt", {
+                    time: formatDate(selectedItem.searchDate),
+                })}
                 footer={
                     <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <Button
@@ -130,7 +145,7 @@ export default function SearchHistoryModal({
                                         className="h-4 w-4 text-success"
                                         aria-hidden="true"
                                     />
-                                    <span>Đã sao chép</span>
+                                    <span>{t("common.copied")}</span>
                                 </>
                             ) : (
                                 <>
@@ -138,7 +153,7 @@ export default function SearchHistoryModal({
                                         className="h-4 w-4"
                                         aria-hidden="true"
                                     />
-                                    <span>Sao chép phản hồi</span>
+                                    <span>{t("common.copy")}</span>
                                 </>
                             )}
                         </Button>
@@ -153,14 +168,14 @@ export default function SearchHistoryModal({
                                     className="h-4 w-4"
                                     aria-hidden="true"
                                 />
-                                <span>Quay lại danh sách</span>
+                                <span>{t("history.backToList")}</span>
                             </Button>
                             <Button
                                 type="button"
                                 variant="default"
                                 onClick={onClose}
                             >
-                                Đóng
+                                {t("common.close")}
                             </Button>
                         </div>
                     </div>
@@ -170,7 +185,7 @@ export default function SearchHistoryModal({
                     {/* Question */}
                     <section className="space-y-2">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                            Câu hỏi của bạn
+                            {t("history.inputLabel")}
                         </h3>
                         <div className="rounded-xl border border-border bg-surface-subtle p-4">
                             <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-foreground">
@@ -183,7 +198,7 @@ export default function SearchHistoryModal({
                     <section className="space-y-2.5">
                         <div className="flex items-center justify-between gap-2">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                                Phản hồi từ trợ lý AI
+                                {t("history.responseLabel")}
                             </h3>
                             <Badge
                                 variant={
@@ -206,7 +221,9 @@ export default function SearchHistoryModal({
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>
-                            Đã hỏi {formatDate(selectedItem.searchDate)}
+                            {t("history.askedAt", {
+                                time: formatDate(selectedItem.searchDate),
+                            })}
                         </span>
                     </div>
                 </div>
@@ -222,15 +239,17 @@ export default function SearchHistoryModal({
             }}
             size="2xl"
             icon={<History className="h-5 w-5" aria-hidden="true" />}
-            title="Lịch sử hỏi trợ lý AI"
-            description="Xem lại, tìm kiếm hoặc sao chép các câu hỏi và phản hồi trước đây"
+            title={t("history.title")}
+            description={t("history.description")}
             footer={
                 <div className="flex w-full items-center justify-between gap-3">
                     <span className="text-xs text-muted-foreground">
-                        Hiển thị {filteredHistory.length} / {history.length} mục
+                        {filteredHistory.length === history.length
+                            ? t("history.itemCount", { count: history.length })
+                            : `${filteredHistory.length} / ${t("history.itemCount", { count: history.length })}`}
                     </span>
                     <Button type="button" variant="outline" onClick={onClose}>
-                        Đóng
+                        {t("common.close")}
                     </Button>
                 </div>
             }
@@ -239,8 +258,8 @@ export default function SearchHistoryModal({
                 {history.length > 0 && (
                     <IconInput
                         type="search"
-                        aria-label="Tìm kiếm trong lịch sử hỏi AI"
-                        placeholder="Tìm kiếm theo câu hỏi hoặc phản hồi..."
+                        aria-label={t("history.searchPlaceholder")}
+                        placeholder={t("history.searchPlaceholder")}
                         leftIcon={
                             <Search className="h-4 w-4" aria-hidden="true" />
                         }
@@ -253,16 +272,16 @@ export default function SearchHistoryModal({
                 {history.length === 0 ? (
                     <StateMessage
                         variant="empty"
-                        title="Chưa có lịch sử tìm kiếm"
-                        description="Các câu hỏi bạn trao đổi cùng Trợ lý AI sẽ được lưu trữ và hiển thị tại đây."
+                        title={t("history.emptyTitle")}
+                        description={t("history.emptyDesc")}
                     />
                 ) : filteredHistory.length === 0 ? (
                     <StateMessage
                         variant="empty"
                         compact
-                        title="Không tìm thấy kết quả phù hợp"
-                        description="Hãy thử tìm bằng từ khóa khác hoặc xóa bộ lọc hiện tại."
-                        actionLabel="Xóa từ khóa tìm kiếm"
+                        title={t("history.noMatchTitle")}
+                        description={t("history.noMatchDesc")}
+                        actionLabel={t("common.clearFilters")}
                         onAction={() => setSearchQuery("")}
                     />
                 ) : (
@@ -329,8 +348,8 @@ export default function SearchHistoryModal({
                                                 item.engineResponse
                                             );
                                         }}
-                                        aria-label="Sao chép phản hồi"
-                                        title="Sao chép phản hồi"
+                                        aria-label={t("common.copy")}
+                                        title={t("common.copy")}
                                         className="h-8 w-8 text-muted-foreground hover:text-foreground"
                                     >
                                         {copied === item.id ? (
@@ -353,8 +372,8 @@ export default function SearchHistoryModal({
                                             e.stopPropagation();
                                             deleteItem(item.id);
                                         }}
-                                        aria-label="Xóa mục lịch sử"
-                                        title="Xóa mục lịch sử"
+                                        aria-label={t("common.delete")}
+                                        title={t("common.delete")}
                                         className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                                     >
                                         <Trash2

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import type { Problem } from "../lib/types";
 import { Card, CardTitle } from "../components/ui/card";
@@ -12,13 +13,15 @@ interface ProblemCardProps {
     onClick: () => void;
 }
 
-function formatSourceLabel(source: string): string {
-    if (source === "Leetcode") return "LeetCode";
-    if (source === "Other") return "Khác";
-    return source;
-}
-
 export default function ProblemCard({ problem, onClick }: ProblemCardProps) {
+    const { t } = useTranslation();
+
+    const formatSourceLabel = (source: string): string => {
+        if (source === "Leetcode") return "LeetCode";
+        if (source === "Other") return t("problems.sourceOther");
+        return source;
+    };
+
     return (
         <Card
             role="button"
@@ -77,7 +80,7 @@ export default function ProblemCard({ problem, onClick }: ProblemCardProps) {
                         }}
                         className="text-primary hover:bg-primary/10 hover:text-primary"
                     >
-                        Xem chi tiết
+                        {t("problems.viewDetail")}
                         <ArrowRight className="h-4 w-4" />
                     </Button>
                 </div>

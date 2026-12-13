@@ -1,0 +1,400 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "back": "Back",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy code",
+    "copiedCode": "Code copied",
+    "dismissAlert": "Dismiss alert",
+    "progress": "Progress",
+    "loading": "Loading...",
+    "unknown": "Unknown",
+    "all": "All",
+    "other": "Other",
+    "search": "Search",
+    "clearFilters": "Clear filters",
+    "noResults": "No results found",
+    "switchThemeLight": "Switch to light mode",
+    "switchThemeDark": "Switch to dark mode",
+    "switchLanguage": "Switch language to {{language}}",
+    "languageEn": "English",
+    "languageVi": "Vietnamese",
+    "viewDetails": "View details"
+  },
+  "nav": {
+    "brand": "TwinLearn",
+    "intro": "Introduction",
+    "problems": "Problems",
+    "checklist": "Checklist",
+    "aiHelper": "AI Assistant",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "searchHistory": "Search history",
+    "account": "Account",
+    "logout": "Log out",
+    "navigationLabel": "Main navigation",
+    "sidebarLabel": "Navigation sidebar",
+    "navigationHeading": "Navigation",
+    "mobileMenuTitle": "TwinLearn",
+    "mobileMenuDesc": "Navigation menu for TwinLearn pages"
+  },
+  "auth": {
+    "tagline": "Smart Competitive Programming Learning Platform",
+    "tabsLabel": "Choose login or registration",
+    "loginTab": "Log in",
+    "registerTab": "Sign up",
+    "loginTitle": "Welcome back",
+    "loginDesc": "Sign in to continue tracking your problem-solving progress.",
+    "registerTitle": "Create an account",
+    "registerDesc": "Start building your personalized algorithm practice list.",
+    "identifierLabel": "Username or Email",
+    "identifierPlaceholder": "Enter username or email",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "e.g. coder_vn",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter password",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter password",
+    "loginSubmit": "Log in",
+    "registerSubmit": "Sign up",
+    "submitting": "Processing...",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "switchToRegister": "Sign up now",
+    "switchToLogin": "Log in",
+    "loadingSession": "Checking your session...",
+    "messages": {
+      "loginSuccess": "Logged in successfully",
+      "registerSuccess": "Account created successfully",
+      "logoutSuccess": "Logged out",
+      "sessionExpired": "Your session has expired, please log in again",
+      "loginFailed": "Login failed, please try again",
+      "registerFailed": "Registration failed, please try again",
+      "invalidCredentials": "Invalid username/email or password",
+      "accountExists": "Username or email already exists"
+    },
+    "validation": {
+      "usernameOrEmailRequired": "Please enter your username or email",
+      "usernameRequired": "Please enter a username",
+      "usernameLength": "Username must be between 3 and 50 characters",
+      "emailInvalid": "Please enter a valid email address",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+  "intro": {
+    "badge": "Smart Algorithm Learning Platform",
+    "heroTitle": "TwinLearn",
+    "heroSubtitle": "A competitive programming platform that helps you sharpen algorithmic thinking with a curated problem bank, personal practice checklist, and instant AI assistance.",
+    "exploreProblems": "Explore Problems",
+    "openChecklist": "Open Checklist",
+    "featuresTitle": "Key Features",
+    "featuresSubtitle": "Everything you need to practice algorithms effectively",
+    "features": {
+      "problems": {
+        "title": "Rich Problem Bank",
+        "desc": "Browse, filter by topic, and manage thousands of problems from familiar platforms like Codeforces and LeetCode."
+      },
+      "checklist": {
+        "title": "Personal Practice Checklist",
+        "desc": "Build your own study roadmap, update completion status, and track daily progress."
+      },
+      "ai": {
+        "title": "Smart AI Assistant",
+        "desc": "Check syntax, query the knowledge base, and get instant problem-solving hints while you practice."
+      }
+    },
+    "workflowTitle": "Effective Practice Workflow",
+    "workflowSubtitle": "Three simple steps to maintain your study streak",
+    "steps": {
+      "step1": {
+        "title": "Pick the right problem",
+        "desc": "Search by difficulty, source platform, or algorithm topic you want to improve."
+      },
+      "step2": {
+        "title": "Save to your checklist",
+        "desc": "Note your goals and visually track problems in progress or completed."
+      },
+      "step3": {
+        "title": "Analyze with the AI Assistant",
+        "desc": "When stuck, ask the AI Assistant to check syntax errors or find an optimal approach."
+      }
+    },
+    "ctaTitle": "Ready to start practicing today?",
+    "ctaSubtitle": "Pick a problem that matches your level or ask the AI Assistant to begin right away.",
+    "ctaButton": "Explore Problems Now"
+  },
+  "problems": {
+    "title": "Problem Bank",
+    "description": "Search, filter by topic or difficulty, and save problems to your personal checklist.",
+    "searchPlaceholder": "Search by title, topic, or source...",
+    "sourceLabel": "Source",
+    "difficultyLabel": "Difficulty",
+    "topicLabel": "Topic",
+    "allTopics": "All topics",
+    "sourceOther": "Other",
+    "minDifficulty": "Min difficulty",
+    "maxDifficulty": "Max difficulty",
+    "any": "Any",
+    "apply": "Apply",
+    "clearFilters": "Clear filters",
+    "presets": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "loadingTitle": "Loading problems...",
+    "loadingDesc": "Please wait while we fetch the problem list.",
+    "errorTitle": "Unable to load problems",
+    "errorDesc": "An error occurred while loading the problem bank.",
+    "emptyTitle": "No problems available",
+    "emptyDesc": "There are currently no problems in the bank.",
+    "emptyFilteredTitle": "No matching problems found",
+    "emptyFilteredDesc": "Try adjusting your search keywords or clearing active filters.",
+    "count": "{{count}} problems",
+    "viewDetail": "View details",
+    "addToChecklist": "Add to checklist",
+    "openExternal": "Open problem"
+  },
+  "problemDetail": {
+    "title": "Problem Details",
+    "description": "Review the problem statement, topics, and reference solution.",
+    "statement": "Problem Statement",
+    "noDescription": "No description is available for this problem yet.",
+    "topics": "Topics",
+    "solutionCode": "Reference Solution",
+    "solutionSpoilerHint": "Try solving the problem on your own before viewing the reference solution.",
+    "viewSolution": "View Solution",
+    "confirmSolutionTitle": "View Reference Solution?",
+    "confirmSolutionDesc": "Are you sure you want to reveal the reference solution? Attempting it yourself first helps build stronger problem-solving skills.",
+    "noSolution": "No reference solution is available yet.",
+    "openLink": "Open Original Problem",
+    "askAi": "Ask AI Assistant",
+    "addToChecklist": "Add to Checklist",
+    "removeFromChecklist": "Remove from Checklist",
+    "addedToChecklist": "Added to checklist",
+    "confirmTitle": "Add to Checklist",
+    "confirmDesc": "Are you sure you want to add this problem to your checklist?"
+  },
+  "checklist": {
+    "title": "Practice Checklist",
+    "description": "Organize your study plan, track completion status, and stay consistent.",
+    "addNew": "Add Task",
+    "yourTasks": "Your Tasks",
+    "panelTitle": "Checklist Progress",
+    "progressLabel": "Overall progress",
+    "completedCount": "{{completed}} / {{total}} completed",
+    "filterLabel": "Filter tasks by status",
+    "filters": {
+      "all": "All",
+      "incomplete": "Incomplete",
+      "completed": "Completed"
+    },
+    "status": {
+      "Completed": "Completed",
+      "InProgress": "In Progress",
+      "NotCompleted": "Not Completed"
+    },
+    "loadingTitle": "Loading checklist...",
+    "loadingDesc": "Fetching your practice tasks.",
+    "errorTitle": "Unable to load checklist",
+    "errorDesc": "An error occurred while fetching your checklist.",
+    "emptyTitle": "Your checklist is empty",
+    "emptyDesc": "Add a custom task or pick problems from the problem bank to get started.",
+    "emptyFilteredTitle": "No tasks match this filter",
+    "emptyFilteredDesc": "Switch to another status filter to see more tasks.",
+    "deleteItem": "Delete task",
+    "toggleComplete": "Toggle completion",
+    "viewProblem": "View problem",
+    "statsTitle": "Statistics",
+    "totalTasks": "Total tasks",
+    "completedTasks": "Completed",
+    "remainingTasks": "Remaining",
+    "addModal": {
+      "title": "Add to Checklist",
+      "desc": "Create a personal note or select a problem from the bank.",
+      "tabManual": "Custom Task",
+      "tabFromProblems": "From Problem Bank",
+      "noteLabel": "Task note",
+      "notePlaceholder": "e.g. Review dynamic programming on trees...",
+      "searchProblemLabel": "Search problem",
+      "searchProblemPlaceholder": "Type problem title or topic...",
+      "selectedProblem": "Selected problem",
+      "submit": "Add to Checklist",
+      "submitting": "Adding...",
+      "emptyProblems": "No problems available to select.",
+      "noMatchingProblems": "No matching problems found."
+    }
+  },
+  "history": {
+    "title": "Search History",
+    "description": "Review your past AI Assistant queries and responses.",
+    "detailTitle": "AI Query Details",
+    "askedAt": "Asked {{time}}",
+    "searchPlaceholder": "Search prompts, responses, or engine...",
+    "loadingTitle": "Loading history...",
+    "emptyTitle": "No history yet",
+    "emptyDesc": "Your AI Assistant queries will appear here.",
+    "noMatchTitle": "No matching history",
+    "noMatchDesc": "Try searching with a different keyword.",
+    "inputLabel": "Your Question",
+    "responseLabel": "AI Response",
+    "engineLabel": "Engine",
+    "backToList": "Back to list",
+    "itemCount": "{{count}} items",
+    "engineGemini": "AI Assistant",
+    "engineKb": "Knowledge Base",
+    "justNow": "Just now",
+    "secondsAgo": "{{count}}s ago",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago"
+  },
+  "ai": {
+    "title": "AI Assistant",
+    "modeSwitcherLabel": "Choose AI assistant mode",
+    "modes": {
+      "llm": {
+        "title": "AI Q&A (LLM)",
+        "shortDesc": "Chat & syntax checking",
+        "fullDesc": "AI assistant that helps check syntax and answer questions about programming problems."
+      },
+      "kb_fix_bug": {
+        "title": "C++ Code Bug Fixer",
+        "shortDesc": "Error analysis from Knowledge Base",
+        "fullDesc": "Expert system that analyzes, detects, and suggests fixes for C/C++ syntax errors."
+      },
+      "kb_solver": {
+        "title": "Algorithm Tutor (Knowledge Base)",
+        "shortDesc": "Guided & self-practice workflows",
+        "fullDesc": "Inference system for guided and self-practice algorithm workflows from inputs to target outputs."
+      }
+    },
+    "llm": {
+      "title": "AI Chat",
+      "taskLabel": "Task type",
+      "syntaxCheck": "Syntax Check",
+      "solver": "Problem Solver",
+      "newChat": "New Chat",
+      "emptyTitle": "Start a conversation",
+      "emptyDesc": "Paste your code for syntax checking or ask any algorithm question.",
+      "inputPlaceholder": "Ask a question or paste your code...",
+      "send": "Send",
+      "sending": "Sending...",
+      "connectionError": "Could not connect to the AI service. Please check your connection and try again.",
+      "requestFailed": "Failed to process your request. Please try again.",
+      "noResponse": "No response received from the AI service.",
+      "modelLabel": "Model",
+      "timeMs": "{{ms}} ms"
+    },
+    "kbFixBug": {
+      "title": "C/C++ Syntax Analyzer",
+      "subtitle": "Paste C/C++ source code below to detect errors and get fix suggestions.",
+      "codeLabel": "C/C++ Source Code",
+      "codePlaceholder": "Paste your C/C++ code here...",
+      "analyze": "Analyze Code",
+      "analyzing": "Analyzing...",
+      "clear": "Clear",
+      "resultTitle": "Analysis Results",
+      "noErrorsTitle": "No syntax errors detected",
+      "noErrorsDesc": "Your code passed all knowledge base syntax checks.",
+      "errorsFound": "{{count}} error(s) found",
+      "lineLabel": "Line {{line}}",
+      "suggestionLabel": "Suggestion",
+      "fixedCodeTitle": "Suggested Fixed Code",
+      "errorBanner": "Failed to analyze code. Please try again.",
+      "emptyInputError": "Please enter C/C++ code before analyzing.",
+      "sampleCode": "Load Sample"
+    },
+    "kbSolver": {
+      "loadingTitle": "Loading knowledge base...",
+      "loadingDesc": "Preparing algorithm rules and sample problems.",
+      "errorTitle": "Unable to load Knowledge Base",
+      "errorDesc": "An error occurred while loading solver metadata.",
+      "modeLabel": "Learning mode",
+      "guideMode": "Guided Mode",
+      "practiceMode": "Practice Mode",
+      "header": {
+        "problemStep": "1. Select Problem",
+        "customOption": "Custom problem",
+        "problemHint": "Choose a preset problem or customize inputs and goal.",
+        "inputsStep": "2. Known Inputs",
+        "noInputs": "No inputs selected yet",
+        "addInputPlaceholder": "Add known input...",
+        "outputStep": "3. Target Output",
+        "selectOutputPlaceholder": "Select target output..."
+      },
+      "guide": {
+        "title": "Step-by-Step Solution Guide",
+        "inputsCount": "{{count}} input(s)",
+        "subtitle": "Run the inference engine to see the derivation path from inputs to the target output.",
+        "runButton": "Run Solver",
+        "running": "Solving...",
+        "emptyTitle": "No solution generated yet",
+        "emptyDesc": "Select your inputs and target output, then click Run Solver.",
+        "resultTitle": "Derivation Steps",
+        "stepLabel": "Step {{step}}",
+        "goalReached": "Target output reached!"
+      },
+      "practice": {
+        "title": "Self-Practice Builder",
+        "subtitle": "Select algorithm steps in the right order to reach the target output.",
+        "availableSteps": "Available Rules / Steps",
+        "yourSteps": "Your Solution Steps",
+        "checkButton": "Check Solution",
+        "checking": "Checking...",
+        "resetButton": "Reset",
+        "emptySelected": "Select steps from the list to build your solution.",
+        "correctTitle": "Correct solution!",
+        "incorrectTitle": "Not quite right yet",
+        "hintLabel": "Hint",
+        "addStep": "Add step"
+      }
+    },
+    "modal": {
+      "title": "Ask AI Assistant",
+      "description": "Get hints, explanations, or debugging help for this problem.",
+      "contextPrefix": "Problem context",
+      "askPlaceholder": "Ask about this problem...",
+      "send": "Send",
+      "emptyState": "Ask a question about this problem to get started."
+    }
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "unknown": "Unknown"
+  },
+  "errors": {
+    "codes": {
+      "AUTH_USERNAME_EXISTS": "Username already exists",
+      "AUTH_EMAIL_EXISTS": "Email is already in use",
+      "AUTH_INVALID_CREDENTIALS": "Invalid username/email or password",
+      "AUTH_INVALID_REFRESH_TOKEN": "Invalid session, please log in again",
+      "AUTH_USER_NOT_FOUND": "Account not found",
+      "AUTH_UNAUTHORIZED": "Please log in to continue",
+      "CHECKLIST_NOT_FOUND": "Checklist item not found",
+      "CHECKLIST_FORBIDDEN": "You do not have permission to access this checklist",
+      "CHECKLIST_DUPLICATE_PROBLEM": "This problem is already in your checklist",
+      "HISTORY_NOT_FOUND": "History entry not found",
+      "HISTORY_FORBIDDEN": "You do not have permission to access this history"
+    },
+    "network": {
+      "connectionError": "Unable to connect to the server. Please check your network connection.",
+      "serverError": "Server error, please try again later.",
+      "unknownError": "Something went wrong, please try again."
+    }
+  }
+}

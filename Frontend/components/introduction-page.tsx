@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import {
     ArrowRight,
     BookOpen,
@@ -21,51 +22,50 @@ interface IntroductionPageProps {
     onNavigate: (page: "checklist" | "problems" | "ai-helper") => void;
 }
 
-const FEATURES = [
-    {
-        icon: BookOpen,
-        title: "Kho bài tập phong phú",
-        description:
-            "Duyệt, lọc theo chủ đề và quản lý hàng ngàn bài toán từ các nền tảng quen thuộc như Codeforces và LeetCode.",
-    },
-    {
-        icon: CheckCircle2,
-        title: "Danh sách luyện tập cá nhân",
-        description:
-            "Xây dựng lộ trình ôn tập riêng, cập nhật trạng thái hoàn thành và theo dõi tiến độ mỗi ngày.",
-    },
-    {
-        icon: Cpu,
-        title: "Trợ lý AI thông minh",
-        description:
-            "Kiểm tra cú pháp, tra cứu cơ sở tri thức và nhận gợi ý giải bài nhanh chóng ngay trong quá trình luyện tập.",
-    },
-];
-
-const WORKFLOW_STEPS = [
-    {
-        step: "01",
-        title: "Chọn bài tập phù hợp",
-        description:
-            "Tìm kiếm theo độ khó, nguồn đề hoặc chủ đề thuật toán bạn đang muốn cải thiện.",
-    },
-    {
-        step: "02",
-        title: "Lưu vào danh sách luyện tập",
-        description:
-            "Ghi chú mục tiêu và theo dõi các bài toán đang làm hoặc đã hoàn thành một cách trực quan.",
-    },
-    {
-        step: "03",
-        title: "Phân tích cùng Trợ lý AI",
-        description:
-            "Khi gặp khó khăn, hỏi Trợ lý AI để kiểm tra lỗi cú pháp hoặc tìm hướng tiếp cận tối ưu.",
-    },
-];
-
 export default function IntroductionPage({
     onNavigate,
 }: IntroductionPageProps) {
+    const { t } = useTranslation();
+
+    const features = [
+        {
+            key: "problems",
+            icon: BookOpen,
+            title: t("intro.features.problems.title"),
+            description: t("intro.features.problems.desc"),
+        },
+        {
+            key: "checklist",
+            icon: CheckCircle2,
+            title: t("intro.features.checklist.title"),
+            description: t("intro.features.checklist.desc"),
+        },
+        {
+            key: "ai",
+            icon: Cpu,
+            title: t("intro.features.ai.title"),
+            description: t("intro.features.ai.desc"),
+        },
+    ];
+
+    const workflowSteps = [
+        {
+            step: "01",
+            title: t("intro.steps.step1.title"),
+            description: t("intro.steps.step1.desc"),
+        },
+        {
+            step: "02",
+            title: t("intro.steps.step2.title"),
+            description: t("intro.steps.step2.desc"),
+        },
+        {
+            step: "03",
+            title: t("intro.steps.step3.title"),
+            description: t("intro.steps.step3.desc"),
+        },
+    ];
+
     return (
         <PageContainer className="space-y-12">
             {/* Hero */}
@@ -73,17 +73,15 @@ export default function IntroductionPage({
                 <div className="mx-auto max-w-3xl space-y-6">
                     <Badge variant="info" className="mx-auto px-3 py-1">
                         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                        Nền tảng học thuật toán thông minh
+                        {t("intro.badge")}
                     </Badge>
 
                     <h1 className="bg-gradient-to-r from-primary to-brand-accent bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
-                        TwinLearn
+                        {t("intro.heroTitle")}
                     </h1>
 
                     <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                        Nền tảng học lập trình thi đấu giúp bạn rèn luyện tư duy
-                        thuật toán qua kho bài tập chọn lọc, danh sách luyện tập
-                        cá nhân và trợ lý AI hỗ trợ tức thì.
+                        {t("intro.heroSubtitle")}
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -94,7 +92,7 @@ export default function IntroductionPage({
                             size="lg"
                             className="gap-2 rounded-xl font-semibold"
                         >
-                            <span>Khám phá bài tập</span>
+                            <span>{t("intro.exploreProblems")}</span>
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Button>
                         <Button
@@ -104,7 +102,7 @@ export default function IntroductionPage({
                             size="lg"
                             className="rounded-xl"
                         >
-                            Mở danh sách luyện tập
+                            {t("intro.openChecklist")}
                         </Button>
                     </div>
                 </div>
@@ -114,18 +112,17 @@ export default function IntroductionPage({
             <section className="space-y-6">
                 <div className="space-y-1 text-center">
                     <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        Tính năng nổi bật
+                        {t("intro.featuresTitle")}
                     </h2>
                     <p className="text-sm text-muted-foreground">
-                        Mọi công cụ cần thiết để luyện tập thuật toán hiệu quả
-                        tại một nơi duy nhất
+                        {t("intro.featuresSubtitle")}
                     </p>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {FEATURES.map(({ icon: Icon, title, description }) => (
+                    {features.map(({ key, icon: Icon, title, description }) => (
                         <Card
-                            key={title}
+                            key={key}
                             className="transition-all hover:border-primary/40 hover:shadow-md"
                         >
                             <CardHeader className="space-y-4 pb-3">
@@ -153,20 +150,19 @@ export default function IntroductionPage({
             <section className="space-y-6">
                 <div className="space-y-1 text-center">
                     <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        Lộ trình học tập gợi ý
+                        {t("intro.workflowTitle")}
                     </h2>
                     <p className="text-sm text-muted-foreground">
-                        Ba bước đơn giản giúp duy trì thói quen luyện tập mỗi
-                        ngày
+                        {t("intro.workflowSubtitle")}
                     </p>
                 </div>
 
                 <div className="grid gap-5 md:grid-cols-3">
-                    {WORKFLOW_STEPS.map(({ step, title, description }) => (
+                    {workflowSteps.map(({ step, title, description }) => (
                         <Card key={step} className="bg-surface-subtle/40">
                             <CardHeader className="space-y-3 pb-3">
                                 <span className="inline-flex w-fit rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold tracking-wide text-primary">
-                                    Bước {step}
+                                    {t("ai.kbSolver.guide.stepLabel", { step })}
                                 </span>
                                 <CardTitle className="text-base font-bold">
                                     {title}
@@ -186,11 +182,10 @@ export default function IntroductionPage({
             <section className="rounded-2xl bg-gradient-to-r from-primary to-brand-accent px-6 py-10 text-center text-primary-foreground shadow-md sm:px-10 sm:py-12">
                 <div className="mx-auto max-w-2xl space-y-5">
                     <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                        Sẵn sàng bắt đầu luyện tập?
+                        {t("intro.ctaTitle")}
                     </h2>
                     <p className="text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
-                        Khám phá kho bài tập ngay hôm nay hoặc thử đặt câu hỏi
-                        cho Trợ lý AI để tối ưu hóa quá trình học tập của bạn.
+                        {t("intro.ctaSubtitle")}
                     </p>
                     <div className="flex flex-wrap justify-center gap-3 pt-1">
                         <Button
@@ -199,7 +194,7 @@ export default function IntroductionPage({
                             size="lg"
                             className="gap-2 rounded-xl bg-card font-semibold text-foreground shadow-sm hover:bg-card/90"
                         >
-                            <span>Bắt đầu ngay</span>
+                            <span>{t("intro.ctaButton")}</span>
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Button>
                         <Button
@@ -209,7 +204,7 @@ export default function IntroductionPage({
                             variant="outline"
                             className="rounded-xl border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
                         >
-                            Mở Trợ lý AI
+                            {t("problemDetail.askAi")}
                         </Button>
                     </div>
                 </div>
@@ -217,8 +212,7 @@ export default function IntroductionPage({
 
             {/* Footer */}
             <footer className="border-t border-border pt-6 text-center text-sm text-muted-foreground">
-                © 2025 TwinLearn · Phát triển bởi Đặng Nguyên, Vinh Khánh, Quốc
-                Cường.
+                © 2025 {t("nav.brand")} · Đặng Nguyên, Vinh Khánh, Quốc Cường.
             </footer>
         </PageContainer>
     );

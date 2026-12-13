@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, CheckCircle2, Circle, Trash2, ListChecks } from "lucide-react";
 import { Button } from "../components/ui/button";
 import {
@@ -30,16 +31,20 @@ import {
 
 type FilterMode = "all" | "completed" | "incomplete";
 
-const FILTER_OPTIONS: SegmentedTabOption<FilterMode>[] = [
-    { value: "all", label: "Tất cả" },
-    { value: "incomplete", label: "Chưa hoàn thành" },
-    { value: "completed", label: "Đã hoàn thành" },
-];
-
 export default function ChecklistPage() {
+    const { t } = useTranslation();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [filterMode, setFilterMode] = useState<FilterMode>("all");
     const [selectedProblem, setSelectedProblem] = useState<Problem | null>(null);
+
+    const filterOptions = useMemo<SegmentedTabOption<FilterMode>[]>(
+        () => [
+            { value: "all", label: t("checklist.filters.all") },
+            { value: "incomplete", label: t("checklist.filters.incomplete") },
+            { value: "completed", label: t("checklist.filters.completed") },
+        ],
+        [t],
+    );
 
     const updateChecklistItem = useUpdateChecklistItem();
     const deleteChecklistItem = useDeleteChecklistItem();
@@ -83,8 +88,8 @@ export default function ChecklistPage() {
     return (
         <PageContainer>
             <PageHeader
-                title="Danh sách luyện tập"
-                description="Quản lý lộ trình và theo dõi tiến độ hoàn thành các bài tập lập trình của bạn."
+                title={t("checklist.title")}
+                description={t("checklist.description")}
                 icon={<ListChecks className="h-5 w-5" />}
                 actions={
                     <Button
@@ -93,7 +98,7 @@ export default function ChecklistPage() {
                         onClick={() => setIsModalOpen(true)}
                     >
                         <Plus className="h-4 w-4" />
-                        Thêm nhiệm vụ mới
+                        {t("checklist.addNew")}
                     </Button>
                 }
             />
@@ -101,15 +106,15 @@ export default function ChecklistPage() {
             {isLoading ? (
                 <StateMessage
                     variant="loading"
-                    title="Đang tải danh sách luyện tập..."
-                    description="Vui lòng chờ trong giây lát."
+                    title={t("checklist.loadingTitle")}
+                    description={t("checklist.loadingDesc")}
                 />
             ) : isError ? (
                 <StateMessage
                     variant="error"
-                    title="Không thể tải danh sách luyện tập"
-                    description="Đã xảy ra lỗi khi kết nối đến máy chủ. Vui lòng thử lại."
-                    actionLabel="Thử lại"
+                    title={t("checklist.errorTitle")}
+                    description={t("checklist.errorDesc")}
+                    actionLabel={t("common.retry")}
                     onAction={() => {
                         void refetch();
                     }}
@@ -121,20 +126,20 @@ export default function ChecklistPage() {
                         <CardHeader className="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <CardTitle className="text-lg font-bold tracking-tight text-foreground">
-                                    Nhiệm vụ của bạn
+                                    {t("checklist.yourTasks")}
                                 </CardTitle>
                                 <p className="mt-0.5 text-xs text-muted-foreground">
-                                    Hiển thị {filteredItems.length} / {totalCount}{" "}
-                                    nhiệm vụ
+                                    {t("checklist.totalTasks")}:{" "}
+                                    {filteredItems.length} / {totalCount}
                                 </p>
                             </div>
 
                             {/* Filter Tabs */}
                             <SegmentedTabs
-                                options={FILTER_OPTIONS}
+                                options={filterOptions}
                                 value={filterMode}
                                 onChange={setFilterMode}
-                                ariaLabel="Lọc danh sách luyện tập"
+                                ariaLabel={t("checklist.filterLabel")}
                             />
                         </CardHeader>
 
@@ -169,11 +174,9 @@ export default function ChecklistPage() {
                                                         e.stopPropagation();
                                                         toggleItem(item);
                                                     }}
-                                                    aria-label={
-                                                        isCompleted
-                                                            ? "Đánh dấu chưa hoàn thành"
-                                                            : "Đánh dấu đã hoàn thành"
-                                                    }
+                                                    aria-label={t(
+                                                        "checklist.toggleComplete",
+                                                    )}
                                                     className="mt-0.5 shrink-0 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                                                 >
                                                     {isCompleted ? (
@@ -206,8 +209,10 @@ export default function ChecklistPage() {
                                                             }
                                                         >
                                                             {item.problemId
-                                                                ? "Bài toán"
-                                                                : "Tự tạo"}
+                                                                ? t("nav.problems")
+                                                                : t(
+                                                                      "checklist.addModal.tabManual",
+                                                                  )}
                                                         </Badge>
 
                                                         {item.problem && (
@@ -230,7 +235,9 @@ export default function ChecklistPage() {
                                                         e.stopPropagation();
                                                         deleteItem(item.id);
                                                     }}
-                                                    aria-label="Xóa nhiệm vụ"
+                                                    aria-label={t(
+                                                        "checklist.deleteItem",
+                                                    )}
                                                     className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
@@ -245,20 +252,18 @@ export default function ChecklistPage() {
                                     compact
                                     title={
                                         filterMode === "all"
-                                            ? "Chưa có nhiệm vụ nào"
-                                            : filterMode === "completed"
-                                              ? "Chưa hoàn thành nhiệm vụ nào"
-                                              : "Tuyệt vời! Không còn nhiệm vụ chưa làm"
+                                            ? t("checklist.emptyTitle")
+                                            : t("checklist.emptyFilteredTitle")
                                     }
                                     description={
                                         filterMode === "all"
-                                            ? "Hãy thêm bài tập hoặc mục tiêu học tập đầu tiên để bắt đầu theo dõi."
-                                            : "Chuyển bộ lọc hoặc thêm nhiệm vụ mới để tiếp tục luyện tập."
+                                            ? t("checklist.emptyDesc")
+                                            : t("checklist.emptyFilteredDesc")
                                     }
                                     actionLabel={
                                         filterMode === "all"
-                                            ? "Thêm nhiệm vụ mới"
-                                            : "Xem tất cả"
+                                            ? t("checklist.addNew")
+                                            : t("checklist.filters.all")
                                     }
                                     onAction={() => {
                                         if (filterMode === "all") {
@@ -276,7 +281,7 @@ export default function ChecklistPage() {
                     <Card className="h-fit lg:col-span-4">
                         <CardHeader className="pb-4">
                             <CardTitle className="text-lg font-bold tracking-tight text-foreground">
-                                Tiến độ hoàn thành
+                                {t("checklist.panelTitle")}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -292,13 +297,16 @@ export default function ChecklistPage() {
                                             : "info"
                                     }
                                 >
-                                    {completedCount}/{totalCount} hoàn thành
+                                    {t("checklist.completedCount", {
+                                        completed: completedCount,
+                                        total: totalCount,
+                                    })}
                                 </Badge>
                             </div>
 
                             <ProgressBar
                                 value={completionPercent}
-                                label="Tiến độ hoàn thành"
+                                label={t("checklist.progressLabel")}
                                 showPercent
                                 variant={
                                     completionPercent === 100
@@ -310,7 +318,7 @@ export default function ChecklistPage() {
                             <div className="grid grid-cols-2 gap-3 pt-2">
                                 <div className="rounded-lg border border-border bg-surface-subtle p-3">
                                     <p className="text-xs text-muted-foreground">
-                                        Đã hoàn thành
+                                        {t("checklist.completedTasks")}
                                     </p>
                                     <p className="mt-1 text-lg font-bold text-success">
                                         {completedCount}
@@ -318,7 +326,7 @@ export default function ChecklistPage() {
                                 </div>
                                 <div className="rounded-lg border border-border bg-surface-subtle p-3">
                                     <p className="text-xs text-muted-foreground">
-                                        Còn lại
+                                        {t("checklist.remainingTasks")}
                                     </p>
                                     <p className="mt-1 text-lg font-bold text-foreground">
                                         {totalCount - completedCount}

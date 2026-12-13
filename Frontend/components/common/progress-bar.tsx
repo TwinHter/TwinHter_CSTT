@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import { cn } from "../../lib/utils";
 
 export type ProgressBarVariant = "primary" | "success";
@@ -32,6 +34,7 @@ export function ProgressBar({
     size = "md",
     className,
 }: ProgressBarProps) {
+    const { t } = useTranslation();
     const clamped = Number.isFinite(value)
         ? Math.min(100, Math.max(0, value))
         : 0;
@@ -64,7 +67,7 @@ export function ProgressBar({
                 aria-valuenow={rounded}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-label={label ?? "Tiến độ"}
+                aria-label={label ?? t("common.progress")}
                 className={cn(
                     "w-full overflow-hidden rounded-full bg-surface-subtle",
                     SIZE_CLASSES[size]

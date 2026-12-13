@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { BookOpen, CheckSquare, PenLine, Plus, Search } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
@@ -25,6 +26,7 @@ export default function AddChecklistModal({
     isOpen,
     onClose,
 }: AddChecklistModalProps) {
+    const { t } = useTranslation();
     const [mode, setMode] = useState<"raw" | "problem">("raw");
     const [rawText, setRawText] = useState("");
     const [searchQuery, setSearchQuery] = useState("");
@@ -66,8 +68,8 @@ export default function AddChecklistModal({
             }}
             size="lg"
             icon={<CheckSquare className="h-5 w-5" aria-hidden="true" />}
-            title="Thêm mục luyện tập mới"
-            description="Tạo ghi chú nhiệm vụ tự do hoặc chọn trực tiếp từ kho bài tập"
+            title={t("checklist.addModal.title")}
+            description={t("checklist.addModal.desc")}
             footer={
                 <>
                     <Button
@@ -75,7 +77,7 @@ export default function AddChecklistModal({
                         variant="outline"
                         onClick={handleClose}
                     >
-                        Hủy
+                        {t("common.cancel")}
                     </Button>
                     {mode === "raw" && (
                         <Button
@@ -88,8 +90,8 @@ export default function AddChecklistModal({
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             <span>
                                 {addChecklist.isPending
-                                    ? "Đang thêm..."
-                                    : "Thêm mục"}
+                                    ? t("checklist.addModal.submitting")
+                                    : t("checklist.addModal.submit")}
                             </span>
                         </Button>
                     )}
@@ -100,7 +102,7 @@ export default function AddChecklistModal({
                 {/* Mode Selection */}
                 <div
                     role="tablist"
-                    aria-label="Cách thêm mục luyện tập"
+                    aria-label={t("checklist.addModal.title")}
                     className="grid grid-cols-2 rounded-lg bg-surface-subtle p-1"
                 >
                     <button
@@ -116,7 +118,7 @@ export default function AddChecklistModal({
                         )}
                     >
                         <PenLine className="h-4 w-4" aria-hidden="true" />
-                        <span>Nhập ghi chú</span>
+                        <span>{t("checklist.addModal.tabManual")}</span>
                     </button>
                     <button
                         type="button"
@@ -131,7 +133,7 @@ export default function AddChecklistModal({
                         )}
                     >
                         <BookOpen className="h-4 w-4" aria-hidden="true" />
-                        <span>Chọn từ bài tập</span>
+                        <span>{t("checklist.addModal.tabFromProblems")}</span>
                     </button>
                 </div>
 
@@ -139,12 +141,12 @@ export default function AddChecklistModal({
                 {mode === "raw" && (
                     <FormField
                         htmlFor="checklist-raw-text"
-                        label="Nội dung mục tiêu luyện tập"
+                        label={t("checklist.addModal.noteLabel")}
                         className="space-y-2.5"
                     >
                         <textarea
                             id="checklist-raw-text"
-                            placeholder="Ví dụ: Ôn lại thuật toán Quy hoạch động trên cây và giải 3 bài tập..."
+                            placeholder={t("checklist.addModal.notePlaceholder")}
                             value={rawText}
                             onChange={(e) => setRawText(e.target.value)}
                             disabled={addChecklist.isPending}
@@ -158,13 +160,15 @@ export default function AddChecklistModal({
                     <div className="space-y-4">
                         <FormField
                             htmlFor="checklist-problem-search"
-                            label="Tìm bài tập trong kho"
+                            label={t("checklist.addModal.searchProblemLabel")}
                             className="space-y-2"
                         >
                             <IconInput
                                 id="checklist-problem-search"
                                 type="search"
-                                placeholder="Nhập tên bài tập cần tìm..."
+                                placeholder={t(
+                                    "checklist.addModal.searchProblemPlaceholder"
+                                )}
                                 leftIcon={
                                     <Search
                                         className="h-4 w-4"
@@ -182,7 +186,7 @@ export default function AddChecklistModal({
                                 <StateMessage
                                     variant="loading"
                                     compact
-                                    title="Đang tải danh sách bài tập..."
+                                    title={t("problems.loadingTitle")}
                                 />
                             ) : filteredProblems.length > 0 ? (
                                 filteredProblems.map((problem: Problem) => (
@@ -217,7 +221,7 @@ export default function AddChecklistModal({
                                         </div>
                                         <p className="line-clamp-1 text-xs text-muted-foreground">
                                             {problem.description?.trim() ||
-                                                "Chưa có mô tả cho bài tập này."}
+                                                t("problemDetail.noDescription")}
                                         </p>
                                     </button>
                                 ))
@@ -225,11 +229,23 @@ export default function AddChecklistModal({
                                 <StateMessage
                                     variant="empty"
                                     compact
-                                    title="Không tìm thấy bài tập phù hợp"
-                                    description="Hãy thử từ khóa khác hoặc chuyển sang tab Nhập ghi chú."
+                                    title={
+                                        searchQuery
+                                            ? t(
+                                                  "checklist.addModal.noMatchingProblems"
+                                              )
+                                            : t(
+                                                  "checklist.addModal.emptyProblems"
+                                              )
+                                    }
+                                    description={
+                                        searchQuery
+                                            ? t("problems.emptyFilteredDesc")
+                                            : t("checklist.addModal.desc")
+                                    }
                                     actionLabel={
                                         searchQuery
-                                            ? "Xóa từ khóa tìm kiếm"
+                                            ? t("common.clearFilters")
                                             : undefined
                                     }
                                     onAction={

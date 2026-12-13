@@ -20,6 +20,11 @@ export {
     type InlineAlertProps,
     type InlineAlertVariant,
 } from "./inline-alert";
+export {
+    LanguageToggle,
+    type LanguageToggleProps,
+    type LanguageToggleSize,
+} from "./language-toggle";
 export { NativeSelect, type NativeSelectProps } from "./native-select";
 export { PageContainer, type PageContainerProps } from "./page-container";
 export { PageHeader, type PageHeaderProps } from "./page-header";

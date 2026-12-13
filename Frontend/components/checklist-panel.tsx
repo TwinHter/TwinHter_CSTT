@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { X, Plus, CheckCircle2, Circle } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -17,6 +18,7 @@ interface ChecklistPanelProps {
 }
 
 export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
+    const { t } = useTranslation();
     const {
         data: checkListItems,
         isLoading,
@@ -57,12 +59,12 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border bg-card px-4 py-3.5">
                 <h3 className="text-base font-bold tracking-tight text-foreground">
-                    Danh sách luyện tập
+                    {t("checklist.title")}
                 </h3>
                 <button
                     type="button"
                     onClick={onClose}
-                    aria-label="Đóng bảng danh sách luyện tập"
+                    aria-label={t("common.close")}
                     className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     <X className="h-4 w-4" />
@@ -74,7 +76,7 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                     <StateMessage
                         variant="loading"
                         compact
-                        title="Đang tải danh sách..."
+                        title={t("checklist.loadingTitle")}
                         className="w-full"
                     />
                 </div>
@@ -83,9 +85,9 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                     <StateMessage
                         variant="error"
                         compact
-                        title="Không thể tải danh sách"
-                        description="Vui lòng thử lại sau."
-                        actionLabel="Thử lại"
+                        title={t("checklist.errorTitle")}
+                        description={t("checklist.errorDesc")}
+                        actionLabel={t("common.retry")}
                         onAction={() => {
                             void refetch();
                         }}
@@ -98,7 +100,7 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                     <div className="border-b border-border bg-surface-subtle/60 p-4">
                         <ProgressBar
                             value={completionPercent}
-                            label="Tiến độ"
+                            label={t("common.progress")}
                             showPercent
                             size="sm"
                             variant={
@@ -108,7 +110,10 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                             }
                         />
                         <p className="mt-1.5 text-xs text-muted-foreground">
-                            Đã hoàn thành {completedCount}/{totalCount} mục
+                            {t("checklist.completedCount", {
+                                completed: completedCount,
+                                total: totalCount,
+                            })}
                         </p>
                     </div>
 
@@ -126,11 +131,9 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                                             type="button"
                                             disabled={isUpdating}
                                             onClick={() => toggleItem(item)}
-                                            aria-label={
-                                                isCompleted
-                                                    ? "Đánh dấu chưa hoàn thành"
-                                                    : "Đánh dấu đã hoàn thành"
-                                            }
+                                            aria-label={t(
+                                                "checklist.toggleComplete",
+                                            )}
                                             className="shrink-0 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                                         >
                                             {isCompleted ? (
@@ -156,8 +159,8 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                             <StateMessage
                                 variant="empty"
                                 compact
-                                title="Chưa có nhiệm vụ nào"
-                                description="Thêm nhanh nhiệm vụ mới ở ô bên dưới."
+                                title={t("checklist.emptyTitle")}
+                                description={t("checklist.emptyDesc")}
                             />
                         )}
                     </div>
@@ -166,8 +169,10 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                     <div className="border-t border-border bg-card p-3">
                         <div className="flex gap-2">
                             <Input
-                                placeholder="Thêm nhiệm vụ mới..."
-                                aria-label="Thêm nhiệm vụ mới"
+                                placeholder={t(
+                                    "checklist.addModal.notePlaceholder",
+                                )}
+                                aria-label={t("checklist.addNew")}
                                 value={newItem}
                                 onChange={(e) => setNewItem(e.target.value)}
                                 onKeyDown={(e) => {
@@ -184,7 +189,7 @@ export default function ChecklistPanel({ onClose }: ChecklistPanelProps) {
                                 onClick={handleAddItem}
                                 disabled={isAdding || !newItem.trim()}
                                 size="sm"
-                                aria-label="Thêm nhiệm vụ"
+                                aria-label={t("checklist.addNew")}
                                 className="shrink-0 px-3"
                             >
                                 <Plus className="h-4 w-4" />

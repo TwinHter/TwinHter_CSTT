@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
 import { BookOpen, Loader2, Lock, Mail, User } from "lucide-react";
@@ -14,6 +15,7 @@ import {
     FormField,
     IconInput,
     InlineAlert,
+    LanguageToggle,
     SegmentedTabs,
     ThemeToggle,
     type SegmentedTabOption,
@@ -23,15 +25,16 @@ import { MESSAGES, resolveApiErrorMessage } from "../lib/messages";
 
 type AuthMode = "login" | "register";
 
-const AUTH_TABS: readonly SegmentedTabOption<AuthMode>[] = [
-    { value: "login", label: "Đăng nhập" },
-    { value: "register", label: "Đăng ký" },
-];
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthPage() {
+    const { t } = useTranslation();
     const { login, register } = useAuth();
+
+    const authTabs: readonly SegmentedTabOption<AuthMode>[] = [
+        { value: "login", label: t("auth.loginTab") },
+        { value: "register", label: t("auth.registerTab") },
+    ];
 
     const [mode, setMode] = useState<AuthMode>("login");
     const [usernameOrEmail, setUsernameOrEmail] = useState("");
@@ -136,8 +139,9 @@ export default function AuthPage() {
                 className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-brand-accent/5 blur-3xl"
             />
 
-            {/* Compact Theme Toggle */}
-            <div className="absolute top-4 right-4 z-10">
+            {/* Compact Language & Theme Controls */}
+            <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+                <LanguageToggle className="rounded-xl shadow-sm" />
                 <ThemeToggle className="rounded-xl shadow-sm" />
             </div>
 
@@ -148,10 +152,10 @@ export default function AuthPage() {
                         <BookOpen className="h-6 w-6" aria-hidden="true" />
                     </div>
                     <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                        TwinLearn
+                        {t("nav.brand")}
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Nền tảng học thuật toán và luyện tập thông minh
+                        {t("auth.tagline")}
                     </p>
                 </div>
 
@@ -159,10 +163,10 @@ export default function AuthPage() {
                     <CardHeader className="space-y-4">
                         {/* Segmented mode tabs */}
                         <SegmentedTabs
-                            options={AUTH_TABS}
+                            options={authTabs}
                             value={mode}
                             onChange={switchMode}
-                            ariaLabel="Chế độ xác thực"
+                            ariaLabel={t("auth.tabsLabel")}
                             disabled={isSubmitting}
                             className="w-full"
                         />
@@ -170,13 +174,13 @@ export default function AuthPage() {
                         <div>
                             <CardTitle className="text-lg">
                                 {mode === "login"
-                                    ? "Chào mừng trở lại"
-                                    : "Tạo tài khoản mới"}
+                                    ? t("auth.loginTitle")
+                                    : t("auth.registerTitle")}
                             </CardTitle>
                             <CardDescription className="mt-1">
                                 {mode === "login"
-                                    ? "Nhập thông tin tài khoản để tiếp tục học tập"
-                                    : "Điền thông tin bên dưới để bắt đầu cùng TwinLearn"}
+                                    ? t("auth.loginDesc")
+                                    : t("auth.registerDesc")}
                             </CardDescription>
                         </div>
                     </CardHeader>
@@ -197,13 +201,15 @@ export default function AuthPage() {
                             {mode === "login" ? (
                                 <FormField
                                     htmlFor="login-identifier"
-                                    label="Tên đăng nhập hoặc Email"
+                                    label={t("auth.identifierLabel")}
                                 >
                                     <IconInput
                                         id="login-identifier"
                                         type="text"
                                         autoComplete="username"
-                                        placeholder="tên_đăng_nhập hoặc email@example.com"
+                                        placeholder={t(
+                                            "auth.identifierPlaceholder"
+                                        )}
                                         leftIcon={
                                             <User
                                                 className="h-4 w-4"
@@ -223,13 +229,15 @@ export default function AuthPage() {
                                 <>
                                     <FormField
                                         htmlFor="register-username"
-                                        label="Tên đăng nhập"
+                                        label={t("auth.usernameLabel")}
                                     >
                                         <IconInput
                                             id="register-username"
                                             type="text"
                                             autoComplete="username"
-                                            placeholder="nguyen_dev"
+                                            placeholder={t(
+                                                "auth.usernamePlaceholder"
+                                            )}
                                             leftIcon={
                                                 <User
                                                     className="h-4 w-4"
@@ -248,13 +256,15 @@ export default function AuthPage() {
 
                                     <FormField
                                         htmlFor="register-email"
-                                        label="Email"
+                                        label={t("auth.emailLabel")}
                                     >
                                         <IconInput
                                             id="register-email"
                                             type="email"
                                             autoComplete="email"
-                                            placeholder="email@example.com"
+                                            placeholder={t(
+                                                "auth.emailPlaceholder"
+                                            )}
                                             leftIcon={
                                                 <Mail
                                                     className="h-4 w-4"
@@ -275,7 +285,7 @@ export default function AuthPage() {
 
                             <FormField
                                 htmlFor="auth-password"
-                                label="Mật khẩu"
+                                label={t("auth.passwordLabel")}
                             >
                                 <IconInput
                                     id="auth-password"
@@ -285,7 +295,7 @@ export default function AuthPage() {
                                             ? "current-password"
                                             : "new-password"
                                     }
-                                    placeholder="Ít nhất 6 ký tự"
+                                    placeholder={t("auth.passwordPlaceholder")}
                                     leftIcon={
                                         <Lock
                                             className="h-4 w-4"
@@ -305,13 +315,15 @@ export default function AuthPage() {
                             {mode === "register" && (
                                 <FormField
                                     htmlFor="register-confirm-password"
-                                    label="Xác nhận mật khẩu"
+                                    label={t("auth.confirmPasswordLabel")}
                                 >
                                     <IconInput
                                         id="register-confirm-password"
                                         type="password"
                                         autoComplete="new-password"
-                                        placeholder="Nhập lại mật khẩu"
+                                        placeholder={t(
+                                            "auth.confirmPasswordPlaceholder"
+                                        )}
                                         leftIcon={
                                             <Lock
                                                 className="h-4 w-4"
@@ -341,16 +353,12 @@ export default function AuthPage() {
                                             className="h-4 w-4 animate-spin"
                                             aria-hidden="true"
                                         />
-                                        <span>
-                                            {mode === "login"
-                                                ? "Đang đăng nhập..."
-                                                : "Đang tạo tài khoản..."}
-                                        </span>
+                                        <span>{t("auth.submitting")}</span>
                                     </>
                                 ) : mode === "login" ? (
-                                    "Đăng nhập"
+                                    t("auth.loginSubmit")
                                 ) : (
-                                    "Đăng ký tài khoản"
+                                    t("auth.registerSubmit")
                                 )}
                             </Button>
                         </form>

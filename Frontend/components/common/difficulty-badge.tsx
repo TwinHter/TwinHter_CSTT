@@ -1,4 +1,5 @@
 import type { VariantProps } from "class-variance-authority";
+import { useTranslation } from "react-i18next";
 
 import { Badge, type badgeVariants } from "../ui/badge";
 
@@ -9,12 +10,14 @@ export interface DifficultyBadgeProps {
     className?: string;
 }
 
-const DIFFICULTY_MAP: Record<string, { label: string; variant: BadgeVariant }> =
-    {
-        easy: { label: "Dễ", variant: "success" },
-        medium: { label: "Trung bình", variant: "warning" },
-        hard: { label: "Khó", variant: "destructiveSoft" },
-    };
+const DIFFICULTY_MAP: Record<
+    string,
+    { labelKey: "difficulty.easy" | "difficulty.medium" | "difficulty.hard"; variant: BadgeVariant }
+> = {
+    easy: { labelKey: "difficulty.easy", variant: "success" },
+    medium: { labelKey: "difficulty.medium", variant: "warning" },
+    hard: { labelKey: "difficulty.hard", variant: "destructiveSoft" },
+};
 
 function resolveNumericVariant(rating: number): BadgeVariant {
     if (rating <= 1100) return "success";
@@ -26,10 +29,12 @@ export function DifficultyBadge({
     difficulty,
     className,
 }: DifficultyBadgeProps) {
+    const { t } = useTranslation();
+
     if (difficulty === null || difficulty === undefined || difficulty === "") {
         return (
             <Badge variant="neutral" className={className}>
-                Không rõ
+                {t("difficulty.unknown")}
             </Badge>
         );
     }
@@ -45,7 +50,9 @@ export function DifficultyBadge({
     }
 
     const matched = DIFFICULTY_MAP[raw.toLowerCase()];
-    const label = matched?.label ?? (raw || "Không rõ");
+    const label = matched
+        ? t(matched.labelKey)
+        : raw || t("difficulty.unknown");
     const variant: BadgeVariant = matched?.variant ?? "neutral";
 
     return (

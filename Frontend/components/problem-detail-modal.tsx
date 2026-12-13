@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
     AlertCircle,
     BookOpen,
@@ -24,6 +25,7 @@ export default function ProblemDetailModal({
     problem,
     onClose,
 }: ProblemDetailModalProps) {
+    const { t } = useTranslation();
     const [copiedCode, setCopiedCode] = useState(false);
     const [showSolution, setShowSolution] = useState(false);
     const [showConfirmation, setShowConfirmation] = useState(false);
@@ -55,7 +57,7 @@ export default function ProblemDetailModal({
                 size="4xl"
                 icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
                 title={problem.title}
-                description="Thông tin chi tiết, chủ đề liên quan và mã lời giải tham khảo"
+                description={t("problemDetail.description")}
                 footer={
                     <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex flex-wrap gap-2">
@@ -76,7 +78,7 @@ export default function ProblemDetailModal({
                                         className="h-4 w-4"
                                         aria-hidden="true"
                                     />
-                                    <span>Mở đề bài gốc</span>
+                                    <span>{t("problemDetail.openLink")}</span>
                                 </Button>
                             )}
                             {problem.solutionCode && showSolution && (
@@ -92,7 +94,7 @@ export default function ProblemDetailModal({
                                                 className="h-4 w-4 text-success"
                                                 aria-hidden="true"
                                             />
-                                            <span>Đã sao chép</span>
+                                            <span>{t("common.copied")}</span>
                                         </>
                                     ) : (
                                         <>
@@ -100,7 +102,7 @@ export default function ProblemDetailModal({
                                                 className="h-4 w-4"
                                                 aria-hidden="true"
                                             />
-                                            <span>Sao chép mã</span>
+                                            <span>{t("common.copyCode")}</span>
                                         </>
                                     )}
                                 </Button>
@@ -111,7 +113,7 @@ export default function ProblemDetailModal({
                             variant="outline"
                             onClick={onClose}
                         >
-                            Đóng
+                            {t("common.close")}
                         </Button>
                     </div>
                 }
@@ -132,12 +134,12 @@ export default function ProblemDetailModal({
                     {/* Description */}
                     <section className="space-y-2">
                         <h3 className="text-sm font-bold text-foreground">
-                            Nội dung bài toán
+                            {t("problemDetail.statement")}
                         </h3>
                         <div className="rounded-xl border border-border bg-surface-subtle/60 p-4">
                             <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
                                 {problem.description?.trim() ||
-                                    "Chưa có mô tả chi tiết cho bài toán này."}
+                                    t("problemDetail.noDescription")}
                             </p>
                         </div>
                     </section>
@@ -151,27 +153,26 @@ export default function ProblemDetailModal({
                                     aria-hidden="true"
                                 />
                                 <h3 className="text-sm font-bold text-foreground">
-                                    Mã lời giải tham khảo
+                                    {t("problemDetail.solutionCode")}
                                 </h3>
                             </div>
                             {!showSolution ? (
                                 <div className="flex min-h-28 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-surface-subtle p-6 text-center">
                                     <p className="max-w-md text-sm text-muted-foreground">
-                                        Hãy thử tự phân tích và giải bài toán
-                                        trước khi xem mã lời giải tham khảo.
+                                        {t("problemDetail.solutionSpoilerHint")}
                                     </p>
                                     <Button
                                         type="button"
                                         variant="brand"
                                         onClick={handleViewSolution}
                                     >
-                                        Xem lời giải
+                                        {t("problemDetail.viewSolution")}
                                     </Button>
                                 </div>
                             ) : (
                                 <CodeBlock
                                     code={problem.solutionCode}
-                                    title="Mã nguồn tham khảo"
+                                    title={t("problemDetail.solutionCode")}
                                     copyable
                                 />
                             )}
@@ -187,7 +188,7 @@ export default function ProblemDetailModal({
                                     aria-hidden="true"
                                 />
                                 <h3 className="text-sm font-bold text-foreground">
-                                    Chủ đề liên quan
+                                    {t("problemDetail.topics")}
                                 </h3>
                             </div>
                             <div className="flex flex-wrap gap-2">
@@ -208,7 +209,7 @@ export default function ProblemDetailModal({
                 onOpenChange={setShowConfirmation}
                 size="sm"
                 icon={<AlertCircle className="h-5 w-5" aria-hidden="true" />}
-                title="Xác nhận xem lời giải"
+                title={t("problemDetail.confirmSolutionTitle")}
                 footer={
                     <>
                         <Button
@@ -216,21 +217,20 @@ export default function ProblemDetailModal({
                             variant="outline"
                             onClick={() => setShowConfirmation(false)}
                         >
-                            Hủy
+                            {t("common.cancel")}
                         </Button>
                         <Button
                             type="button"
                             variant="brand"
                             onClick={confirmViewSolution}
                         >
-                            Xem lời giải
+                            {t("problemDetail.viewSolution")}
                         </Button>
                     </>
                 }
             >
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                    Bạn có chắc chắn muốn mở mã lời giải không? Tự suy nghĩ và
-                    thử nghiệm trước sẽ giúp bạn ghi nhớ thuật toán tốt hơn.
+                    {t("problemDetail.confirmSolutionDesc")}
                 </p>
             </AppDialog>
         </>

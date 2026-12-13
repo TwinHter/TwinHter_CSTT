@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { Play, Loader2, CheckCircle2, BookOpen, Clock } from "lucide-react";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
@@ -26,10 +27,12 @@ export default function SolverModeGuide({
     isAnalyzing,
     onAutoSolve,
 }: SolverModeGuideProps) {
+    const { t } = useTranslation();
+
     const problemTitle =
         (selectedProblemId &&
             kbData?.problems.find((p) => p.id === selectedProblemId)?.title) ||
-        "Bài toán tùy chỉnh";
+        t("ai.kbSolver.header.customOption");
 
     const outputLabel =
         kbData?.outputTypes.find((o) => o.id === selectedOutputId)?.label ||
@@ -49,7 +52,9 @@ export default function SolverModeGuide({
                     </h3>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <Badge variant="neutral">
-                            {selectedInputs.length} đầu vào
+                            {t("ai.kbSolver.guide.inputsCount", {
+                                count: selectedInputs.length,
+                            })}
                         </Badge>
                         <span aria-hidden="true">→</span>
                         <Badge variant="success">{outputLabel}</Badge>
@@ -67,8 +72,8 @@ export default function SolverModeGuide({
                         <Play className="h-4 w-4" />
                     )}
                     {isAnalyzing
-                        ? "Đang suy luận..."
-                        : "Giải bằng Cơ sở tri thức"}
+                        ? t("ai.kbSolver.guide.running")
+                        : t("ai.kbSolver.guide.runButton")}
                 </Button>
             </div>
 
@@ -79,12 +84,12 @@ export default function SolverModeGuide({
                         <StateMessage
                             variant="error"
                             compact
-                            title="Không tìm thấy lời giải"
+                            title={t("ai.kbSolver.errorTitle")}
                             description={
                                 aiResult?.error ||
-                                "Đã xảy ra lỗi không xác định trong quá trình suy luận."
+                                t("errors.network.unknownError")
                             }
-                            actionLabel="Thử lại"
+                            actionLabel={t("common.retry")}
                             onAction={onAutoSolve}
                             className="w-full max-w-lg"
                         />
@@ -99,13 +104,15 @@ export default function SolverModeGuide({
 
                                 <div className="rounded-xl border border-border bg-surface-subtle/60 p-3.5 transition-colors hover:border-primary/40 hover:bg-accent/50">
                                     <div className="mb-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                                        Bước {idx + 1}
+                                        {t("ai.kbSolver.guide.stepLabel", {
+                                            step: idx + 1,
+                                        })}
                                     </div>
                                     <div className="text-sm font-semibold text-foreground">
                                         {step.description}
                                     </div>
                                     <div className="mt-1 font-mono text-xs text-muted-foreground">
-                                        Mã bước: {step.id}
+                                        {step.id}
                                     </div>
                                 </div>
                             </div>
@@ -117,14 +124,17 @@ export default function SolverModeGuide({
                                 <CheckCircle2 className="h-3 w-3" />
                             </span>
                             <div className="text-sm font-bold text-success">
-                                Hoàn thành quy trình!
+                                {t("ai.kbSolver.guide.goalReached")}
                             </div>
 
                             {aiResult.processingTimeMs !== undefined && (
                                 <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
                                     <Clock className="h-3.5 w-3.5" />
-                                    Thời gian xử lý:{" "}
-                                    {aiResult.processingTimeMs.toFixed(2)} ms
+                                    {t("ai.llm.timeMs", {
+                                        ms: aiResult.processingTimeMs.toFixed(
+                                            2,
+                                        ),
+                                    })}
                                 </p>
                             )}
                         </div>
@@ -135,8 +145,8 @@ export default function SolverModeGuide({
                             variant="empty"
                             compact
                             icon={<BookOpen className="h-6 w-6" />}
-                            title="Chưa có lời giải"
-                            description="Nhấn nút Giải bằng Cơ sở tri thức ở góc trên để hệ thống tự động suy luận các bước giải."
+                            title={t("ai.kbSolver.guide.emptyTitle")}
+                            description={t("ai.kbSolver.guide.emptyDesc")}
                             className="w-full max-w-md border-none bg-transparent"
                         />
                     </div>

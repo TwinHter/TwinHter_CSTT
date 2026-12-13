@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
     BookOpen,
     History,
@@ -12,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
-import { ThemeToggle } from "./common";
+import { LanguageToggle, ThemeToggle } from "./common";
 import SearchHistoryModal from "../components/search-history-modal";
 import { useDismiss } from "../hooks/useDismiss";
 import {
@@ -32,9 +33,10 @@ export default function Navbar({
     onToggleSidebar,
     onOpenMobileMenu,
 }: NavbarProps) {
+    const { t } = useTranslation();
     const sidebarLabel = sidebarOpen
-        ? "Thu gọn thanh điều hướng"
-        : "Mở rộng thanh điều hướng";
+        ? t("nav.collapseSidebar")
+        : t("nav.expandSidebar");
 
     const [showHistory, setShowHistory] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
@@ -72,8 +74,8 @@ export default function Navbar({
                         onClick={onOpenMobileMenu ?? onToggleSidebar}
                         variant="ghost"
                         size="icon"
-                        aria-label="Mở menu điều hướng"
-                        title="Mở menu điều hướng"
+                        aria-label={t("nav.openMenu")}
+                        title={t("nav.openMenu")}
                         className="shrink-0 rounded-lg text-muted-foreground hover:bg-surface-subtle hover:text-foreground focus-visible:ring-offset-background md:hidden"
                     >
                         <Menu className="h-5 w-5" aria-hidden="true" />
@@ -106,13 +108,14 @@ export default function Navbar({
                             <BookOpen className="h-4 w-4" aria-hidden="true" />
                         </div>
                         <span className="truncate text-lg font-bold tracking-tight text-foreground">
-                            TwinLearn
+                            {t("nav.brand")}
                         </span>
                     </div>
                 </div>
 
                 {/* Right: Actions */}
                 <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                    <LanguageToggle />
                     <ThemeToggle />
 
                     <Button
@@ -120,15 +123,17 @@ export default function Navbar({
                         onClick={() => setShowHistory(true)}
                         variant="outline"
                         size="sm"
-                        aria-label="Lịch sử tìm kiếm"
-                        title="Lịch sử tìm kiếm"
+                        aria-label={t("nav.searchHistory")}
+                        title={t("nav.searchHistory")}
                         className="gap-2 rounded-lg border-border bg-card text-foreground hover:bg-surface-subtle focus-visible:ring-offset-background"
                     >
                         <History
                             className="h-4 w-4 text-muted-foreground"
                             aria-hidden="true"
                         />
-                        <span className="hidden sm:inline">Lịch sử</span>
+                        <span className="hidden sm:inline">
+                            {t("nav.searchHistory")}
+                        </span>
                     </Button>
 
                     {/* Avatar & User Menu */}
@@ -138,8 +143,8 @@ export default function Navbar({
                             onClick={() => setShowUserMenu((prev) => !prev)}
                             aria-expanded={showUserMenu}
                             aria-haspopup="menu"
-                            aria-label="Menu tài khoản"
-                            title="Menu tài khoản"
+                            aria-label={t("nav.account")}
+                            title={t("nav.account")}
                             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-primary to-brand-accent text-primary-foreground shadow-sm transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
                             <User className="h-4 w-4" aria-hidden="true" />
@@ -148,12 +153,12 @@ export default function Navbar({
                         {showUserMenu && (
                             <div
                                 role="menu"
-                                aria-label="Thông tin tài khoản"
+                                aria-label={t("nav.account")}
                                 className="absolute right-0 z-40 mt-2 w-64 rounded-xl border border-border bg-popover p-3 text-sm text-popover-foreground shadow-lg"
                             >
                                 <div className="min-w-0 border-b border-border pb-3">
                                     <p className="truncate font-semibold text-foreground">
-                                        {user?.username ?? "Người dùng"}
+                                        {user?.username ?? t("nav.account")}
                                     </p>
                                     {user?.email && (
                                         <p className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -183,8 +188,8 @@ export default function Navbar({
                                         />
                                         <span>
                                             {isLoggingOut
-                                                ? "Đang đăng xuất..."
-                                                : "Đăng xuất"}
+                                                ? t("auth.submitting")
+                                                : t("nav.logout")}
                                         </span>
                                     </Button>
                                 </div>

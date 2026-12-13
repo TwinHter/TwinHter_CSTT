@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { BookOpen, Puzzle } from "lucide-react";
 import { Card } from "../ui/card";
 import {
@@ -19,20 +20,24 @@ import SolverModePractice from "./SolverModePractice";
 
 type SolverMode = "guide" | "practice";
 
-const SOLVER_MODE_OPTIONS: SegmentedTabOption<SolverMode>[] = [
-    {
-        value: "guide",
-        label: "Hướng dẫn",
-        icon: <BookOpen className="h-4 w-4" />,
-    },
-    {
-        value: "practice",
-        label: "Tự luyện",
-        icon: <Puzzle className="h-4 w-4" />,
-    },
-];
-
 export default function KbSolverSection() {
+    const { t } = useTranslation();
+
+    const solverModeOptions = useMemo<SegmentedTabOption<SolverMode>[]>(
+        () => [
+            {
+                value: "guide",
+                label: t("ai.kbSolver.guideMode"),
+                icon: <BookOpen className="h-4 w-4" />,
+            },
+            {
+                value: "practice",
+                label: t("ai.kbSolver.practiceMode"),
+                icon: <Puzzle className="h-4 w-4" />,
+            },
+        ],
+        [t],
+    );
     const {
         data: kbData,
         isLoading: isLoadingMeta,
@@ -115,8 +120,8 @@ export default function KbSolverSection() {
         return (
             <StateMessage
                 variant="loading"
-                title="Đang tải dữ liệu Cơ sở tri thức..."
-                description="Vui lòng chờ trong giây lát."
+                title={t("ai.kbSolver.loadingTitle")}
+                description={t("ai.kbSolver.loadingDesc")}
             />
         );
     }
@@ -125,9 +130,9 @@ export default function KbSolverSection() {
         return (
             <StateMessage
                 variant="error"
-                title="Không thể tải dữ liệu Cơ sở tri thức"
-                description="Đã xảy ra lỗi khi kết nối máy chủ. Vui lòng thử lại."
-                actionLabel="Thử lại"
+                title={t("ai.kbSolver.errorTitle")}
+                description={t("ai.kbSolver.errorDesc")}
+                actionLabel={t("common.retry")}
                 onAction={() => {
                     void refetchMeta();
                 }}
@@ -151,13 +156,13 @@ export default function KbSolverSection() {
             {selectedInputs.length > 0 && selectedOutputId ? (
                 <div className="flex min-h-0 flex-1 flex-col gap-3">
                     <SegmentedTabs
-                        options={SOLVER_MODE_OPTIONS}
+                        options={solverModeOptions}
                         value={mode}
                         onChange={(nextMode) => {
                             setMode(nextMode);
                             resetSolver();
                         }}
-                        ariaLabel="Chọn chế độ học giải thuật"
+                        ariaLabel={t("ai.kbSolver.modeLabel")}
                         className="w-fit"
                     />
 
@@ -189,8 +194,8 @@ export default function KbSolverSection() {
                 <StateMessage
                     variant="empty"
                     icon={<Puzzle className="h-6 w-6" />}
-                    title="Bắt đầu khám phá giải thuật"
-                    description="Chọn một bài toán mẫu ở phía trên, hoặc tự chọn dữ liệu đầu vào và mục tiêu đầu ra để hệ thống Cơ sở tri thức hỗ trợ bạn."
+                    title={t("ai.modes.kb_solver.title")}
+                    description={t("ai.kbSolver.header.problemHint")}
                     className="flex-1"
                 />
             )}

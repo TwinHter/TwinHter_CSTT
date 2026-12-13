@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Search, ChevronDown, Filter, Code2, X } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
@@ -20,26 +21,35 @@ import { useDismiss } from "../hooks/useDismiss";
 
 type OpenDropdown = "source" | "difficulty" | "topic" | null;
 
-const SOURCE_OPTIONS = [
-    { value: "Leetcode", label: "LeetCode" },
-    { value: "Codeforces", label: "Codeforces" },
-    { value: "Other", label: "Khác" },
-] as const;
-
 const DIFFICULTY_LEVELS = [800, 1000, 1100, 1200, 1400, 1600, 1800, 2000];
 
-const DIFFICULTY_PRESETS = [
-    { label: "Dễ", min: 800, max: 1200 },
-    { label: "Trung bình", min: 1200, max: 1600 },
-    { label: "Khó", min: 1600, max: 2000 },
-] as const;
-
-function getSourceLabel(source: string | null | undefined): string {
-    if (!source) return "Tất cả";
-    return SOURCE_OPTIONS.find((item) => item.value === source)?.label ?? source;
-}
-
 export default function ProblemsPage() {
+    const { t } = useTranslation();
+
+    const sourceOptions = useMemo(
+        () =>
+            [
+                { value: "Leetcode", label: "LeetCode" },
+                { value: "Codeforces", label: "Codeforces" },
+                { value: "Other", label: t("problems.sourceOther") },
+            ] as const,
+        [t],
+    );
+
+    const difficultyPresets = useMemo(
+        () =>
+            [
+                { key: "easy", label: t("problems.presets.easy"), min: 800, max: 1200 },
+                { key: "medium", label: t("problems.presets.medium"), min: 1200, max: 1600 },
+                { key: "hard", label: t("problems.presets.hard"), min: 1600, max: 2000 },
+            ] as const,
+        [t],
+    );
+
+    const getSourceLabel = (source: string | null | undefined): string => {
+        if (!source) return t("common.all");
+        return sourceOptions.find((item) => item.value === source)?.label ?? source;
+    };
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedSource, setSelectedSource] = useState<string | null>(null);
     const [minDifficulty, setMinDifficulty] = useState<number | null>(null);
@@ -118,17 +128,17 @@ export default function ProblemsPage() {
 
     const difficultySummary = useMemo(() => {
         if (minDifficulty && maxDifficulty) {
-            const matchedPreset = DIFFICULTY_PRESETS.find(
+            const matchedPreset = difficultyPresets.find(
                 (p) => p.min === minDifficulty && p.max === maxDifficulty,
             );
             return matchedPreset
                 ? `${matchedPreset.label} (${minDifficulty}-${maxDifficulty})`
                 : `${minDifficulty}-${maxDifficulty}`;
         }
-        if (minDifficulty) return `Từ ${minDifficulty}`;
-        if (maxDifficulty) return `Đến ${maxDifficulty}`;
-        return "Tất cả";
-    }, [minDifficulty, maxDifficulty]);
+        if (minDifficulty) return `≥ ${minDifficulty}`;
+        if (maxDifficulty) return `≤ ${maxDifficulty}`;
+        return t("common.all");
+    }, [minDifficulty, maxDifficulty, difficultyPresets, t]);
 
     const selectedTopicName = selectedTopic
         ? allTopics?.find((topic) => topic.id === selectedTopic)?.name
@@ -142,13 +152,15 @@ export default function ProblemsPage() {
     return (
         <PageContainer>
             <PageHeader
-                title="Bài tập thuật toán"
-                description="Tìm kiếm và lọc bài tập theo nguồn, độ khó và chủ đề để luyện tập hiệu quả."
+                title={t("problems.title")}
+                description={t("problems.description")}
                 icon={<Code2 className="h-5 w-5" />}
                 actions={
                     !isLoading && !isError ? (
                         <Badge variant="neutral" className="px-2.5 py-1 text-xs">
-                            {filteredProblems.length} bài tập
+                            {t("problems.count", {
+                                count: filteredProblems.length,
+                            })}
                         </Badge>
                     ) : undefined
                 }
@@ -163,8 +175,8 @@ export default function ProblemsPage() {
                     {/* Search */}
                     <div className="min-w-[220px] flex-1">
                         <IconInput
-                            placeholder="Tìm kiếm bài toán theo tên..."
-                            aria-label="Tìm kiếm bài toán"
+                            placeholder={t("problems.searchPlaceholder")}
+                            aria-label={t("common.search")}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             onKeyDown={(e) => {
@@ -178,7 +190,7 @@ export default function ProblemsPage() {
                                     <button
                                         type="button"
                                         onClick={() => setSearchQuery("")}
-                                        aria-label="Xóa từ khóa tìm kiếm"
+                                        aria-label={t("common.close")}
                                         className="rounded p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                                     >
                                         <X className="h-3.5 w-3.5" />
@@ -199,7 +211,10 @@ export default function ProblemsPage() {
                             aria-haspopup="listbox"
                             className="h-10 gap-2 rounded-lg"
                         >
-                            <span>Nguồn: {getSourceLabel(selectedSource)}</span>
+                            <span>
+                                {t("problems.sourceLabel")}:{" "}
+                                {getSourceLabel(selectedSource)}
+                            </span>
                             <ChevronDown
                                 className={`h-4 w-4 text-muted-foreground transition-transform ${
                                     openDropdown === "source" ? "rotate-180" : ""
@@ -210,7 +225,7 @@ export default function ProblemsPage() {
                         {openDropdown === "source" && (
                             <div
                                 role="listbox"
-                                aria-label="Chọn nguồn bài tập"
+                                aria-label={t("problems.sourceLabel")}
                                 className="absolute left-0 top-full z-30 mt-2 min-w-48 overflow-hidden rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg"
                             >
                                 <button
@@ -225,9 +240,9 @@ export default function ProblemsPage() {
                                             : ""
                                     }`}
                                 >
-                                    Tất cả
+                                    {t("common.all")}
                                 </button>
-                                {SOURCE_OPTIONS.map((source) => (
+                                {sourceOptions.map((source) => (
                                     <button
                                         type="button"
                                         key={source.value}
@@ -258,7 +273,10 @@ export default function ProblemsPage() {
                             aria-haspopup="dialog"
                             className="h-10 gap-2 rounded-lg"
                         >
-                            <span>Độ khó: {difficultySummary}</span>
+                            <span>
+                                {t("problems.difficultyLabel")}:{" "}
+                                {difficultySummary}
+                            </span>
                             <ChevronDown
                                 className={`h-4 w-4 text-muted-foreground transition-transform ${
                                     openDropdown === "difficulty"
@@ -272,17 +290,17 @@ export default function ProblemsPage() {
                             <div className="absolute left-0 top-full z-30 mt-2 w-64 space-y-3 rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg">
                                 <div>
                                     <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                                        Mức nhanh
+                                        {t("problems.difficultyLabel")}
                                     </p>
                                     <div className="flex flex-wrap gap-1.5">
-                                        {DIFFICULTY_PRESETS.map((preset) => {
+                                        {difficultyPresets.map((preset) => {
                                             const isSelected =
                                                 minDifficulty === preset.min &&
                                                 maxDifficulty === preset.max;
                                             return (
                                                 <button
                                                     type="button"
-                                                    key={preset.label}
+                                                    key={preset.key}
                                                     onClick={() => {
                                                         setMinDifficulty(preset.min);
                                                         setMaxDifficulty(preset.max);
@@ -305,7 +323,7 @@ export default function ProblemsPage() {
                                         htmlFor="min-difficulty-select"
                                         className="block text-xs font-semibold text-foreground"
                                     >
-                                        Độ khó tối thiểu
+                                        {t("problems.minDifficulty")}
                                     </label>
                                     <NativeSelect
                                         id="min-difficulty-select"
@@ -318,7 +336,9 @@ export default function ProblemsPage() {
                                             )
                                         }
                                     >
-                                        <option value="">Tất cả</option>
+                                        <option value="">
+                                            {t("problems.any")}
+                                        </option>
                                         {DIFFICULTY_LEVELS.map((level) => (
                                             <option key={level} value={level}>
                                                 {level}
@@ -332,7 +352,7 @@ export default function ProblemsPage() {
                                         htmlFor="max-difficulty-select"
                                         className="block text-xs font-semibold text-foreground"
                                     >
-                                        Độ khó tối đa
+                                        {t("problems.maxDifficulty")}
                                     </label>
                                     <NativeSelect
                                         id="max-difficulty-select"
@@ -345,7 +365,9 @@ export default function ProblemsPage() {
                                             )
                                         }
                                     >
-                                        <option value="">Tất cả</option>
+                                        <option value="">
+                                            {t("problems.any")}
+                                        </option>
                                         {DIFFICULTY_LEVELS.map((level) => (
                                             <option key={level} value={level}>
                                                 {level}
@@ -368,7 +390,8 @@ export default function ProblemsPage() {
                             className="h-10 gap-2 rounded-lg"
                         >
                             <span className="max-w-[160px] truncate">
-                                Chủ đề: {selectedTopicName ?? "Tất cả"}
+                                {t("problems.topicLabel")}:{" "}
+                                {selectedTopicName ?? t("problems.allTopics")}
                             </span>
                             <ChevronDown
                                 className={`h-4 w-4 text-muted-foreground transition-transform ${
@@ -380,7 +403,7 @@ export default function ProblemsPage() {
                         {openDropdown === "topic" && (
                             <div
                                 role="listbox"
-                                aria-label="Chọn chủ đề bài tập"
+                                aria-label={t("problems.topicLabel")}
                                 className="absolute left-0 top-full z-30 mt-2 max-h-64 min-w-64 overflow-y-auto rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg"
                             >
                                 <label className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-accent">
@@ -394,7 +417,9 @@ export default function ProblemsPage() {
                                         }}
                                         className="h-4 w-4 accent-primary"
                                     />
-                                    <span className="text-sm">Tất cả</span>
+                                    <span className="text-sm">
+                                        {t("problems.allTopics")}
+                                    </span>
                                 </label>
                                 {allTopics?.map(({ id, name }) => (
                                     <label
@@ -427,7 +452,7 @@ export default function ProblemsPage() {
                             className="h-10 rounded-lg"
                         >
                             <Filter className="h-4 w-4" />
-                            Lọc
+                            {t("problems.apply")}
                         </Button>
 
                         <Button
@@ -436,7 +461,7 @@ export default function ProblemsPage() {
                             variant="outline"
                             className="h-10 rounded-lg"
                         >
-                            Xóa bộ lọc
+                            {t("problems.clearFilters")}
                         </Button>
                     </div>
                 </div>
@@ -444,33 +469,36 @@ export default function ProblemsPage() {
                 {/* Active filter chips */}
                 {hasActiveFilters && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                        <span className="text-xs font-medium text-muted-foreground">
-                            Đang lọc:
-                        </span>
+                        <Filter
+                            className="h-3.5 w-3.5 text-muted-foreground"
+                            aria-hidden="true"
+                        />
                         {activeFilters.title && (
                             <Badge variant="info">
-                                Từ khóa: &ldquo;{activeFilters.title}&rdquo;
+                                {t("common.search")}: &ldquo;
+                                {activeFilters.title}&rdquo;
                             </Badge>
                         )}
                         {activeFilters.source && (
                             <Badge variant="secondary">
-                                Nguồn: {getSourceLabel(activeFilters.source)}
+                                {t("problems.sourceLabel")}:{" "}
+                                {getSourceLabel(activeFilters.source)}
                             </Badge>
                         )}
                         {(activeFilters.minDiff !== undefined ||
                             activeFilters.maxDiff !== undefined) && (
                             <Badge variant="warning">
-                                Độ khó:{" "}
+                                {t("problems.difficultyLabel")}:{" "}
                                 {activeFilters.minDiff && activeFilters.maxDiff
                                     ? `${activeFilters.minDiff}-${activeFilters.maxDiff}`
                                     : activeFilters.minDiff
-                                      ? `Từ ${activeFilters.minDiff}`
-                                      : `Đến ${activeFilters.maxDiff}`}
+                                      ? `≥ ${activeFilters.minDiff}`
+                                      : `≤ ${activeFilters.maxDiff}`}
                             </Badge>
                         )}
                         {activeTopicName && (
                             <Badge variant="info">
-                                Chủ đề: {activeTopicName}
+                                {t("problems.topicLabel")}: {activeTopicName}
                             </Badge>
                         )}
                     </div>
@@ -481,15 +509,15 @@ export default function ProblemsPage() {
             {isLoading ? (
                 <StateMessage
                     variant="loading"
-                    title="Đang tải danh sách bài tập..."
-                    description="Vui lòng chờ trong giây lát."
+                    title={t("problems.loadingTitle")}
+                    description={t("problems.loadingDesc")}
                 />
             ) : isError ? (
                 <StateMessage
                     variant="error"
-                    title="Không thể tải danh sách bài tập"
-                    description="Đã xảy ra lỗi khi kết nối đến máy chủ. Vui lòng thử lại."
-                    actionLabel="Thử lại"
+                    title={t("problems.errorTitle")}
+                    description={t("problems.errorDesc")}
+                    actionLabel={t("common.retry")}
                     onAction={() => {
                         void refetch();
                     }}
@@ -507,13 +535,21 @@ export default function ProblemsPage() {
             ) : (
                 <StateMessage
                     variant="empty"
-                    title="Không tìm thấy bài tập phù hợp"
+                    title={
+                        hasActiveFilters
+                            ? t("problems.emptyFilteredTitle")
+                            : t("problems.emptyTitle")
+                    }
                     description={
                         hasActiveFilters
-                            ? "Không có bài tập nào khớp với bộ lọc hiện tại. Hãy thử điều chỉnh hoặc xóa bộ lọc."
-                            : "Hiện chưa có bài tập nào trong hệ thống."
+                            ? t("problems.emptyFilteredDesc")
+                            : t("problems.emptyDesc")
                     }
-                    actionLabel={hasActiveFilters ? "Xóa bộ lọc" : undefined}
+                    actionLabel={
+                        hasActiveFilters
+                            ? t("problems.clearFilters")
+                            : undefined
+                    }
                     onAction={hasActiveFilters ? handleClearFilters : undefined}
                 />
             )}

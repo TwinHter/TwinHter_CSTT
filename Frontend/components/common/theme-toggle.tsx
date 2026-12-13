@@ -1,4 +1,5 @@
 import { Moon, Sun } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import useTheme from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";
@@ -12,9 +13,12 @@ export interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ className, size = "icon" }: ThemeToggleProps) {
+    const { t } = useTranslation();
     const { theme, toggle } = useTheme();
     const isDark = theme === "dark";
-    const label = isDark ? "Bật chế độ sáng" : "Bật chế độ tối";
+    const label = isDark
+        ? t("common.switchThemeLight")
+        : t("common.switchThemeDark");
 
     return (
         <Button
