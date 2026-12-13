@@ -21,10 +21,11 @@ if [ "$char_len" -gt 80 ]; then
 fi
 
 # Check allowed prefix format: <type>(<optional-scope>): <description>
-if ! printf '%s\n' "$subject" | grep -Eq '^(feat|fix|chore|hotfix|docs|refactor|test|ci|build|perf|style)(\([a-z0-9._-]+\))?: .+'; then
+if ! printf '%s\n' "$subject" | grep -Eq '^(feat|fix|chore|hotfix|docs|refactor|test|ci|build|perf|style)(\([A-Za-z0-9._/,-]+\))?!?: .+'; then
   echo "ERROR: Invalid commit message prefix." >&2
   echo "  Subject: $subject" >&2
   echo "  Expected: <type>(optional-scope): <short message>" >&2
+  echo "  Examples: feat(fe): add i18n | fix(be/auth): handle refresh token" >&2
   echo "  Allowed types: feat, fix, chore, hotfix, docs, refactor, test, ci, build, perf, style" >&2
   exit 1
 fi
