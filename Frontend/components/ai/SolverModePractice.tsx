@@ -1,6 +1,8 @@
 "use client";
 
+import type * as React from "react";
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
     Puzzle,
     RotateCcw,
@@ -14,6 +16,9 @@ import {
     AlertTriangle,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import { IconInput } from "../common/icon-input";
+import { StateMessage } from "../common/state-message";
 import type { Step, SolverData } from "../../lib/types";
 import type { ParsedSolverAnalysis } from "../../lib/ai-types";
 
@@ -36,231 +41,264 @@ export default function SolverModePractice({
     onValidate,
     onReset,
 }: SolverModePracticeProps) {
+    const { t } = useTranslation();
     const [stepSearchTerm, setStepSearchTerm] = useState("");
 
-    // Helper xác định trạng thái dựa vào Status (Success, Error, Failed)
     const isSuccess = aiResult?.status === "Success";
     const isError = aiResult?.status === "Error";
     const isFailed = aiResult?.status === "SystemFailed";
 
-    // Filter logic cho danh sách step bên phải
     const filteredSteps = useMemo(() => {
         if (!kbData) return [];
-        if (!stepSearchTerm) return kbData.steps;
-        const lowerTerm = stepSearchTerm.toLowerCase();
+        if (!stepSearchTerm.trim()) return kbData.steps;
+        const lowerTerm = stepSearchTerm.trim().toLowerCase();
         return kbData.steps.filter(
             (s) =>
-                s.label.toLowerCase().startsWith(lowerTerm) ||
+                s.label.toLowerCase().includes(lowerTerm) ||
                 s.id.toLowerCase().includes(lowerTerm),
         );
     }, [kbData, stepSearchTerm]);
 
+    const handleResetWorkspace = () => {
+        setUserPipeline([]);
+        onReset();
+    };
+
     return (
-        <div className="flex h-full gap-4">
-            {/* --- LEFT: WORKSPACE --- */}
-            <div className="flex-1 flex flex-col min-w-0">
-                <div className="p-5 h-full flex flex-col">
-                    {/* TOOLBAR */}
-                    <div className="flex justify-between items-center mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
-                        <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                            <Puzzle className="w-5 h-5 text-orange-500" /> Quy
-                            trình thiết kế của bạn
-                        </h3>
-                        <div className="flex gap-2">
-                            <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={onReset}
-                                className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                            >
-                                <RotateCcw className="w-4 h-4 mr-1" /> Làm lại
-                            </Button>
-                            <Button
-                                size="sm"
-                                onClick={onValidate}
-                                disabled={
-                                    isAnalyzing || userPipeline.length === 0
-                                }
-                                className={
-                                    isSuccess
-                                        ? "bg-green-600 hover:bg-green-700 text-white"
-                                        : isError
-                                          ? "bg-red-600 hover:bg-red-700 text-white"
-                                          : isFailed
-                                            ? "bg-amber-500 hover:bg-amber-600 text-white"
-                                            : "bg-slate-800 text-white"
-                                }
-                            >
-                                {isAnalyzing ? (
-                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                ) : isSuccess ? (
-                                    <span className="flex gap-1">
-                                        <CheckCircle2 className="w-4 h-4" />{" "}
-                                        Chính xác
-                                    </span>
-                                ) : isError ? (
-                                    <span className="flex gap-1">
-                                        <XCircle className="w-4 h-4" /> Sai rồi
-                                    </span>
-                                ) : isFailed ? (
-                                    <span className="flex gap-1">
-                                        <AlertTriangle className="w-4 h-4" />{" "}
-                                        Lỗi Server
-                                    </span>
-                                ) : (
-                                    "Kiểm tra"
-                                )}
-                            </Button>
-                        </div>
-                    </div>
-
-                    {/* ALERT BOX */}
-                    {aiResult && aiResult.type === 2 && (
-                        <div
-                            className={`mb-4 p-3 rounded-lg text-sm border flex items-start gap-3 shadow-sm ${
-                                isSuccess
-                                    ? "bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 text-green-800 dark:text-green-200"
-                                    : isError
-                                      ? "bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-200"
-                                      : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200"
-                            }`}
+        <div className="flex min-h-0 flex-1 flex-col gap-4 p-4 sm:p-5 lg:flex-row">
+            {/* LEFT: WORKSPACE */}
+            <div className="flex min-h-[280px] min-w-0 flex-1 flex-col">
+                {/* TOOLBAR */}
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+                    <h3 className="flex items-center gap-2 text-base font-bold tracking-tight text-foreground">
+                        <Puzzle className="h-5 w-5 text-warning" />
+                        {t("ai.kbSolver.practice.yourSteps")}
+                    </h3>
+                    <div className="flex items-center gap-2">
+                        <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            onClick={handleResetWorkspace}
+                            disabled={userPipeline.length === 0 && !aiResult}
+                            className="text-muted-foreground hover:text-foreground"
                         >
-                            {isSuccess ? (
-                                <CheckCircle2 className="w-5 h-5 shrink-0 text-green-600 dark:text-green-400" />
+                            <RotateCcw className="h-4 w-4" />
+                            {t("ai.kbSolver.practice.resetButton")}
+                        </Button>
+                        <Button
+                            type="button"
+                            size="sm"
+                            variant={isError ? "destructive" : "default"}
+                            onClick={onValidate}
+                            disabled={isAnalyzing || userPipeline.length === 0}
+                            className={
+                                isSuccess
+                                    ? "bg-success text-success-foreground hover:bg-success/90"
+                                    : isFailed
+                                      ? "bg-warning text-warning-foreground hover:bg-warning/90"
+                                      : undefined
+                            }
+                        >
+                            {isAnalyzing ? (
+                                <>
+                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                    {t("ai.kbSolver.practice.checking")}
+                                </>
+                            ) : isSuccess ? (
+                                <>
+                                    <CheckCircle2 className="h-4 w-4" />
+                                    {t("ai.kbSolver.practice.correctTitle")}
+                                </>
                             ) : isError ? (
-                                <XCircle className="w-5 h-5 shrink-0 text-red-600 dark:text-red-400" />
+                                <>
+                                    <XCircle className="h-4 w-4" />
+                                    {t("ai.kbSolver.practice.incorrectTitle")}
+                                </>
+                            ) : isFailed ? (
+                                <>
+                                    <AlertTriangle className="h-4 w-4" />
+                                    {t("errors.network.serverError")}
+                                </>
                             ) : (
-                                <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                                t("ai.kbSolver.practice.checkButton")
                             )}
-                            <div>
-                                <strong className="block mb-1">
-                                    {isSuccess
-                                        ? "Tuyệt vời!"
-                                        : isError
-                                          ? "Quy trình chưa chính xác"
-                                          : "Lỗi Hệ thống"}
-                                </strong>
-                                <span className="opacity-90 leading-relaxed block">
-                                    {isSuccess
-                                        ? "Bạn đã xây dựng quy trình giải quyết vấn đề hoàn toàn chính xác."
-                                        : aiResult?.error ||
-                                          "Không có thông tin chi tiết."}
-                                </span>
-                            </div>
-                        </div>
-                    )}
+                        </Button>
+                    </div>
+                </div>
 
-                    {/* PIPELINE DROP ZONE */}
+                {/* ALERT BOX */}
+                {aiResult && aiResult.type === 2 && (
                     <div
-                        className={`flex-1 rounded-xl border-2 p-4 overflow-auto space-y-2 custom-scrollbar transition-colors ${
+                        role={isError || isFailed ? "alert" : "status"}
+                        className={`mb-4 flex items-start gap-3 rounded-xl border p-3.5 text-sm shadow-sm ${
                             isSuccess
-                                ? "bg-green-50/40 dark:bg-green-950/40 border-green-300 dark:border-green-700 border-solid"
+                                ? "border-success/30 bg-success/15 text-success"
                                 : isError
-                                  ? "bg-red-50/30 dark:bg-red-950/30 border-red-200 dark:border-red-800 border-dashed"
-                                  : "bg-slate-50/50 dark:bg-slate-950/50 border-slate-300 dark:border-slate-700 border-dashed"
+                                  ? "border-destructive/30 bg-destructive/10 text-destructive"
+                                  : "border-warning/30 bg-warning/15 text-warning"
                         }`}
                     >
-                        {userPipeline.length === 0 && (
-                            <div className="h-full flex flex-col items-center justify-center text-slate-400">
-                                <Plus className="w-8 h-8 mb-2 opacity-20" />
-                                <p className="text-sm">
-                                    Chọn các bước từ thư viện bên phải để thêm
-                                    vào đây
-                                </p>
-                            </div>
+                        {isSuccess ? (
+                            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+                        ) : isError ? (
+                            <XCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                        ) : (
+                            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
                         )}
+                        <div className="min-w-0">
+                            <p className="font-bold">
+                                {isSuccess
+                                    ? t("ai.kbSolver.practice.correctTitle")
+                                    : isError
+                                      ? t("ai.kbSolver.practice.incorrectTitle")
+                                      : t("errors.network.serverError")}
+                            </p>
+                            <p className="mt-0.5 text-xs leading-relaxed text-foreground">
+                                {isSuccess
+                                    ? t("ai.kbSolver.guide.goalReached")
+                                    : aiResult?.error ||
+                                      t("errors.network.unknownError")}
+                            </p>
+                        </div>
+                    </div>
+                )}
 
-                        {userPipeline.map((step, idx) => (
+                {/* PIPELINE DROP ZONE */}
+                <div
+                    className={`min-h-[220px] flex-1 space-y-2 overflow-y-auto rounded-xl border-2 p-4 transition-colors ${
+                        isSuccess
+                            ? "border-solid border-success/40 bg-success/5"
+                            : isError
+                              ? "border-dashed border-destructive/40 bg-destructive/5"
+                              : "border-dashed border-border bg-surface-subtle/50"
+                    }`}
+                >
+                    {userPipeline.length === 0 ? (
+                        <div className="flex h-full items-center justify-center">
+                            <StateMessage
+                                variant="empty"
+                                compact
+                                icon={<Plus className="h-5 w-5" />}
+                                title={t("ai.kbSolver.practice.emptySelected")}
+                                description={t("ai.kbSolver.practice.subtitle")}
+                                className="border-none bg-transparent"
+                            />
+                        </div>
+                    ) : (
+                        userPipeline.map((step, idx) => (
                             <div
-                                key={idx}
-                                className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm group bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 transition-all"
+                                key={`${step.id}-${idx}`}
+                                className="group flex items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-sm transition-all hover:border-primary/40"
                             >
-                                <span className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-surface-subtle text-xs font-bold text-muted-foreground">
                                     {idx + 1}
                                 </span>
-                                <div className="flex-1">
-                                    <div className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                                <div className="min-w-0 flex-1">
+                                    <p className="truncate text-sm font-medium text-foreground">
                                         {step.label}
-                                    </div>
+                                    </p>
                                 </div>
                                 <button
+                                    type="button"
                                     onClick={() => {
                                         setUserPipeline((prev) =>
                                             prev.filter((_, i) => i !== idx),
                                         );
-                                        if (!isSuccess) onReset(); // Reset khi chỉnh sửa
+                                        if (!isSuccess) onReset();
                                     }}
-                                    className="text-slate-300 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 p-1.5 rounded transition-all opacity-0 group-hover:opacity-100"
-                                    title="Xóa bước này"
+                                    aria-label={`${t("common.delete")} ${step.label}`}
+                                    title={t("common.delete")}
+                                    className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100"
                                 >
-                                    <Trash2 className="w-4 h-4" />
+                                    <Trash2 className="h-4 w-4" />
                                 </button>
                             </div>
-                        ))}
-                    </div>
+                        ))
+                    )}
                 </div>
             </div>
 
-            {/* --- RIGHT: STEPS LIBRARY --- */}
-            <div className="w-80 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shrink-0 shadow-sm">
+            {/* RIGHT: STEPS LIBRARY */}
+            <div className="flex max-h-[420px] w-full shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm lg:max-h-none lg:w-80">
                 {/* Header & Search */}
-                <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
-                    <div className="flex justify-between items-center mb-2">
-                        <span className="font-semibold text-sm text-slate-700 dark:text-slate-200">
-                            Thư viện Steps
-                        </span>
-                        <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full text-slate-600 dark:text-slate-300 font-mono">
+                <div className="border-b border-border bg-surface-subtle/60 p-3">
+                    <div className="mb-2.5 flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-bold tracking-tight text-foreground">
+                            {t("ai.kbSolver.practice.availableSteps")}
+                        </h4>
+                        <Badge variant="neutral" className="font-mono">
                             {filteredSteps.length}
-                        </span>
+                        </Badge>
                     </div>
-                    <div className="relative">
-                        <Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-slate-400" />
-                        <input
-                            type="text"
-                            placeholder="Tìm kiếm step..."
-                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded border border-slate-200 dark:border-slate-800 bg-background outline-none focus:border-blue-400 dark:focus:border-blue-400 transition-all"
-                            value={stepSearchTerm}
-                            onChange={(e) => setStepSearchTerm(e.target.value)}
-                        />
-                        {stepSearchTerm && (
-                            <button
-                                onClick={() => setStepSearchTerm("")}
-                                className="absolute right-2 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
-                            >
-                                <X className="w-3 h-3" />
-                            </button>
-                        )}
-                    </div>
+                    <IconInput
+                        type="text"
+                        placeholder={t("common.search")}
+                        aria-label={t("common.search")}
+                        value={stepSearchTerm}
+                        onChange={(e) => setStepSearchTerm(e.target.value)}
+                        leftIcon={<Search className="h-3.5 w-3.5" />}
+                        rightElement={
+                            stepSearchTerm ? (
+                                <button
+                                    type="button"
+                                    onClick={() => setStepSearchTerm("")}
+                                    aria-label={t("common.close")}
+                                    className="rounded p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+                                >
+                                    <X className="h-3.5 w-3.5" />
+                                </button>
+                            ) : undefined
+                        }
+                        className="h-8 text-xs"
+                    />
                 </div>
 
                 {/* List Steps */}
-                <div className="flex-1 overflow-auto p-2 space-y-2 custom-scrollbar bg-slate-50/30 dark:bg-slate-950/30">
+                <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-surface-subtle/30 p-2.5">
                     {filteredSteps.length > 0 ? (
                         filteredSteps.map((step) => (
                             <button
+                                type="button"
                                 key={step.id}
+                                title={t("ai.kbSolver.practice.addStep")}
                                 onClick={() => {
                                     setUserPipeline((prev) => [...prev, step]);
-                                    if (aiResult?.status !== "Success")
+                                    if (aiResult?.status !== "Success") {
                                         onReset();
+                                    }
                                 }}
-                                className="w-full text-left p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm hover:border-blue-400 dark:hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all group active:scale-[0.98]"
+                                className="group w-full rounded-lg border border-border bg-card p-3 text-left shadow-sm transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                                <div className="flex justify-between items-start">
-                                    <span className="font-semibold text-xs text-slate-700 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 block mb-1">
+                                <div className="flex items-start justify-between gap-2">
+                                    <span className="mb-1 block text-xs font-semibold text-card-foreground transition-colors group-hover:text-primary">
                                         {step.label}
                                     </span>
-                                    <Plus className="w-3 h-3 text-slate-300 dark:text-slate-500 group-hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                    <Plus className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-100 transition-opacity group-hover:text-primary sm:opacity-75 sm:group-hover:opacity-100" />
                                 </div>
-                                <span className="text-[10px] text-slate-400 font-mono bg-slate-50 dark:bg-slate-950 px-1 rounded inline-block">
+                                <span className="inline-block rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                                     {step.id}
                                 </span>
                             </button>
                         ))
                     ) : (
-                        <div className="text-center py-8 text-slate-400 text-xs">
-                            Không tìm thấy step nào
-                        </div>
+                        <StateMessage
+                            variant="empty"
+                            compact
+                            title={t("common.noResults")}
+                            description={t("problems.emptyFilteredDesc")}
+                            actionLabel={
+                                stepSearchTerm
+                                    ? t("common.clearFilters")
+                                    : undefined
+                            }
+                            onAction={
+                                stepSearchTerm
+                                    ? () => setStepSearchTerm("")
+                                    : undefined
+                            }
+                            className="border-none bg-transparent py-6"
+                        />
                     )}
                 </div>
             </div>

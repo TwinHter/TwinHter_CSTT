@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { BookOpen, Puzzle, Loader2 } from "lucide-react";
-import { Button } from "../ui/button";
+import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { BookOpen, Puzzle } from "lucide-react";
+import { Card } from "../ui/card";
+import {
+    SegmentedTabs,
+    StateMessage,
+    type SegmentedTabOption,
+} from "../common";
 
 import { useSolverData } from "../../hooks/useMetadata";
 import { useKbSolver } from "../../hooks/useAiHelper";
@@ -12,8 +18,32 @@ import KbSolverHeader from "./KbSolverHeader";
 import SolverModeGuide from "./SolverModeGuide";
 import SolverModePractice from "./SolverModePractice";
 
+type SolverMode = "guide" | "practice";
+
 export default function KbSolverSection() {
-    const { data: kbData, isLoading: isLoadingMeta } = useSolverData();
+    const { t } = useTranslation();
+
+    const solverModeOptions = useMemo<SegmentedTabOption<SolverMode>[]>(
+        () => [
+            {
+                value: "guide",
+                label: t("ai.kbSolver.guideMode"),
+                icon: <BookOpen className="h-4 w-4" />,
+            },
+            {
+                value: "practice",
+                label: t("ai.kbSolver.practiceMode"),
+                icon: <Puzzle className="h-4 w-4" />,
+            },
+        ],
+        [t],
+    );
+    const {
+        data: kbData,
+        isLoading: isLoadingMeta,
+        isError: isErrorMeta,
+        refetch: refetchMeta,
+    } = useSolverData();
     const {
         mutate: callSolver,
         data: aiResult,
@@ -24,7 +54,7 @@ export default function KbSolverSection() {
     const [selectedProblemId, setSelectedProblemId] = useState<string>("");
     const [selectedInputs, setSelectedInputs] = useState<string[]>([]);
     const [selectedOutputId, setSelectedOutputId] = useState<string>("");
-    const [mode, setMode] = useState<"guide" | "practice">("guide");
+    const [mode, setMode] = useState<SolverMode>("guide");
     const [userPipeline, setUserPipeline] = useState<Step[]>([]);
 
     const handleProblemChange = (probId: string) => {
@@ -40,7 +70,6 @@ export default function KbSolverSection() {
 
         const problem = kbData.problems.find((p) => p.id === probId);
         if (problem) {
-            // Schema mới: problem.inputIds là mảng DataType[] -> Map lấy ID
             setSelectedInputs(problem.inputIds.map((item) => item.id));
             setSelectedOutputId(problem.outputId);
         }
@@ -87,23 +116,32 @@ export default function KbSolverSection() {
         });
     };
 
-    if (isLoadingMeta)
+    if (isLoadingMeta) {
         return (
-            <div className="p-10 text-center">
-                <Loader2 className="animate-spin inline mr-2" />
-                Đang tải dữ liệu...
-            </div>
+            <StateMessage
+                variant="loading"
+                title={t("ai.kbSolver.loadingTitle")}
+                description={t("ai.kbSolver.loadingDesc")}
+            />
         );
+    }
 
-    if (!kbData)
+    if (isErrorMeta || !kbData) {
         return (
-            <div className="text-red-500 p-4">
-                Lỗi tải dữ liệu Knowledge Base.
-            </div>
+            <StateMessage
+                variant="error"
+                title={t("ai.kbSolver.errorTitle")}
+                description={t("ai.kbSolver.errorDesc")}
+                actionLabel={t("common.retry")}
+                onAction={() => {
+                    void refetchMeta();
+                }}
+            />
         );
+    }
 
     return (
-        <div className="flex flex-col gap-6 h-full overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col gap-5">
             <KbSolverHeader
                 kbData={kbData}
                 selectedProblemId={selectedProblemId}
@@ -116,33 +154,19 @@ export default function KbSolverSection() {
             />
 
             {selectedInputs.length > 0 && selectedOutputId ? (
-                <div className="flex-1 flex flex-col min-h-0">
-                    <div className="flex gap-2 mb-3">
-                        <Button
-                            variant={mode === "guide" ? "default" : "outline"}
-                            onClick={() => {
-                                setMode("guide");
-                                resetSolver();
-                            }}
-                            className="h-9 text-sm"
-                        >
-                            <BookOpen className="w-4 h-4 mr-2" /> Hướng dẫn
-                        </Button>
-                        <Button
-                            variant={
-                                mode === "practice" ? "default" : "outline"
-                            }
-                            onClick={() => {
-                                setMode("practice");
-                                resetSolver();
-                            }}
-                            className="h-9 text-sm"
-                        >
-                            <Puzzle className="w-4 h-4 mr-2" /> Tự luyện
-                        </Button>
-                    </div>
+                <div className="flex min-h-0 flex-1 flex-col gap-3">
+                    <SegmentedTabs
+                        options={solverModeOptions}
+                        value={mode}
+                        onChange={(nextMode) => {
+                            setMode(nextMode);
+                            resetSolver();
+                        }}
+                        ariaLabel={t("ai.kbSolver.modeLabel")}
+                        className="w-fit"
+                    />
 
-                    <div className="flex-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <Card className="flex min-h-[420px] flex-1 flex-col overflow-hidden">
                         {mode === "guide" ? (
                             <SolverModeGuide
                                 selectedProblemId={selectedProblemId}
@@ -164,23 +188,16 @@ export default function KbSolverSection() {
                                 onReset={resetSolver}
                             />
                         )}
-                    </div>
+                    </Card>
                 </div>
             ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/30 dark:bg-slate-950/30 m-4 animate-in fade-in duration-500">
-                    <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
-                        <Puzzle className="w-10 h-10 text-slate-300 dark:text-slate-500" />
-                    </div>
-                    <h3 className="text-lg font-medium text-slate-600 dark:text-slate-300 mb-1">
-                        Bắt đầu khám phá
-                    </h3>
-                    <p className="text-sm max-w-md text-center">
-                        Vui lòng chọn <strong>Bài toán mẫu</strong> ở trên, hoặc
-                        tự chọn <strong>Dữ liệu đầu vào</strong> và{" "}
-                        <strong>Mục tiêu</strong> để hệ thống Knowledge Base hỗ
-                        trợ bạn.
-                    </p>
-                </div>
+                <StateMessage
+                    variant="empty"
+                    icon={<Puzzle className="h-6 w-6" />}
+                    title={t("ai.modes.kb_solver.title")}
+                    description={t("ai.kbSolver.header.problemHint")}
+                    className="flex-1"
+                />
             )}
         </div>
     );

@@ -1,7 +1,22 @@
 "use client";
 
-import { BookOpen, Zap, CheckCircle2, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
+    ArrowRight,
+    BookOpen,
+    CheckCircle2,
+    Cpu,
+    Sparkles,
+} from "lucide-react";
 import { Button } from "../components/ui/button";
+import { Badge } from "../components/ui/badge";
+import {
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
+} from "../components/ui/card";
+import { PageContainer } from "./common";
 
 interface IntroductionPageProps {
     onNavigate: (page: "checklist" | "problems" | "ai-helper") => void;
@@ -10,114 +25,195 @@ interface IntroductionPageProps {
 export default function IntroductionPage({
     onNavigate,
 }: IntroductionPageProps) {
+    const { t } = useTranslation();
+
     const features = [
         {
+            key: "problems",
             icon: BookOpen,
-            title: "Quản lý Bài Toán",
-            description:
-                "Duyệt và quản lý hàng ngàn bài toán từ các nền tảng khác nhau như Codeforces, LeetCode.",
+            title: t("intro.features.problems.title"),
+            description: t("intro.features.problems.desc"),
         },
         {
+            key: "checklist",
             icon: CheckCircle2,
-            title: "Checklist Cá Nhân",
-            description:
-                "Tạo danh sách bài toán cần giải, theo dõi tiến độ học tập của bạn.",
+            title: t("intro.features.checklist.title"),
+            description: t("intro.features.checklist.desc"),
         },
         {
-            icon: Zap,
-            title: "AI Helper",
-            description:
-                "Hỏi AI và tìm kiếm trong cơ sở tri thức để giải quyết vấn đề nhanh chóng.",
+            key: "ai",
+            icon: Cpu,
+            title: t("intro.features.ai.title"),
+            description: t("intro.features.ai.desc"),
+        },
+    ];
+
+    const workflowSteps = [
+        {
+            step: "01",
+            title: t("intro.steps.step1.title"),
+            description: t("intro.steps.step1.desc"),
+        },
+        {
+            step: "02",
+            title: t("intro.steps.step2.title"),
+            description: t("intro.steps.step2.desc"),
+        },
+        {
+            step: "03",
+            title: t("intro.steps.step3.title"),
+            description: t("intro.steps.step3.desc"),
         },
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 dark:from-slate-950 dark:to-slate-900 text-slate-900 dark:text-slate-100">
+        <PageContainer className="space-y-12">
             {/* Hero */}
-            <section className="py-24 text-center px-6">
-                <div className="max-w-3xl mx-auto">
-                    <h1 className="text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent mb-6">
-                        TwinLearn
+            <section className="rounded-2xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-10 sm:py-16">
+                <div className="mx-auto max-w-3xl space-y-6">
+                    <Badge variant="info" className="mx-auto px-3 py-1">
+                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                        {t("intro.badge")}
+                    </Badge>
+
+                    <h1 className="bg-gradient-to-r from-primary to-brand-accent bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
+                        {t("intro.heroTitle")}
                     </h1>
-                    <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
-                        Nền tảng học lập trình cạnh tranh giúp bạn rèn luyện kỹ
-                        năng giải quyết bài toán qua hàng ngàn đề chất lượng
-                        cao.
+
+                    <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                        {t("intro.heroSubtitle")}
                     </p>
-                    <div className="flex flex-wrap justify-center gap-4">
+
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <Button
+                            type="button"
                             onClick={() => onNavigate("problems")}
+                            variant="brand"
                             size="lg"
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+                            className="gap-2 rounded-xl font-semibold"
                         >
-                            Duyệt Bài Toán <ArrowRight className="w-4 h-4" />
+                            <span>{t("intro.exploreProblems")}</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Button>
                         <Button
+                            type="button"
                             onClick={() => onNavigate("checklist")}
                             variant="outline"
                             size="lg"
-                            className="border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-6 py-3 rounded-xl"
+                            className="rounded-xl"
                         >
-                            Tạo Checklist
+                            {t("intro.openChecklist")}
                         </Button>
                     </div>
                 </div>
             </section>
 
             {/* Features */}
-            <section className="py-20 bg-white dark:bg-slate-900">
-                <div className="max-w-6xl mx-auto px-6">
-                    <h2 className="text-3xl font-bold text-center mb-14">
-                        Tính Năng Chính
+            <section className="space-y-6">
+                <div className="space-y-1 text-center">
+                    <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                        {t("intro.featuresTitle")}
                     </h2>
-                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-                        {features.map(
-                            ({ icon: Icon, title, description }, i) => (
-                                <div
-                                    key={i}
-                                    className="rounded-2xl border border-slate-200 dark:border-slate-800 p-8 bg-slate-50 dark:bg-slate-800 hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-500 transition-all"
-                                >
-                                    <div className="bg-blue-100 dark:bg-blue-900 w-12 h-12 flex items-center justify-center rounded-xl text-blue-600 dark:text-blue-300 mb-5">
-                                        <Icon className="w-6 h-6" />
-                                    </div>
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        {title}
-                                    </h3>
-                                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                                        {description}
-                                    </p>
+                    <p className="text-sm text-muted-foreground">
+                        {t("intro.featuresSubtitle")}
+                    </p>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {features.map(({ key, icon: Icon, title, description }) => (
+                        <Card
+                            key={key}
+                            className="transition-all hover:border-primary/40 hover:shadow-md"
+                        >
+                            <CardHeader className="space-y-4 pb-3">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                    <Icon
+                                        className="h-5 w-5"
+                                        aria-hidden="true"
+                                    />
                                 </div>
-                            ),
-                        )}
+                                <CardTitle className="text-lg font-bold">
+                                    {title}
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-sm leading-relaxed text-muted-foreground">
+                                    {description}
+                                </p>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </section>
+
+            {/* Workflow Steps */}
+            <section className="space-y-6">
+                <div className="space-y-1 text-center">
+                    <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                        {t("intro.workflowTitle")}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                        {t("intro.workflowSubtitle")}
+                    </p>
+                </div>
+
+                <div className="grid gap-5 md:grid-cols-3">
+                    {workflowSteps.map(({ step, title, description }) => (
+                        <Card key={step} className="bg-surface-subtle/40">
+                            <CardHeader className="space-y-3 pb-3">
+                                <span className="inline-flex w-fit rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold tracking-wide text-primary">
+                                    {t("ai.kbSolver.guide.stepLabel", { step })}
+                                </span>
+                                <CardTitle className="text-base font-bold">
+                                    {title}
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-sm leading-relaxed text-muted-foreground">
+                                    {description}
+                                </p>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            </section>
+
+            {/* CTA Banner */}
+            <section className="rounded-2xl bg-gradient-to-r from-primary to-brand-accent px-6 py-10 text-center text-primary-foreground shadow-md sm:px-10 sm:py-12">
+                <div className="mx-auto max-w-2xl space-y-5">
+                    <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                        {t("intro.ctaTitle")}
+                    </h2>
+                    <p className="text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
+                        {t("intro.ctaSubtitle")}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-3 pt-1">
+                        <Button
+                            type="button"
+                            onClick={() => onNavigate("problems")}
+                            size="lg"
+                            className="gap-2 rounded-xl bg-card font-semibold text-foreground shadow-sm hover:bg-card/90"
+                        >
+                            <span>{t("intro.ctaButton")}</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                        <Button
+                            type="button"
+                            onClick={() => onNavigate("ai-helper")}
+                            size="lg"
+                            variant="outline"
+                            className="rounded-xl border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                        >
+                            {t("problemDetail.askAi")}
+                        </Button>
                     </div>
                 </div>
             </section>
 
-            {/* CTA */}
-            <section className="py-24 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-center">
-                <div className="max-w-3xl mx-auto px-6">
-                    <h2 className="text-4xl font-bold mb-4">
-                        Sẵn sàng bắt đầu?
-                    </h2>
-                    <p className="text-blue-100 mb-10">
-                        Tham gia cùng hàng ngàn lập trình viên đang luyện tập
-                        mỗi ngày để cải thiện kỹ năng của bạn.
-                    </p>
-                    <Button
-                        onClick={() => onNavigate("problems")}
-                        size="lg"
-                        className="bg-white text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-xl font-semibold flex items-center gap-2 mx-auto shadow-lg transition-all"
-                    >
-                        Khám Phá Ngay <ArrowRight className="w-4 h-4" />
-                    </Button>
-                </div>
-            </section>
-
             {/* Footer */}
-            <footer className="py-10 text-center text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                © 2025 CodeWithCSTT. Phát triển bởi Đặng Nguyên, Vinh Khánh,
-                Quốc Cường.
+            <footer className="border-t border-border pt-6 text-center text-sm text-muted-foreground">
+                © 2025 {t("nav.brand")} · Đặng Nguyên, Vinh Khánh, Quốc Cường.
             </footer>
-        </div>
+        </PageContainer>
     );
 }

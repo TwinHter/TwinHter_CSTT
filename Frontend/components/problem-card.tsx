@@ -1,8 +1,12 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
+import { ArrowRight } from "lucide-react";
 import type { Problem } from "../lib/types";
-import { Card } from "../components/ui/card";
+import { Card, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
+import { Button } from "../components/ui/button";
+import { DifficultyBadge } from "../components/common/difficulty-badge";
 
 interface ProblemCardProps {
     problem: Problem;
@@ -10,86 +14,75 @@ interface ProblemCardProps {
 }
 
 export default function ProblemCard({ problem, onClick }: ProblemCardProps) {
+    const { t } = useTranslation();
+
+    const formatSourceLabel = (source: string): string => {
+        if (source === "Leetcode") return "LeetCode";
+        if (source === "Other") return t("problems.sourceOther");
+        return source;
+    };
+
     return (
         <Card
+            role="button"
+            tabIndex={0}
             onClick={onClick}
-            className="
-                group relative p-5 cursor-pointer
-                border border-border rounded-xl
-                bg-card hover:bg-accent/40
-                transition-all duration-200
-                hover:shadow-lg hover:border-blue-500/60
-                active:scale-[0.99]
-            "
+            onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onClick();
+                }
+            }}
+            className="group relative cursor-pointer p-4 transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-5"
         >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                {/* Left side: title + badges */}
-                <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h3
-                            className="
-                                text-lg font-semibold text-foreground
-                                group-hover:text-blue-600 dark:group-hover:text-blue-400
-                                transition-colors duration-150
-                            "
-                        >
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                {/* Left side: title + metadata badges + topics */}
+                <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <CardTitle className="text-base font-bold text-card-foreground transition-colors group-hover:text-primary sm:text-lg">
                             {problem.title}
-                        </h3>
+                        </CardTitle>
 
-                        <Badge
-                            variant="outline"
-                            className="
-                                text-xs font-medium
-                                border-0
-                                bg-gradient-to-r from-blue-50 to-blue-100
-                                dark:from-blue-900/30 dark:to-blue-800/20
-                                text-blue-700 dark:text-blue-300
-                                px-2 py-[2px] rounded-md
-                            "
-                        >
-                            {problem.difficulty}
-                        </Badge>
+                        <DifficultyBadge
+                            difficulty={
+                                problem.difficulty != null
+                                    ? String(problem.difficulty)
+                                    : null
+                            }
+                        />
 
-                        <Badge
-                            variant="outline"
-                            className="
-                                text-xs font-medium
-                                border-0
-                                bg-gray-100 dark:bg-gray-800/60
-                                text-gray-700 dark:text-gray-300
-                                px-2 py-[2px] rounded-md
-                            "
-                        >
-                            {problem.source}
+                        <Badge variant="neutral">
+                            {formatSourceLabel(problem.source)}
                         </Badge>
                     </div>
 
-                    {/* Topics */}
                     {problem.topics.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-1">
+                        <div className="flex flex-wrap gap-1.5">
                             {problem.topics.map((topic) => (
-                                <span
-                                    key={topic.id}
-                                    className="
-                                        inline-flex items-center gap-1 px-2 py-[3px]
-                                        text-xs rounded-md font-medium
-                                        bg-blue-50 dark:bg-blue-900/30
-                                        text-blue-700 dark:text-blue-300
-                                        transition-colors
-                                    "
-                                >
+                                <Badge key={topic.id} variant="info">
                                     {topic.name}
-                                </span>
+                                </Badge>
                             ))}
                         </div>
                     )}
                 </div>
 
-                {/* Right side (optional future icons or difficulty indicator spot) */}
-                <div className="hidden sm:flex items-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                    <span className="text-sm text-blue-500 dark:text-blue-400 font-medium">
-                        Chi tiết →
-                    </span>
+                {/* Right side action: always accessible on touch & keyboard */}
+                <div className="flex shrink-0 items-center justify-end opacity-100 transition-opacity sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
+                    <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        tabIndex={-1}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onClick();
+                        }}
+                        className="text-primary hover:bg-primary/10 hover:text-primary"
+                    >
+                        {t("problems.viewDetail")}
+                        <ArrowRight className="h-4 w-4" />
+                    </Button>
                 </div>
             </div>
         </Card>
