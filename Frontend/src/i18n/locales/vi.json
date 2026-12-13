@@ -34,6 +34,7 @@
     "problems": "Bài tập",
     "checklist": "Danh sách luyện tập",
     "aiHelper": "Trợ lý AI",
+    "adminDiagnostics": "Giám sát lỗi",
     "openMenu": "Mở menu điều hướng",
     "closeMenu": "Đóng menu điều hướng",
     "collapseSidebar": "Thu gọn thanh điều hướng",
@@ -74,6 +75,7 @@
     "switchToRegister": "Đăng ký ngay",
     "switchToLogin": "Đăng nhập",
     "loadingSession": "Đang kiểm tra phiên đăng nhập...",
+    "backToLanding": "Về trang chủ",
     "messages": {
       "loginSuccess": "Đăng nhập thành công",
       "registerSuccess": "Đăng ký tài khoản thành công",
@@ -395,6 +397,163 @@
       "connectionError": "Không thể kết nối tới máy chủ, vui lòng kiểm tra kết nối mạng",
       "serverError": "Lỗi máy chủ, vui lòng thử lại sau",
       "unknownError": "Đã xảy ra lỗi, vui lòng thử lại"
+    }
+  },
+  "diagnostics": {
+    "title": "Chẩn đoán lỗi & Nhật ký hệ thống",
+    "description": "Kích hoạt có kiểm soát các lỗi HTTP, ngoại lệ chưa xử lý và độ trễ trên từng dịch vụ để kiểm tra log có cấu trúc và trace ID.",
+    "adminBadge": "Chỉ quản trị viên",
+    "forbiddenTitle": "Yêu cầu quyền quản trị viên",
+    "forbiddenDesc": "Khu vực chẩn đoán này chỉ dành cho tài khoản quản trị viên. Vui lòng chuyển sang tài khoản Admin để tiếp tục.",
+    "noticeTitle": "Cô lập chẩn đoán an toàn",
+    "noticeMessage": "Các yêu cầu gửi từ trang này bỏ qua làm mới phiên tự động và thông báo lỗi toàn cục. Sao chép Trace ID bên dưới để đối chiếu trực tiếp trong log Docker hoặc CloudWatch.",
+    "burstTest": "Kiểm thử loạt (5x)",
+    "burstRunning": "Đang chạy loạt...",
+    "clearLogs": "Xóa nhật ký",
+    "traceCopied": "Đã sao chép Trace ID: {{traceId}}",
+    "copyFailed": "Không thể sao chép Trace ID vào bộ nhớ tạm",
+    "backend": {
+      "title": "Backend (.NET API)",
+      "description": "Kiểm tra middleware ASP.NET Core, mã trạng thái HTTP, ngoại lệ chưa xử lý và độ trễ yêu cầu.",
+      "endpointHint": "POST /admin/diagnostics/backend-error",
+      "unhandled": "Ngoại lệ chưa xử lý (500)"
+    },
+    "python": {
+      "title": "Dịch vụ Python AI",
+      "description": "Chuyển tiếp yêu cầu chẩn đoán từ .NET sang FastAPI để kiểm tra lan truyền lỗi liên dịch vụ.",
+      "endpointHint": "POST /admin/diagnostics/python-error",
+      "unhandled": "Ngoại lệ chưa xử lý (RuntimeError)"
+    },
+    "actions": {
+      "primaryHeading": "Kịch bản nhanh",
+      "specificHeading": "Mã trạng thái HTTP cụ thể",
+      "random4xx": "Ngẫu nhiên 4xx",
+      "random5xx": "Ngẫu nhiên 5xx",
+      "randomAny": "Ngẫu nhiên bất kỳ",
+      "slowRequest": "Phản hồi chậm (1.5s)"
+    },
+    "logs": {
+      "title": "Nhật ký yêu cầu & phản hồi trực tiếp",
+      "description": "Các mục mới nhất hiển thị đầu tiên (tối đa 50 yêu cầu gần nhất).",
+      "total": "Tổng: {{count}}",
+      "count2xx": "2xx: {{count}}",
+      "count4xx": "4xx: {{count}}",
+      "count5xx": "5xx / Lỗi: {{count}}",
+      "emptyTitle": "Chưa có yêu cầu chẩn đoán nào",
+      "emptyDesc": "Kích hoạt một kịch bản từ hai thẻ dịch vụ phía trên hoặc chạy Kiểm thử loạt (5x) để xem phản hồi trực tiếp và trace ID.",
+      "networkStatus": "MẠNG",
+      "latencyMs": "{{ms}} ms",
+      "traceLabel": "Trace",
+      "noTrace": "Không có trace ID",
+      "copyTraceAria": "Sao chép trace ID {{traceId}}"
+    }
+  },
+  "landing": {
+    "nav": {
+      "ariaLabel": "Điều hướng trang chủ",
+      "features": "Tính năng",
+      "aiEngine": "AI Lai",
+      "howItWorks": "Cách hoạt động",
+      "signIn": "Đăng nhập",
+      "getStarted": "Bắt đầu ngay"
+    },
+    "hero": {
+      "eyebrow": "Lập trình thi đấu & Trợ lý AI lai",
+      "titleStart": "Làm chủ thuật toán nhanh hơn với",
+      "titleHighlight": "lộ trình rõ ràng & AI lai",
+      "subtitle": "TwinLearn kết hợp kho bài tập Codeforces & LeetCode chọn lọc, danh sách luyện tập cá nhân và trợ lý AI hai động cơ giúp bạn rèn tư duy giải bài mỗi ngày.",
+      "primaryCta": "Bắt đầu miễn phí",
+      "secondaryCta": "Đăng nhập",
+      "highlights": {
+        "problemBank": "Kho bài tập CF & LC chọn lọc",
+        "hybridAi": "AI lai LLM + Cơ sở tri thức",
+        "bilingualTheme": "Chế độ Sáng/Tối & Anh/Việt"
+      }
+    },
+    "preview": {
+      "headerTitle": "Không gian luyện tập",
+      "statusBadge": "Đang duy trì",
+      "problemTitle": "Minimum Time to Complete Trips",
+      "problemMeta": "Codeforces · Tìm kiếm nhị phân trên đáp án",
+      "tagBinarySearch": "Tìm kiếm nhị phân",
+      "tagGreedy": "Tham lam",
+      "progressLabel": "Mục tiêu thuật toán tuần này",
+      "progressMeta": "15 / 20 bài",
+      "aiHintLabel": "Gợi ý AI",
+      "aiHintBody": "Điều kiện đơn điệu thỏa mãn—tránh tràn số bằng l + (r - l) / 2 và siết chặt cận trên."
+    },
+    "features": {
+      "eyebrow": "Nền tảng cốt lõi",
+      "title": "Mọi công cụ cần thiết để tiến bộ có hệ thống",
+      "subtitle": "Ba không gian tập trung giúp loại bỏ sự phân tán và giữ nhịp luyện tập ổn định.",
+      "cards": {
+        "problemBank": {
+          "title": "Kho bài tập chọn lọc",
+          "desc": "Duyệt, lọc theo chủ đề hoặc mức rating và xem chi tiết các bài toán Codeforces, LeetCode với nhãn độ khó trực quan."
+        },
+        "checklist": {
+          "title": "Danh sách luyện tập cá nhân",
+          "desc": "Xây dựng lộ trình học riêng, cập nhật trạng thái hoàn thành và theo dõi tiến độ mỗi ngày qua thanh tiến trình."
+        },
+        "hybridAi": {
+          "title": "Trợ lý AI lai thông minh",
+          "desc": "Kết hợp tư vấn hội thoại từ LLM và cơ sở tri thức C/C++ xác định để gỡ lỗi nhanh và nhận gợi ý thuật toán đáng tin cậy."
+        }
+      }
+    },
+    "aiEngine": {
+      "eyebrow": "Trí tuệ hai động cơ",
+      "title": "Hai chế độ AI phối hợp cho độ chính xác cao",
+      "subtitle": "Chuyển đổi linh hoạt giữa hướng dẫn ngôn ngữ tự nhiên và phân tích mã nguồn theo luật xác định.",
+      "llm": {
+        "badge": "Hội thoại",
+        "title": "Trợ lý LLM",
+        "desc": "Tương tác linh hoạt cho các câu hỏi thuật toán mở, phân tích độ phức tạp và gỡ lỗi từng bước.",
+        "points": {
+          "chat": "Hỏi đáp nhiều lượt tối ưu cho các khái niệm lập trình thi đấu",
+          "hints": "Gợi ý mã nguồn từng nấc giúp mở khóa tư duy thay vì lộ lời giải",
+          "context": "Giải thích trường hợp biên, độ phức tạp thời gian/bộ nhớ và hướng tiếp cận khác"
+        }
+      },
+      "kb": {
+        "badge": "Xác định",
+        "title": "Cơ sở tri thức theo luật",
+        "desc": "Phản hồi nhất quán, có cấu trúc từ bộ quy tắc cú pháp và thuật toán tích hợp sẵn trong TwinLearn.",
+        "points": {
+          "syntax": "Phân tích lỗi cú pháp C/C++ tức thì kèm giải thích rõ ràng",
+          "solver": "Trình giải thuật toán từng bước đi qua các khuôn mẫu kinh điển",
+          "practice": "Chế độ luyện tập có hướng dẫn giúp củng cố nền tảng không lo ảo giác AI"
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Quy trình tinh gọn",
+      "title": "Từ chọn bài đến làm chủ trong 3 bước",
+      "subtitle": "Vòng lặp luyện tập mỗi ngày dành cho sinh viên và người học lập trình thi đấu.",
+      "steps": {
+        "step1": {
+          "title": "Chọn bài tập đúng mục tiêu",
+          "desc": "Lọc kho bài theo chủ đề và mức độ khó phù hợp với trình độ hiện tại của bạn."
+        },
+        "step2": {
+          "title": "Theo dõi trong danh sách riêng",
+          "desc": "Lưu bài vào danh sách cá nhân, đánh dấu tiến độ khi giải xong và theo sát mục tiêu tuần."
+        },
+        "step3": {
+          "title": "Gỡ lỗi & học sâu cùng AI lai",
+          "desc": "Gặp bug khó hay vướng ý tưởng? Tra cứu ngay Trợ lý LLM hoặc Cơ sở tri thức C/C++."
+        }
+      }
+    },
+    "cta": {
+      "title": "Sẵn sàng xây dựng thói quen luyện thuật toán bền vững?",
+      "subtitle": "Tạo tài khoản TwinLearn chỉ trong vài giây và bắt đầu luyện tập với danh sách cá nhân cùng trợ lý AI lai.",
+      "primary": "Tạo tài khoản miễn phí",
+      "secondary": "Đăng nhập"
+    },
+    "footer": {
+      "tagline": "Nền tảng học lập trình thi đấu thông minh",
+      "copyright": "© {{year}} TwinLearn. Xây dựng cho hành trình chinh phục thuật toán."
     }
   }
 }

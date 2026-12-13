@@ -26,6 +26,7 @@ const AUTH_SKIP_REFRESH_PATHS = [
     "/auth/register",
     "/auth/refresh",
     "/auth/logout",
+    "/admin/diagnostics",
 ];
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
@@ -116,10 +117,16 @@ apiClient.interceptors.response.use(
             }
         }
 
-        if (!error.response) {
-            toast.error(MESSAGES.network.connectionError);
-        } else if (status && status >= 500) {
-            toast.error(MESSAGES.network.serverError);
+        const isDiagnosticsRequest = Boolean(
+            originalRequest?.url?.includes("/admin/diagnostics")
+        );
+
+        if (!isDiagnosticsRequest) {
+            if (!error.response) {
+                toast.error(MESSAGES.network.connectionError);
+            } else if (status && status >= 500) {
+                toast.error(MESSAGES.network.serverError);
+            }
         }
 
         return Promise.reject(error);

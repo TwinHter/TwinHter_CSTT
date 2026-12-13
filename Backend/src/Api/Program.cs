@@ -71,6 +71,10 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHttpClient<IGeminiService, GeminiService_v2>();
 builder.Services.AddHttpClient<IKbService, KbService_v2>();
 builder.Services.AddHttpClient<IMetadataRepository, MetadataRepository>();
+builder.Services.AddHttpClient("PythonDiagnostics", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
 
 builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
@@ -127,12 +131,14 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(allowedOrigins)
              .AllowAnyHeader()
-             .AllowAnyMethod();
+             .AllowAnyMethod()
+             .WithExposedHeaders("X-Trace-Id");
     });
 });
 var app = builder.Build();
 
 app.UseCors("AllowReactApp");
+app.UseMiddleware<Api.Middleware.RequestLoggingMiddleware>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

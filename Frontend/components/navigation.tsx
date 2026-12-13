@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BookOpen, CheckSquare, Cpu, Info } from "lucide-react";
+import { BookOpen, CheckSquare, Cpu, Info, ShieldAlert } from "lucide-react";
 import { Button } from "../components/ui/button";
 import {
     Dialog,
@@ -7,9 +7,15 @@ import {
     DialogDescription,
     DialogTitle,
 } from "../components/ui/dialog";
+import { useAuth } from "../contexts/auth-context";
 import { cn } from "../lib/utils";
 
-export type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
+export type PageType =
+    | "introduction"
+    | "checklist"
+    | "problems"
+    | "ai-helper"
+    | "admin-diagnostics";
 
 export interface NavigationProps {
     currentPage: string;
@@ -20,16 +26,31 @@ export interface NavigationProps {
     onToggleSidebar?: () => void;
 }
 
-const NAV_ITEMS: Array<{
+type NavLabelKey =
+    | "nav.intro"
+    | "nav.problems"
+    | "nav.checklist"
+    | "nav.aiHelper"
+    | "nav.adminDiagnostics";
+
+interface NavItem {
     id: PageType;
-    labelKey: "nav.intro" | "nav.problems" | "nav.checklist" | "nav.aiHelper";
+    labelKey: NavLabelKey;
     icon: typeof Info;
-}> = [
+}
+
+const NAV_ITEMS: NavItem[] = [
     { id: "introduction", labelKey: "nav.intro", icon: Info },
     { id: "problems", labelKey: "nav.problems", icon: BookOpen },
     { id: "checklist", labelKey: "nav.checklist", icon: CheckSquare },
     { id: "ai-helper", labelKey: "nav.aiHelper", icon: Cpu },
 ];
+
+const ADMIN_NAV_ITEM: NavItem = {
+    id: "admin-diagnostics",
+    labelKey: "nav.adminDiagnostics",
+    icon: ShieldAlert,
+};
 
 export default function Navigation({
     currentPage,
@@ -39,6 +60,9 @@ export default function Navigation({
     onCloseMobileMenu,
 }: NavigationProps) {
     const { t } = useTranslation();
+    const { user } = useAuth();
+    const visibleNavItems =
+        user?.role === "Admin" ? [...NAV_ITEMS, ADMIN_NAV_ITEM] : NAV_ITEMS;
 
     const handleSelect = (page: PageType) => {
         setCurrentPage(page);
@@ -50,7 +74,7 @@ export default function Navigation({
             aria-label={t("nav.navigationLabel")}
             className="flex flex-col gap-1.5 p-3"
         >
-            {NAV_ITEMS.map(({ id, labelKey, icon: Icon }) => {
+            {visibleNavItems.map(({ id, labelKey, icon: Icon }) => {
                 const isActive = currentPage === id;
                 return (
                     <Button
