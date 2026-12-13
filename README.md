@@ -1,38 +1,90 @@
-# **🚀 TwinLearn: AI-Powered C++ Learning Platform**
+# TwinLearn — Full-Stack C++ Learning Platform & GCP CI/CD Pipeline
+
+[![CI](https://github.com/TwinHter/TwinLearn/actions/workflows/ci.yml/badge.svg)](https://github.com/TwinHter/TwinLearn/actions/workflows/ci.yml)
+
+**TwinLearn** is a microservices-lite C++ learning platform built with **React 19**, **.NET 9 (Clean Architecture)**, **Python FastAPI**, and **PostgreSQL** — engineered with a primary focus on **production-style CI/CD, containerization, automated database migrations with rollback, secret management, and cloud observability on Google Cloud Platform (GCP)**.
+
+---
+
+## Table of Contents
+
+- [Cloud Architecture (GCP)](#cloud-architecture-gcp)
+- [CI/CD & Automated Rollback Pipeline](#cicd--automated-rollback-pipeline)
+- [Key Engineering & DevOps Highlights](#key-engineering--devops-highlights)
+- [Application Features](#application-features)
+- [Tech Stack & Repository Structure](#tech-stack--repository-structure)
+- [Local Setup & Installation](#local-setup--installation)
+
+---
+
+## Cloud Architecture (GCP)
+
+![TwinLearn GCP Cloud Architecture](./docs/cloud-architecture.svg)
+
+---
+
+## CI/CD & Automated Rollback Pipeline
+
+Every pull request goes through staged security and quality gates (`ci.yml`). Merges into `develop` trigger independent, path-filtered deployment pipelines for **Frontend**, **Backend**, and **Python AI Service**.
+
+![TwinLearn CI/CD and Auto-Rollback Pipeline](./docs/cicd-pipeline.svg)
+
+### Workflow Summary
+
+| Workflow | Trigger | Auth Mechanism | Key Capabilities |
+| --- | --- | --- | --- |
+| [ci.yml](./.github/workflows/ci.yml) | PR → `develop`, `main`, `release/**` | GitHub Runner | Path filtering, Gitleaks (blocking), Trivy FS & Docker image scan, lint, build, unit tests, summary gate |
+| [cd-fe-gcp-dev.yml](./.github/workflows/cd-fe-gcp-dev.yml) | Push `develop` (`Frontend/**`) | **WIF / OIDC** (keyless) | Vite build, Firebase Hosting deploy, post-deploy HTTP smoke check |
+| [cd-be-gcp-dev.yml](./.github/workflows/cd-be-gcp-dev.yml) | Push `develop` (`Backend/**`) | **WIF / OIDC** (registry) + Deploy SSH | SHA-tagged image push, runtime EF Core migration (`Api.dll db migrate`), health gate, auto-rollback |
+| [cd-ai-gcp-dev.yml](./.github/workflows/cd-ai-gcp-dev.yml) | Push `develop` (`python-service/**`) | **WIF / OIDC** (registry) + Deploy SSH | SHA-tagged image push, runtime Alembic migration + idempotent KB seed, health gate, auto-rollback |
+
+---
+
+## Key Engineering & DevOps Highlights
+
+- **Immutable Artifacts & Zero On-Server Builds:** Production VM never pulls source code or runs `docker build`. All images are built once in GitHub Actions, tagged with `GITHUB_SHA`, and stored in **GCP Artifact Registry** with cleanup policies.
+- **Keyless Cloud Auth (WIF / OIDC):** GitHub Actions authenticates to GCP for Firebase Hosting and Artifact Registry using short-lived OIDC tokens via Workload Identity Federation — no static GCP service account JSON keys.
+- **Versioned Runtime Secrets:** Sensitive runtime values (`ConnectionStrings__DefaultConnection`, `Jwt__Secret`, `DB_PASSWORD`, `LLM_API_KEY`) are managed in **GCP Secret Manager** and pulled by pinned version during deployment via the VM's least-privilege IAM Service Account.
+- **Safe Runtime Migrations & Automatic Rollback:** Database migrations run as isolated one-shot containers *before* replacing the live container. If the new container fails its Docker `/health` check, the deploy script automatically reverts the database schema to the saved revision and restores the previous image and secrets.
+- **Automatic HTTPS & Reverse Proxy:** **Caddy** terminates TLS (Let's Encrypt) on ports `80`/`443` and proxies traffic over the internal Docker bridge network to the `.NET 9` API (`:8080`), leaving backend and AI containers unexposed publicly.
+- **Cloud Observability:** **Google Cloud Ops Agent** streams host metrics (CPU, RAM, Disk) and parsed Docker JSON container logs to **Cloud Monitoring** and **Cloud Logging**, paired with an **Uptime Check** probing `/health` every 5 minutes with Email alerting.
+
+---
+
+## Application Features
+
+- **Authentication & Data Isolation:** JWT access/refresh token authentication with BCrypt password hashing, automatic starter checklist seeding on registration, public landing page, and per-user ownership on checklists and AI history.
+- **Dual-Engine AI Assistant:**
+  1. **Knowledge-Based Engine (KB):** Rule-based C++ syntax verification (with local `g++` compilation) and graph-search problem-solving guidance backed by a PostgreSQL knowledge base.
+  2. **LLM Engine:** OpenRouter integration for contextual natural-language explanations.
+- **Smart Learning Tools:** Curated C++ problem bank, personal progress checklists, AI interaction history tracking, and Light/Dark theme support.
+
+<details>
+<summary>Original Application System Diagram & Presentation</summary>
 
 ![System Overview](./docs/system.png)
 
-## **📖 Overview**
+For full domain details, see [Slide](./docs/CSTT.pdf).
 
-**TwinLearn** is an educational platform designed to assist students in mastering C++ programming. Backend service follows Clean Architecture principles.
+</details>
 
-The system is built using a **Microservices-lite architecture** with a Database-per-service pattern.
+---
 
-## **✨ Key Features**
+## Tech Stack & Repository Structure
 
-### **🧠 Dual-Engine AI Assistant**
+| Directory | Area | Stack |
+| --- | --- | --- |
+| [`Frontend/`](./Frontend/README.md) | Web UI | React 19, TypeScript, Vite 7, Tailwind CSS 3, Radix UI, TanStack Query, Axios |
+| [`Backend/`](./Backend/README.md) | Core API | .NET 9 Web API, Clean Architecture, EF Core, Npgsql, AutoMapper, xUnit |
+| [`python-service/`](./python-service/README.md) | AI Service | Python 3.12, FastAPI, SQLModel, Alembic, OpenAI/OpenRouter SDK, `g++` |
+| [`infra/`](./infra) & [`compose.yaml`](./compose.yaml) | Local Databases & Stack | Docker Compose `include` with separate PostgreSQL instances (`app-db`, `ai-db`) |
+| [`.github/workflows/`](./.github/workflows) | CI/CD | GitHub Actions (`ci.yml`, `cd-fe-gcp-dev.yml`, `cd-be-gcp-dev.yml`, `cd-ai-gcp-dev.yml`) |
 
-1. **Knowledge-Based Engine (KB):** Uses rule-based logic and internal compilation for precise syntax fixing and logical task solving (Graph Search).
-2. **LLM Engine:** Integrates with Large Language Models (via OpenRouter) for natural language explanations and complex context understanding.
+---
 
-### **📚 Smart Learning Tools**
+## Local Setup & Installation
 
-- **AI History Tracking:** Automatically archives all AI interactions , allowing students to review past solutions and learn from mistakes.
-- **Interactive Checklists:** Enables users to build and track to visualize progress.
-- **Curated Problem Bank:** A structured database of C++ exercises ranging from beginner to advanced levels.
-
-Note: For more details, see [Slide](./docs/CSTT.pdf)
-
-## **🛠️ Tech Stack**
-
-- **Frontend:** ReactTS, Tailwind CSS, TanStack Query. ([More Detail](./Frontend/README.md))
-- **Core Backend:** **.NET 9 Web API**, Clean Architecture, Entity Framework Core, AutoMapper. ([More Detail](./Backend/README.md))
-- **AI Service:** Python FastAPI, SQLModel ([More Detail](./python-service/README.md))
-- **Database:** PostgreSQL (through Docker).
-
-## **🚀 Setup & Installation**
-
-### **Option A: Run with Docker Compose (Recommended)**
+### Option A: Run Full Stack with Docker Compose (Recommended)
 
 **1. Configure environment variables**
 
@@ -44,7 +96,10 @@ cp python-service/.env.example python-service/.env
 cp Frontend/.env.example Frontend/.env
 ```
 
-Update each `.env` file with your local credentials (`APP_DB_PASSWORD`, `AI_DB_PASSWORD` / `DB_PASSWORD`, `LLM_API_KEY`, `LLM_MODEL`, and optionally `DATA_DIR`, `VITE_API_BASE_URL`, or port overrides). Each database stack bind-mounts PostgreSQL data under `${DATA_DIR}/<db>/pgdata` (default `../../docker-data`; relative paths resolve from `infra/<db>/`, so use an absolute path like `/srv/twinlearn/data` on servers).
+Update the copied `.env` files with your local values:
+- `Backend/.env`: `ConnectionStrings__DefaultConnection`, `Jwt__Secret` (**minimum 32 characters**), `Cors__AllowedOrigins`
+- `python-service/.env`: `DB_PASSWORD`, `LLM_API_KEY`, `LLM_MODEL`
+- `infra/*/.env`: `APP_DB_PASSWORD`, `AI_DB_PASSWORD` (and optional `DATA_DIR`)
 
 **2. Create the shared Docker network**
 
@@ -52,31 +107,25 @@ Update each `.env` file with your local credentials (`APP_DB_PASSWORD`, `AI_DB_P
 docker network create twinlearn-net
 ```
 
-**3. Start all Dockerized services (Databases + AI Service + Core Backend)**
+**3. Start Databases, AI Service, and Core Backend**
 
 ```bash
 docker compose up -d --build
 ```
 
-**Or run individual stacks separately** *(each stack reads its own `.env` automatically)*:
+<details>
+<summary>Or start individual stacks separately</summary>
 
 ```bash
-# App DB only
 docker compose -f infra/app-db/compose.yaml up -d
-
-# AI DB only
 docker compose -f infra/ai-db/compose.yaml up -d
-
-# AI Service only
 docker compose -f python-service/compose.yaml up -d --build
-
-# Core Backend only
 docker compose -f Backend/compose.yaml up -d --build
 ```
 
-**4. Run Frontend (React)**
+</details>
 
-Ensure `Frontend/.env` is created (see Step 1), then:
+**4. Run Frontend (React + Vite)**
 
 ```bash
 cd Frontend
@@ -86,18 +135,17 @@ npm run dev
 
 ---
 
-### **Option B: Run Services Locally (Without App Containers)**
+### Option B: Run Services Locally (Without App Containers)
 
-**1. Start Databases via Docker**
-
-Ensure `infra/app-db/.env`, `infra/ai-db/.env`, and `twinlearn-net` are created (see Option A), then start only the database stacks:
+**1. Start PostgreSQL databases via Docker**
 
 ```bash
+docker network create twinlearn-net
 docker compose -f infra/app-db/compose.yaml up -d
 docker compose -f infra/ai-db/compose.yaml up -d
 ```
 
-**2. Run AI Service (Python)**
+**2. Run AI Service (Python FastAPI)**
 
 ```bash
 cd python-service
@@ -106,27 +154,29 @@ source venv/bin/activate # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Copy `python-service/.env.example` to `python-service/.env`, set `DB_HOST=127.0.0.1` and `DB_PORT=5433`, and fill in `DB_PASSWORD`, `LLM_API_KEY`, `LLM_MODEL` (along with `APP_ENV`, `DB_NAME`, `DB_USER`, `LLM_BASE_URL`, and `CORS_ALLOWED_ORIGINS`), then run:
+Configure `python-service/.env` with `DB_HOST=127.0.0.1` and `DB_PORT=5433` (matching `infra/ai-db`), then run migrations, seed, and start the server:
 
 ```bash
-cd src
-python -m uvicorn main:app --reload
+PYTHONPATH=src python -m alembic upgrade head
+PYTHONPATH=src python -m db.seed
+cd src && python -m uvicorn main:app --reload
 ```
 
-**3. Run Core Backend (.NET)**
+**3. Run Core Backend (.NET 9)**
 
-`Backend/src/Api/appsettings.json` and `Backend/src/Api/appsettings.*.json` are gitignored. Configure your local settings (`ConnectionStrings:DefaultConnection` and `Cors:AllowedOrigins`) using either:
+`Backend/src/Api/appsettings.json` and `Backend/src/Api/appsettings.*.json` are gitignored. Configure `ConnectionStrings:DefaultConnection`, `Jwt:Secret` (>= 32 chars), and `Cors:AllowedOrigins` using either:
 
-- **Copy `Backend/src/Api/appsettings.example.json` to `Backend/src/Api/appsettings.Development.json`** (gitignored) and update your database password and CORS origins.
-- **Or `dotnet user-secrets`**:
+- Copy `Backend/src/Api/appsettings.example.json` to `Backend/src/Api/appsettings.Development.json` and update your local values.
+- Or configure with `dotnet user-secrets`:
   ```bash
   cd Backend/src/Api
   dotnet user-secrets init
   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "host=localhost;port=5432;database=cstt_db;username=twinhter;password=your_password;"
+  dotnet user-secrets set "Jwt:Secret" "replace_with_a_random_secret_at_least_32_chars"
   dotnet user-secrets set "Cors:AllowedOrigins" "http://localhost:5173,http://127.0.0.1:5173"
   ```
 
-Then start the API:
+Start the API:
 
 ```bash
 cd Backend/src/Api
@@ -134,6 +184,8 @@ dotnet restore
 dotnet run
 ```
 
-_The Backend starts on http://localhost:5058 and the Frontend on http://localhost:5173 (or your configured ports)._
+*Default local endpoints: Backend `http://localhost:5058`, Python AI Service `http://localhost:8000`, Frontend `http://localhost:5173`.*
 
-_This project serves as a showcase for Education and Portfolio purpose._
+---
+
+*Built for engineering learning, CI/CD practice, and portfolio demonstration.*

@@ -1,38 +1,27 @@
-# 🧠 TwinLearn - AI & Knowledge Base Service
+# TwinLearn — Python AI & Knowledge Base Service
 
-Built with **FastAPI**, this microservice serves as the computational core for AI operations. It implements two distinct approaches for each learning task:
+Built with **FastAPI**, providing a **Dual-Engine AI** architecture (deterministic Knowledge Base + Generative LLM via OpenRouter) behind the `.NET 9` Core Backend.
 
-- **Knowledge-Based (KB)**: Uses deterministic algorithms, rule engines, and graph theory stored in PostgreSQL.
-- **Generative AI (LLM)**: Uses Large Language Models via OpenRouter API.
+![Python AI Service Architecture](../docs/python-ai-architecture.svg)
 
-> Note: These approaches operate independently, allowing students to compare deterministic logic with generative AI advice.
+## Engines & Capabilities
 
-## 🔍 Feature 1: Syntax Checker
+| Component | How It Works |
+| --- | --- |
+| **KB Syntax Engine** | Compiles submitted C++ code with sandboxed `g++`, then matches compiler errors against cached regex fix rules. |
+| **KB Solver Engine** | Runs **Backward Chaining** graph search over cached States & Steps; supports **Guide Mode** (step-by-step path) and **Practice Mode** (student step validation). |
+| **LLM Engine** | Calls OpenRouter API for natural-language explanations and comparative feedback. |
+| **In-Memory KB Cache** | Preloads rules, states, and steps from PostgreSQL (`ai_kb_db`) on startup for low-latency lookups. |
 
-### Knowledge-Based Approach
+## Database Migrations & Seeding (CD)
 
-![Syntax Check Flow](../docs/syntax-check-kb.png)
+```bash
+# Apply / revert Alembic schema migrations
+PYTHONPATH=src python -m alembic upgrade head
+PYTHONPATH=src python -m alembic downgrade <revision>
 
-- **Input**: User's C++ code
-- **Execution**: Code is compiled in a sandboxed environment (`g++`)
-- **Pattern Matching**: Errors are matched against a Regex Knowledge Base to provide accurate, pre-defined fix suggestions
+# Idempotent KB dataset seed (syntax_kb.json & solver_kb.json)
+PYTHONPATH=src python -m db.seed
+```
 
-## 🧩 Feature 2: Task Solver Engine
-
-This feature helps students understand logical workflows.
-
-### Knowledge-Based Approach (Graph Search)
-
-Uses a structured graph of **States** and **Steps** stored in the database.
-
-- **Guide Mode**: Uses Backward Chaining Algorithm to find a valid path from Initial State to Goal State.
-- **Practice Mode**: Allows users to drag-and-drop their own steps. The engine validates these steps against the Knowledge Graph logic.
-
-![Task Solver (Guide Mode)](../docs/task-solver-guide-kb.png)
-
-> Note: Practice Mode (Step Validation) is currently not implemented for the LLM engine.
-
-## ⚙️ Technical Highlights
-
-- **In-Memory Caching**: Heavy Knowledge Base graphs (States, Rules, Edges) are loaded into RAM on application startup.
-- **Comparative Architecture**: The system exposes both Rule-based and AI-based results, enabling comparison.
+Exposes `GET /health` for Docker and deployment health gates.

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480" fill="none">
+  <defs>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #64748B; }
+      .group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+      .card-title { font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .card-sub { font-size: 11px; font-weight: 500; fill: #64748B; }
+      .pill-text { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    </style>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="1078" height="478" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font title">TwinLearn — Python AI &amp; Knowledge Base Service</text>
+  <text x="36" y="56" class="font subtitle">FastAPI · Dual-Engine AI (Rule/Graph KB + OpenRouter LLM) · In-Memory Cache · Alembic &amp; Idempotent Seed</text>
+
+  <!-- Center Zone: Python AI Service -->
+  <rect x="268" y="92" width="510" height="356" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="284" y="81" width="256" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="294" y="96" class="font group-label" fill="#334155">PYTHON AI SERVICE · FASTAPI (:8000)</text>
+
+  <!-- ================= CONNECTORS ================= -->
+
+  <!-- .NET Web API -> FastAPI Router -->
+  <path d="M 212 232 L 290 232" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- FastAPI Router -> 3 Engines -->
+  <path d="M 442 232 L 474 232" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 474 232 L 474 154 Q 474 146 482 146 L 502 146" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 474 232 L 502 232" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 474 232 L 474 308 Q 474 316 482 316 L 502 316" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- LLM Engine -> OpenRouter LLM -->
+  <path d="M 754 146 L 848 146" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- KB Syntax & KB Solver -> In-Memory Cache -->
+  <path d="M 630 346 L 630 368" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 754 232 L 764 232 Q 770 232 770 238 L 770 384 Q 770 390 764 390 L 756 390" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+  <!-- PostgreSQL -> In-Memory Cache (Boot Load) -->
+  <path d="M 850 318 L 814 318 Q 806 318 806 326 L 806 396 Q 806 404 798 404 L 756 404" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Alembic & db.seed -> PostgreSQL -->
+  <path d="M 947 378 L 947 352" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- ================= CARDS ================= -->
+
+  <!-- Left: .NET Web API -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="200" width="176" height="64" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="36" y="200" width="5" height="64" rx="2.5" fill="#4F46E5"/>
+    <text x="54" y="228" class="font card-title">.NET Web API</text>
+    <text x="54" y="246" class="font card-sub">Internal HTTP /api/ai</text>
+  </g>
+
+  <!-- Center Left: FastAPI Router -->
+  <g filter="url(#shadow)">
+    <rect x="292" y="200" width="150" height="64" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <rect x="292" y="200" width="5" height="64" rx="2.5" fill="#0D9488"/>
+    <text x="310" y="228" class="font card-title">FastAPI Router</text>
+    <text x="310" y="246" class="font card-sub">Routes · GET /health</text>
+  </g>
+
+  <!-- Center Right 1: LLM Engine -->
+  <g filter="url(#shadow)">
+    <rect x="504" y="116" width="250" height="60" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <rect x="504" y="116" width="5" height="60" rx="2.5" fill="#7C3AED"/>
+    <text x="522" y="142" class="font card-title">LLM Engine</text>
+    <text x="522" y="160" class="font card-sub">Context-Aware Explanations</text>
+  </g>
+
+  <!-- Center Right 2: KB Syntax Engine -->
+  <g filter="url(#shadow)">
+    <rect x="504" y="202" width="250" height="60" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="504" y="202" width="5" height="60" rx="2.5" fill="#059669"/>
+    <text x="522" y="228" class="font card-title">KB Syntax Engine</text>
+    <text x="522" y="246" class="font card-sub">Sandboxed g++ Compile + Regex</text>
+  </g>
+
+  <!-- Center Right 3: KB Solver Engine -->
+  <g filter="url(#shadow)">
+    <rect x="504" y="286" width="250" height="60" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="504" y="286" width="5" height="60" rx="2.5" fill="#2563EB"/>
+    <text x="522" y="312" class="font card-title">KB Solver Engine</text>
+    <text x="522" y="330" class="font card-sub">Backward Chaining Graph Search</text>
+  </g>
+
+  <!-- Center Bottom: In-Memory KB Cache -->
+  <g filter="url(#shadow)">
+    <rect x="504" y="370" width="250" height="58" rx="10" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.5"/>
+    <rect x="504" y="370" width="5" height="58" rx="2.5" fill="#0284C7"/>
+    <text x="522" y="395" class="font card-title">In-Memory KB Cache</text>
+    <text x="522" y="413" class="font card-sub">Regex Rules · Graph States &amp; Steps</text>
+  </g>
+
+  <!-- Right Top: OpenRouter LLM -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="114" width="194" height="64" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="850" y="114" width="5" height="64" rx="2.5" fill="#6366F1"/>
+    <text x="868" y="142" class="font card-title">OpenRouter LLM</text>
+    <text x="868" y="160" class="font card-sub">External LLM API</text>
+  </g>
+
+  <!-- Right Middle: PostgreSQL ai_kb_db -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="286" width="194" height="64" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="850" y="286" width="5" height="64" rx="2.5" fill="#0284C7"/>
+    <text x="868" y="314" class="font card-title">PostgreSQL</text>
+    <text x="868" y="332" class="font card-sub">KB DB (ai_kb_db)</text>
+  </g>
+
+  <!-- Right Bottom: CD Alembic & Seeder -->
+  <g filter="url(#shadow)">
+    <rect x="850" y="380" width="194" height="56" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="866" y="404" class="font card-title" fill="#92400E">Alembic &amp; db.seed</text>
+    <text x="866" y="421" class="font card-sub" fill="#B45309">CD Migrate &amp; Seed</text>
+  </g>
+
+  <!-- Pills -->
+  <rect x="774" y="135" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="802" y="150" text-anchor="middle" class="font pill-text">HTTPS</text>
+
+  <rect x="780" y="346" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="807" y="361" text-anchor="middle" class="font pill-text">Boot</text>
+</svg>

@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" fill="none">
+  <defs>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #64748B; }
+      .group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+      .stage-label { font-size: 11px; font-weight: 700; }
+      .card-title { font-size: 12.5px; font-weight: 600; fill: #0F172A; }
+      .card-sub { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .pill-text { font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <filter id="shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="1" y="1" width="1158" height="658" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font title">TwinLearn — CI/CD &amp; Auto-Rollback Pipeline</text>
+  <text x="36" y="56" class="font subtitle">GitHub Actions · Workload Identity Federation (WIF) · Artifact Registry · Runtime DB Migration &amp; Rollback</text>
+
+  <!-- ================= TOP BAND: CI ================= -->
+  <rect x="36" y="84" width="1088" height="168" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="52" y="73" width="194" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="62" y="88" class="font group-label" fill="#334155">PULL REQUEST · CI (ci.yml)</text>
+
+  <!-- Stage 1 -->
+  <rect x="56" y="108" width="260" height="126" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text x="72" y="130" class="font stage-label" fill="#C2410C">STAGE 1 · SECURITY &amp; FILTER</text>
+  <g filter="url(#shadow)">
+    <rect x="72" y="142" width="228" height="36" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+    <text x="186" y="165" text-anchor="middle" class="font card-title">Gitleaks (Blocking) · Trivy FS</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="72" y="186" width="228" height="36" rx="8" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+    <text x="186" y="209" text-anchor="middle" class="font card-title">Path Filter (FE · BE · Python)</text>
+  </g>
+
+  <!-- Stage 1 -> Stage 2 -->
+  <path d="M 316 171 L 362 171" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="364" y="108" width="480" height="126" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="380" y="130" class="font stage-label" fill="#1D4ED8">STAGE 2 · BUILD, TEST &amp; SCAN (PARALLEL)</text>
+  <g filter="url(#shadow)">
+    <rect x="380" y="142" width="216" height="36" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="488" y="165" text-anchor="middle" class="font card-title">Frontend CI (Lint · Build)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="612" y="142" width="216" height="36" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="720" y="165" text-anchor="middle" class="font card-title">Backend CI (.NET Build · Test)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="380" y="186" width="216" height="36" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="488" y="209" text-anchor="middle" class="font card-title">Python CI (Compile · Unittest)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="612" y="186" width="216" height="36" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <text x="720" y="209" text-anchor="middle" class="font card-title">Docker Build &amp; Trivy Scan</text>
+  </g>
+
+  <!-- Stage 2 -> Stage 3 -->
+  <path d="M 844 171 L 890 171" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="892" y="108" width="212" height="126" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="908" y="130" class="font stage-label" fill="#047857">STAGE 3 · GATE</text>
+  <g filter="url(#shadow)">
+    <rect x="910" y="152" width="176" height="54" rx="9" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="998" y="176" text-anchor="middle" class="font card-title">CI Summary Gate</text>
+    <text x="998" y="193" text-anchor="middle" class="font card-sub">Required Check Pass</text>
+  </g>
+
+  <!-- ================= MERGE ROUTER ================= -->
+  <path d="M 580 252 L 580 274" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="490" y="276" width="180" height="34" rx="17" fill="#0F172A"/>
+    <text x="580" y="297" text-anchor="middle" class="font" font-size="12" font-weight="600" fill="#FFFFFF">Merge to develop</text>
+  </g>
+
+  <!-- Router branches to FE CD and BE/AI CD (clear of badges & pills) -->
+  <path d="M 540 310 L 540 324 Q 540 332 532 332 L 294 332 Q 286 332 286 340 L 286 356" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 620 310 L 620 324 Q 620 332 628 332 L 856 332 Q 864 332 864 340 L 864 356" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Branch pills -->
+  <rect x="364" y="321" width="96" height="22" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="412" y="336" text-anchor="middle" class="font pill-text" fill="#B45309">Frontend/**</text>
+
+  <rect x="658" y="321" width="166" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="741" y="336" text-anchor="middle" class="font pill-text" fill="#1D4ED8">Backend · python-service</text>
+
+  <!-- ================= BOTTOM LEFT: FRONTEND CD ================= -->
+  <rect x="36" y="358" width="320" height="276" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="52" y="347" width="194" height="22" rx="6" fill="#FEF3C7"/>
+  <text x="62" y="362" class="font group-label" fill="#B45309">FRONTEND CD (cd-fe-gcp)</text>
+
+  <!-- FE CD vertical connectors -->
+  <path d="M 196 424 L 196 446" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 196 488 L 196 510" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 196 552 L 196 574" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="66" y="384" width="260" height="40" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <text x="196" y="409" text-anchor="middle" class="font card-title">1. Build Vite SPA</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="66" y="448" width="260" height="40" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <text x="196" y="473" text-anchor="middle" class="font card-title">2. WIF / OIDC Auth (Keyless)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="66" y="512" width="260" height="40" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <text x="196" y="537" text-anchor="middle" class="font card-title">3. Deploy Firebase Hosting</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="66" y="576" width="260" height="40" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+    <text x="196" y="601" text-anchor="middle" class="font card-title">4. HTTP Smoke Check</text>
+  </g>
+
+  <!-- ================= BOTTOM RIGHT: BACKEND & PYTHON CD ================= -->
+  <rect x="384" y="358" width="740" height="276" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="400" y="347" width="276" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="410" y="362" class="font group-label" fill="#1D4ED8">BACKEND &amp; PYTHON CD (cd-be · cd-ai)</text>
+
+  <!-- Row 1 horizontal connectors -->
+  <path d="M 556 408 L 580 408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 734 408 L 758 408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 912 408 L 936 408" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="404" y="384" width="152" height="48" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="480" y="405" text-anchor="middle" class="font card-title">1. Build Image</text>
+    <text x="480" y="421" text-anchor="middle" class="font card-sub">Tag: GITHUB_SHA</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="582" y="384" width="152" height="48" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="658" y="405" text-anchor="middle" class="font card-title">2. WIF / OIDC</text>
+    <text x="658" y="421" text-anchor="middle" class="font card-sub">Keyless GCP Auth</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="760" y="384" width="152" height="48" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="836" y="405" text-anchor="middle" class="font card-title">3. Push Image</text>
+    <text x="836" y="421" text-anchor="middle" class="font card-sub">Artifact Registry</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="938" y="384" width="166" height="48" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+    <text x="1021" y="405" text-anchor="middle" class="font card-title">4. SSH Deploy</text>
+    <text x="1021" y="421" text-anchor="middle" class="font card-sub">bot-deploy -&gt; VM</text>
+  </g>
+
+  <!-- Nested Box: VM deploy.sh -->
+  <rect x="404" y="468" width="700" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="510" y="457" width="204" height="20" rx="5" fill="#F1F5F9"/>
+  <text x="520" y="471" class="font group-label" fill="#475569">VM deploy.sh (flock-locked)</text>
+
+  <!-- Connector 4. SSH -> Pull & Secrets (clean empty horizontal lane at y=448) -->
+  <path d="M 1021 432 L 1021 442 Q 1021 448 1015 448 L 486 448 Q 480 448 480 454 L 480 518" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- VM deploy.sh internal arrows -->
+  <path d="M 540 544 L 560 544" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 678 544 L 698 544" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 816 544 L 836 544" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Healthy? -> Yes (Commit & Prune) -->
+  <path d="M 882 518 L 882 512 Q 882 504 890 504 L 948 504" stroke="#16A34A" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="904" y="498" class="font" font-size="11" font-weight="700" fill="#15803D">Yes</text>
+
+  <!-- Healthy? -> No (Auto-Rollback) -->
+  <path d="M 882 570 L 882 576 Q 882 584 890 584 L 948 584" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="906" y="598" class="font" font-size="11" font-weight="700" fill="#B91C1C">No</text>
+
+  <!-- VM deploy.sh step cards -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="520" width="120" height="48" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="480" y="541" text-anchor="middle" class="font card-title">Pull &amp; Secrets</text>
+    <text x="480" y="557" text-anchor="middle" class="font card-sub">Secret Manager</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="562" y="520" width="116" height="48" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="620" y="541" text-anchor="middle" class="font card-title">DB Migrate</text>
+    <text x="620" y="557" text-anchor="middle" class="font card-sub">EF / Alembic</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="520" width="116" height="48" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="758" y="541" text-anchor="middle" class="font card-title">Start Service</text>
+    <text x="758" y="557" text-anchor="middle" class="font card-sub">/health Gate</text>
+  </g>
+
+  <!-- Decision Diamond: Healthy? -->
+  <g filter="url(#shadow)">
+    <polygon points="882,516 926,544 882,572 838,544" fill="#FEFCE8" stroke="#EAB308" stroke-width="1.5"/>
+    <text x="882" y="548" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#854D0E">Healthy?</text>
+  </g>
+
+  <!-- Outcome: Yes -->
+  <g filter="url(#shadow)">
+    <rect x="950" y="482" width="138" height="44" rx="9" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.4"/>
+    <text x="1019" y="502" text-anchor="middle" class="font card-title" fill="#166534">Commit &amp; Prune</text>
+    <text x="1019" y="517" text-anchor="middle" class="font card-sub" fill="#15803D">Keep Latest N</text>
+  </g>
+
+  <!-- Outcome: No -->
+  <g filter="url(#shadow)">
+    <rect x="950" y="560" width="138" height="48" rx="9" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.4"/>
+    <text x="1019" y="581" text-anchor="middle" class="font card-title" fill="#991B1B">Auto-Rollback</text>
+    <text x="1019" y="597" text-anchor="middle" class="font card-sub" fill="#B91C1C">DB · Secrets · Image</text>
+  </g>
+</svg>

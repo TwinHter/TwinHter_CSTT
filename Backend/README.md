@@ -1,40 +1,26 @@
-# ⚙️ TwinLearn - Core Backend Service
+# TwinLearn — Core Backend (.NET 9)
 
-This module acts as the central nervous system of the TwinLearn platform.  
-Built with **ASP.NET Core 9**, it serves as the API Gateway, manages business logic, and orchestrates communication with the Python AI Service.
+Built with **ASP.NET Core 9** following **Clean Architecture**, handling authentication, business logic, PostgreSQL persistence, and orchestration with the Python AI Service.
 
+![Backend Clean Architecture](../docs/backend-architecture.svg)
 
-## 🏗️ Architectural Design
+## Layer Summary
 
-The solution follows **Clean Architecture principles** to ensure separation of concerns, maintainability, and testability.
+| Layer | Responsibilities |
+| --- | --- |
+| **API (`src/Api`)** | REST Controllers, JWT Bearer Auth & resource ownership, Swagger Bearer UI, `GET /health` |
+| **Application (`src/Application`)** | Feature services (`Auth`, `Problem`, `Checklist`, `History`, `Ai`, `Topic`, `Metadata`), DTOs, AutoMapper, interfaces |
+| **Domain (`src/Core`)** | Entities (`User`, `Problem`, `Topic`, `Checklist`, `SearchHistory`) and enums |
+| **Infrastructure (`src/Infrastructure`)** | EF Core / Npgsql, `DataSeeder`, `JwtTokenService`, `BcryptPasswordHasher`, typed AI HTTP clients (`IGeminiService`, `IKbService`) |
 
-### Layer Breakdown
+## Deployment & Migration CLI
 
-#### Domain Layer (Core Project)
+One-shot database commands invoked by the CD pipeline (`deploy.sh`) without starting the web host:
 
-- Contains Enterprise Logic, Entities (User, Problem, Appointment), Enums.
+```bash
+# Read current applied EF Core migration ID (rollback checkpoint)
+dotnet Api.dll db current
 
-#### Application Layer
-
-- Application Business Logic organized by Feature Services (e.g., ProblemService, ChecklistService, AuthService)
-- Interfaces: Defines contracts for Repositories (Data Access) and External Services (AI Integration)
-- DTOs: Data Transfer Objects for API request/response
-- Mapping: Object mapping (AutoMapper)
-
-#### Infrastructure Layer
-
-- Implements interfaces defined in the Application layer
-- Persistence: Entity Framework Core (PostgreSQL) & Data Seeding
-- External Services: HTTP Clients for communicating with the Python AI Service
-
-#### API Layer (Presentation)
-
-- RESTful Controllers acting as entry points
-- Configures Dependency Injection (DI) and Middleware pipeline (Swagger)
-
-## 🔗 Integration with AI Service
-
-This backend does not execute AI tasks directly.  
-It delegates complex logic (Syntax Check, Task Solver) to the Python Microservice via HTTP requests.
-
-**Interfaces (Application Layer):** IGeminiService, IKbService
+# Apply latest migrations (or revert to a saved migration ID on rollback)
+dotnet Api.dll db migrate [migration-id|0]
+```
