@@ -1,14 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
-import {
-    AlertCircle,
-    BookOpen,
-    Loader2,
-    Lock,
-    Mail,
-    User,
-} from "lucide-react";
+import { BookOpen, Loader2, Lock, Mail, User } from "lucide-react";
 import {
     Card,
     CardContent,
@@ -16,18 +9,30 @@ import {
     CardHeader,
     CardTitle,
 } from "./ui/card";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
 import { Button } from "./ui/button";
+import {
+    FormField,
+    IconInput,
+    InlineAlert,
+    SegmentedTabs,
+    ThemeToggle,
+    type SegmentedTabOption,
+} from "./common";
 import { useAuth } from "../contexts/auth-context";
 import { MESSAGES, resolveApiErrorMessage } from "../lib/messages";
 
 type AuthMode = "login" | "register";
 
+const AUTH_TABS: readonly SegmentedTabOption<AuthMode>[] = [
+    { value: "login", label: "Đăng nhập" },
+    { value: "register", label: "Đăng ký" },
+];
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthPage() {
     const { login, register } = useAuth();
+
     const [mode, setMode] = useState<AuthMode>("login");
     const [usernameOrEmail, setUsernameOrEmail] = useState("");
     const [username, setUsername] = useState("");
@@ -120,61 +125,50 @@ export default function AuthPage() {
     };
 
     return (
-        <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 px-4 py-10">
-            <div className="w-full max-w-md space-y-6">
+        <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10 text-foreground">
+            {/* Subtle ambient accents */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-primary/5 blur-3xl"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-brand-accent/5 blur-3xl"
+            />
+
+            {/* Compact Theme Toggle */}
+            <div className="absolute top-4 right-4 z-10">
+                <ThemeToggle className="rounded-xl shadow-sm" />
+            </div>
+
+            <div className="relative z-10 w-full max-w-md space-y-6">
                 {/* Brand header */}
-                <div className="text-center space-y-2">
-                    <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md">
-                        <BookOpen className="w-6 h-6 text-white" />
+                <div className="space-y-2 text-center">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-brand-accent text-primary-foreground shadow-md">
+                        <BookOpen className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+                    <h1 className="text-2xl font-bold tracking-tight text-foreground">
                         TwinLearn
                     </h1>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-muted-foreground">
                         Nền tảng học thuật toán và luyện tập thông minh
                     </p>
                 </div>
 
-                <Card className="bg-white/90 backdrop-blur-md border-slate-200/80 shadow-lg">
+                <Card className="border-border bg-card shadow-xl">
                     <CardHeader className="space-y-4">
-                        {/* Mode tabs */}
-                        <div
-                            role="tablist"
-                            aria-label="Chế độ xác thực"
-                            className="grid grid-cols-2 rounded-lg bg-slate-100 p-1"
-                        >
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={mode === "login"}
-                                onClick={() => switchMode("login")}
-                                disabled={isSubmitting}
-                                className={`rounded-md py-2 text-sm font-medium transition-all ${
-                                    mode === "login"
-                                        ? "bg-white text-slate-900 shadow-sm"
-                                        : "text-slate-600 hover:text-slate-900"
-                                }`}
-                            >
-                                Đăng nhập
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={mode === "register"}
-                                onClick={() => switchMode("register")}
-                                disabled={isSubmitting}
-                                className={`rounded-md py-2 text-sm font-medium transition-all ${
-                                    mode === "register"
-                                        ? "bg-white text-slate-900 shadow-sm"
-                                        : "text-slate-600 hover:text-slate-900"
-                                }`}
-                            >
-                                Đăng ký
-                            </button>
-                        </div>
+                        {/* Segmented mode tabs */}
+                        <SegmentedTabs
+                            options={AUTH_TABS}
+                            value={mode}
+                            onChange={switchMode}
+                            ariaLabel="Chế độ xác thực"
+                            disabled={isSubmitting}
+                            className="w-full"
+                        />
 
                         <div>
-                            <CardTitle className="text-lg text-slate-900">
+                            <CardTitle className="text-lg">
                                 {mode === "login"
                                     ? "Chào mừng trở lại"
                                     : "Tạo tài khoản mới"}
@@ -194,145 +188,159 @@ export default function AuthPage() {
                             noValidate
                         >
                             {errorMessage && (
-                                <div
-                                    role="alert"
-                                    className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
-                                >
-                                    <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                                    <span>{errorMessage}</span>
-                                </div>
+                                <InlineAlert
+                                    variant="destructive"
+                                    message={errorMessage}
+                                />
                             )}
 
                             {mode === "login" ? (
-                                <div className="space-y-2">
-                                    <Label htmlFor="login-identifier">
-                                        Tên đăng nhập hoặc Email
-                                    </Label>
-                                    <div className="relative">
-                                        <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                        <Input
-                                            id="login-identifier"
-                                            type="text"
-                                            autoComplete="username"
-                                            placeholder="username hoặc email@example.com"
-                                            value={usernameOrEmail}
-                                            onChange={(e) =>
-                                                setUsernameOrEmail(
-                                                    e.target.value
-                                                )
-                                            }
-                                            disabled={isSubmitting}
-                                            className="pl-9 h-10 bg-white"
-                                            required
-                                        />
-                                    </div>
-                                </div>
+                                <FormField
+                                    htmlFor="login-identifier"
+                                    label="Tên đăng nhập hoặc Email"
+                                >
+                                    <IconInput
+                                        id="login-identifier"
+                                        type="text"
+                                        autoComplete="username"
+                                        placeholder="tên_đăng_nhập hoặc email@example.com"
+                                        leftIcon={
+                                            <User
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        }
+                                        value={usernameOrEmail}
+                                        onChange={(e) =>
+                                            setUsernameOrEmail(e.target.value)
+                                        }
+                                        disabled={isSubmitting}
+                                        className="h-10"
+                                        required
+                                    />
+                                </FormField>
                             ) : (
                                 <>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="register-username">
-                                            Tên đăng nhập
-                                        </Label>
-                                        <div className="relative">
-                                            <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                            <Input
-                                                id="register-username"
-                                                type="text"
-                                                autoComplete="username"
-                                                placeholder="nguyen_dev"
-                                                value={username}
-                                                onChange={(e) =>
-                                                    setUsername(e.target.value)
-                                                }
-                                                disabled={isSubmitting}
-                                                className="pl-9 h-10 bg-white"
-                                                required
-                                            />
-                                        </div>
-                                    </div>
+                                    <FormField
+                                        htmlFor="register-username"
+                                        label="Tên đăng nhập"
+                                    >
+                                        <IconInput
+                                            id="register-username"
+                                            type="text"
+                                            autoComplete="username"
+                                            placeholder="nguyen_dev"
+                                            leftIcon={
+                                                <User
+                                                    className="h-4 w-4"
+                                                    aria-hidden="true"
+                                                />
+                                            }
+                                            value={username}
+                                            onChange={(e) =>
+                                                setUsername(e.target.value)
+                                            }
+                                            disabled={isSubmitting}
+                                            className="h-10"
+                                            required
+                                        />
+                                    </FormField>
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="register-email">
-                                            Email
-                                        </Label>
-                                        <div className="relative">
-                                            <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                            <Input
-                                                id="register-email"
-                                                type="email"
-                                                autoComplete="email"
-                                                placeholder="email@example.com"
-                                                value={email}
-                                                onChange={(e) =>
-                                                    setEmail(e.target.value)
-                                                }
-                                                disabled={isSubmitting}
-                                                className="pl-9 h-10 bg-white"
-                                                required
-                                            />
-                                        </div>
-                                    </div>
+                                    <FormField
+                                        htmlFor="register-email"
+                                        label="Email"
+                                    >
+                                        <IconInput
+                                            id="register-email"
+                                            type="email"
+                                            autoComplete="email"
+                                            placeholder="email@example.com"
+                                            leftIcon={
+                                                <Mail
+                                                    className="h-4 w-4"
+                                                    aria-hidden="true"
+                                                />
+                                            }
+                                            value={email}
+                                            onChange={(e) =>
+                                                setEmail(e.target.value)
+                                            }
+                                            disabled={isSubmitting}
+                                            className="h-10"
+                                            required
+                                        />
+                                    </FormField>
                                 </>
                             )}
 
-                            <div className="space-y-2">
-                                <Label htmlFor="auth-password">Mật khẩu</Label>
-                                <div className="relative">
-                                    <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                    <Input
-                                        id="auth-password"
-                                        type="password"
-                                        autoComplete={
-                                            mode === "login"
-                                                ? "current-password"
-                                                : "new-password"
-                                        }
-                                        placeholder="Ít nhất 6 ký tự"
-                                        value={password}
-                                        onChange={(e) =>
-                                            setPassword(e.target.value)
-                                        }
-                                        disabled={isSubmitting}
-                                        className="pl-9 h-10 bg-white"
-                                        required
-                                    />
-                                </div>
-                            </div>
+                            <FormField
+                                htmlFor="auth-password"
+                                label="Mật khẩu"
+                            >
+                                <IconInput
+                                    id="auth-password"
+                                    type="password"
+                                    autoComplete={
+                                        mode === "login"
+                                            ? "current-password"
+                                            : "new-password"
+                                    }
+                                    placeholder="Ít nhất 6 ký tự"
+                                    leftIcon={
+                                        <Lock
+                                            className="h-4 w-4"
+                                            aria-hidden="true"
+                                        />
+                                    }
+                                    value={password}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
+                                    disabled={isSubmitting}
+                                    className="h-10"
+                                    required
+                                />
+                            </FormField>
 
                             {mode === "register" && (
-                                <div className="space-y-2">
-                                    <Label htmlFor="register-confirm-password">
-                                        Xác nhận mật khẩu
-                                    </Label>
-                                    <div className="relative">
-                                        <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                        <Input
-                                            id="register-confirm-password"
-                                            type="password"
-                                            autoComplete="new-password"
-                                            placeholder="Nhập lại mật khẩu"
-                                            value={confirmPassword}
-                                            onChange={(e) =>
-                                                setConfirmPassword(
-                                                    e.target.value
-                                                )
-                                            }
-                                            disabled={isSubmitting}
-                                            className="pl-9 h-10 bg-white"
-                                            required
-                                        />
-                                    </div>
-                                </div>
+                                <FormField
+                                    htmlFor="register-confirm-password"
+                                    label="Xác nhận mật khẩu"
+                                >
+                                    <IconInput
+                                        id="register-confirm-password"
+                                        type="password"
+                                        autoComplete="new-password"
+                                        placeholder="Nhập lại mật khẩu"
+                                        leftIcon={
+                                            <Lock
+                                                className="h-4 w-4"
+                                                aria-hidden="true"
+                                            />
+                                        }
+                                        value={confirmPassword}
+                                        onChange={(e) =>
+                                            setConfirmPassword(e.target.value)
+                                        }
+                                        disabled={isSubmitting}
+                                        className="h-10"
+                                        required
+                                    />
+                                </FormField>
                             )}
 
                             <Button
                                 type="submit"
+                                variant="brand"
                                 disabled={isSubmitting}
-                                className="w-full h-10 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium shadow-sm"
+                                className="h-10 w-full font-semibold"
                             >
                                 {isSubmitting ? (
                                     <>
-                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                        <Loader2
+                                            className="h-4 w-4 animate-spin"
+                                            aria-hidden="true"
+                                        />
                                         <span>
                                             {mode === "login"
                                                 ? "Đang đăng nhập..."
@@ -342,7 +350,7 @@ export default function AuthPage() {
                                 ) : mode === "login" ? (
                                     "Đăng nhập"
                                 ) : (
-                                    "Đăng ký"
+                                    "Đăng ký tài khoản"
                                 )}
                             </Button>
                         </form>

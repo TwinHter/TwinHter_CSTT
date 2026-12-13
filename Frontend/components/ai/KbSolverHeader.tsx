@@ -2,6 +2,7 @@
 
 import { BookOpen, CheckCircle2, Tag, X } from "lucide-react";
 import { Card } from "../ui/card";
+import { NativeSelect } from "../common";
 import type { SolverData } from "../../lib/types";
 
 interface KbSolverHeaderProps {
@@ -27,71 +28,78 @@ export default function KbSolverHeader({
 }: KbSolverHeaderProps) {
     if (!kbData) return null;
 
-    // Helper: Lấy label input
     const getInputLabel = (id: string) => {
         return kbData.inputTypes.find((i) => i.id === id)?.label || id;
     };
 
     return (
-        <Card className="p-5 bg-white dark:bg-slate-900 shadow-sm border-slate-200 dark:border-slate-800 shrink-0">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <Card className="shrink-0 p-4 sm:p-5">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
                 {/* COL 1: CHỌN BÀI TOÁN */}
-                <div className="lg:col-span-3 border-r border-slate-100 dark:border-slate-800 pr-4">
-                    <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2 flex items-center gap-1">
-                        <BookOpen className="w-3 h-3" /> 1. Chọn Bài Toán
+                <div className="border-b border-border pb-4 lg:col-span-3 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5">
+                    <label
+                        htmlFor="kb-problem-select"
+                        className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
+                    >
+                        <BookOpen className="h-3.5 w-3.5 text-primary" />
+                        1. Chọn bài toán
                     </label>
-                    <select
-                        className="w-full p-2.5 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    <NativeSelect
+                        id="kb-problem-select"
                         value={selectedProblemId}
                         onChange={(e) => onProblemChange(e.target.value)}
                     >
-                        <option value="">-- Tùy chỉnh (Custom) --</option>
+                        <option value="">-- Tùy chỉnh --</option>
                         {kbData.problems.map((p) => (
                             <option key={p.id} value={p.id}>
                                 {p.title}
                             </option>
                         ))}
-                    </select>
-                    <p className="text-[11px] text-slate-400 mt-2 leading-tight">
-                        Chọn bài toán để tự động điền Input/Output, hoặc tự chọn
-                        bên cạnh.
+                    </NativeSelect>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        Chọn bài toán mẫu để tự động điền đầu vào và mục tiêu,
+                        hoặc tự cấu hình bên cạnh.
                     </p>
                 </div>
 
                 {/* COL 2: INPUT TAGS */}
-                <div className="lg:col-span-6 px-2">
-                    <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2 flex items-center gap-1">
-                        <Tag className="w-3 h-3" /> 2. Dữ liệu đầu vào (Initial
-                        State)
+                <div className="border-b border-border pb-4 lg:col-span-6 lg:border-b-0 lg:pb-0">
+                    <label
+                        htmlFor="kb-add-input-select"
+                        className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
+                    >
+                        <Tag className="h-3.5 w-3.5 text-info" />
+                        2. Dữ liệu đầu vào
                     </label>
 
-                    {/* Khu vực hiển thị Tags */}
-                    <div className="min-h-[42px] p-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-wrap gap-2 mb-2 items-center">
+                    <div className="mb-2.5 flex min-h-[42px] flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-subtle p-2">
                         {selectedInputs.length === 0 && (
-                            <span className="text-xs text-slate-400 italic pl-2">
-                                Chưa có dữ liệu đầu vào...
+                            <span className="pl-1 text-xs italic text-muted-foreground">
+                                Chưa chọn dữ liệu đầu vào...
                             </span>
                         )}
 
                         {selectedInputs.map((inputId) => (
                             <span
                                 key={inputId}
-                                className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-sm animate-in zoom-in duration-200"
+                                className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
                             >
                                 {getInputLabel(inputId)}
                                 <button
+                                    type="button"
                                     onClick={() => onRemoveInput(inputId)}
-                                    className="ml-1.5 p-0.5 rounded-full hover:bg-blue-200 dark:hover:bg-blue-800/40 text-blue-600 dark:text-blue-400 transition-colors"
+                                    aria-label={`Xóa đầu vào ${getInputLabel(inputId)}`}
+                                    className="rounded-full p-0.5 text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
-                                    <X className="w-3 h-3" />
+                                    <X className="h-3 w-3" />
                                 </button>
                             </span>
                         ))}
                     </div>
 
-                    {/* Dropdown thêm Tag */}
-                    <select
-                        className="w-full p-2 text-xs rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 outline-none focus:border-blue-400 dark:focus:border-blue-400"
+                    <NativeSelect
+                        id="kb-add-input-select"
+                        className="text-xs"
                         value=""
                         onChange={(e) => onAddInput(e.target.value)}
                     >
@@ -103,26 +111,30 @@ export default function KbSolverHeader({
                                     {i.label}
                                 </option>
                             ))}
-                    </select>
+                    </NativeSelect>
                 </div>
 
                 {/* COL 3: OUTPUT */}
-                <div className="lg:col-span-3 border-l border-slate-100 dark:border-slate-800 pl-4">
-                    <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2 flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> 3. Mục tiêu (Goal)
+                <div className="lg:col-span-3 lg:border-l lg:border-border lg:pl-5">
+                    <label
+                        htmlFor="kb-output-select"
+                        className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-foreground"
+                    >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
+                        3. Mục tiêu đầu ra
                     </label>
-                    <select
-                        className="w-full p-2.5 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 outline-none focus:ring-2 focus:ring-green-500 transition-all"
+                    <NativeSelect
+                        id="kb-output-select"
                         value={selectedOutputId}
                         onChange={(e) => onOutputChange(e.target.value)}
                     >
-                        <option value="">-- Chọn Mục tiêu --</option>
+                        <option value="">-- Chọn mục tiêu --</option>
                         {kbData.outputTypes.map((o) => (
                             <option key={o.id} value={o.id}>
                                 {o.label}
                             </option>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
             </div>
         </Card>

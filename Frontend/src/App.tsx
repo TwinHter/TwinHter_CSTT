@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
-import Navigation from "../components/navigation";
+import { BookOpen, Loader2 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import Navigation, { type PageType } from "../components/navigation";
 import Navbar from "../components/navbar";
 import ChecklistPage from "../components/checklist-page";
 import ProblemsPage from "../components/problems-page";
@@ -10,60 +11,38 @@ import AiHelperPage from "../components/ai-helper-page";
 import IntroductionPage from "../components/introduction-page";
 import AuthPage from "../components/auth-page";
 import { useAuth } from "../contexts/auth-context";
-import { useSearchHistory } from "../hooks/useSearchHistory";
-import type { SearchHistory } from "lib/types";
-import { motion, AnimatePresence } from "framer-motion";
-
-type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
 
 function AuthenticatedApp() {
     const [currentPage, setCurrentPage] = useState<PageType>("introduction");
-    const { data: history } = useSearchHistory();
-    const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+    const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
     return (
-        <main className="flex h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-white dark:to-slate-900 text-foreground overflow-hidden">
-            {/* Sidebar */}
-            <AnimatePresence initial={false}>
-                {sidebarOpen && (
-                    <motion.div
-                        key="sidebar"
-                        initial={{ x: -280, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        exit={{ x: -280, opacity: 0 }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 300,
-                            damping: 25,
-                        }}
-                        className="z-20"
-                    >
-                        <Navigation
-                            currentPage={currentPage}
-                            setCurrentPage={setCurrentPage}
-                            onToggleSidebar={() => setSidebarOpen(false)}
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+        <div className="flex h-screen overflow-hidden bg-background text-foreground">
+            <Navigation
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+                isSidebarOpen={isSidebarOpen}
+                isMobileMenuOpen={isMobileMenuOpen}
+                onCloseMobileMenu={() => setIsMobileMenuOpen(false)}
+            />
 
-            {/* Main content */}
-            <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
                 <Navbar
-                    history={history as SearchHistory[]}
-                    sidebarOpen={sidebarOpen}
-                    onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+                    sidebarOpen={isSidebarOpen}
+                    onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
+                    onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
                 />
 
-                <div className="flex-1 overflow-auto p-6 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md">
+                <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
                     <AnimatePresence mode="wait">
                         {currentPage === "introduction" && (
                             <motion.div
                                 key="introduction"
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.25 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <IntroductionPage onNavigate={setCurrentPage} />
                             </motion.div>
@@ -71,10 +50,10 @@ function AuthenticatedApp() {
                         {currentPage === "checklist" && (
                             <motion.div
                                 key="checklist"
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.25 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <ChecklistPage />
                             </motion.div>
@@ -82,10 +61,10 @@ function AuthenticatedApp() {
                         {currentPage === "problems" && (
                             <motion.div
                                 key="problems"
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.25 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <ProblemsPage />
                             </motion.div>
@@ -93,18 +72,18 @@ function AuthenticatedApp() {
                         {currentPage === "ai-helper" && (
                             <motion.div
                                 key="ai-helper"
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.25 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <AiHelperPage />
                             </motion.div>
                         )}
                     </AnimatePresence>
-                </div>
+                </main>
             </div>
-        </main>
+        </div>
     );
 }
 
@@ -113,12 +92,23 @@ export default function App() {
 
     if (isLoading) {
         return (
-            <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
-                <div className="flex flex-col items-center gap-3 text-slate-600">
-                    <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-                    <p className="text-sm font-medium">
-                        Đang kiểm tra phiên đăng nhập...
-                    </p>
+            <main className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
+                <div
+                    role="status"
+                    className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card px-8 py-7 text-center shadow-sm"
+                >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-brand-accent text-primary-foreground shadow-sm">
+                        <BookOpen className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                        <Loader2
+                            className="h-4 w-4 animate-spin text-primary"
+                            aria-hidden="true"
+                        />
+                        <p className="text-sm font-medium text-foreground">
+                            Đang kiểm tra phiên đăng nhập...
+                        </p>
+                    </div>
                 </div>
             </main>
         );

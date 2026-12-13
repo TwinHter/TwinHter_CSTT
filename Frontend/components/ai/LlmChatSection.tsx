@@ -1,15 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Loader2, RotateCcw, Code, Lightbulb } from "lucide-react";
+import {
+    Send,
+    Loader2,
+    RotateCcw,
+    Code,
+    Lightbulb,
+    Bot,
+    Clock,
+} from "lucide-react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Card } from "../ui/card";
+import {
+    InlineAlert,
+    SegmentedTabs,
+    StateMessage,
+    type SegmentedTabOption,
+} from "../common";
 import { useAnalyzeCode } from "../../hooks/useAiHelper";
 import type { GeminiResponse } from "../../lib/ai-types";
 import type { TaskType } from "../../lib/constants";
 
-// Thêm processingTimeMs vào interface Message
 interface Message {
     id: string;
     role: "user" | "assistant";
@@ -19,14 +32,29 @@ interface Message {
     processingTimeMs?: number;
 }
 
-// Định nghĩa các loại Task
+interface ChatErrorState {
+    message: string;
+    lastPrompt: string;
+}
+
+const TASK_TYPE_OPTIONS: SegmentedTabOption<TaskType>[] = [
+    {
+        value: "syntax_check_llm",
+        label: "Kiểm tra cú pháp",
+        icon: <Code className="h-3.5 w-3.5" />,
+    },
+    {
+        value: "task_solver_llm",
+        label: "Giải bài toán",
+        icon: <Lightbulb className="h-3.5 w-3.5" />,
+    },
+];
 
 export default function LlmChatSection() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
-
-    // Thêm state để quản lý Task Type hiện tại
+    const [errorState, setErrorState] = useState<ChatErrorState | null>(null);
     const [taskType, setTaskType] = useState<TaskType>("syntax_check_llm");
 
     const analyzeCodeMutation = useAnalyzeCode();
@@ -34,135 +62,135 @@ export default function LlmChatSection() {
     const handleNewConversation = () => {
         setMessages([]);
         setInput("");
+        setErrorState(null);
     };
 
-    const handleSendMessage = async () => {
-        if (!input.trim() || loading) return;
+    const sendPrompt = async (promptText: string, appendUserMessage: boolean) => {
+        const trimmed = promptText.trim();
+        if (!trimmed || loading) return;
+
         setLoading(true);
+        setErrorState(null);
 
-        const userMessage: Message = {
-            id: Date.now().toString(),
-            role: "user",
-            content: input,
-        };
-
-        setMessages((prev) => [...prev, userMessage]);
-        const userInput = input;
-        setInput("");
+        if (appendUserMessage) {
+            const userMessage: Message = {
+                id: Date.now().toString(),
+                role: "user",
+                content: trimmed,
+            };
+            setMessages((prev) => [...prev, userMessage]);
+            setInput("");
+        }
 
         try {
-            // Gửi kèm taskType trong Request
             const aiResponse: GeminiResponse =
                 await analyzeCodeMutation.mutateAsync({
-                    prompt: userInput,
-                    taskType: taskType,
-                    // Không gửi context như yêu cầu
+                    prompt: trimmed,
+                    taskType,
                 });
 
-            let assistantContent = "";
             if (
                 aiResponse.status === "Success" ||
                 aiResponse.status === "success"
             ) {
-                assistantContent =
-                    aiResponse.response || "Không có nội dung trả về.";
-            } else {
-                assistantContent = `Đã xảy ra lỗi: ${
-                    aiResponse.errorMessage || "Không rõ nguyên nhân"
-                }`;
-            }
-
-            const assistantMessage: Message = {
-                id: (Date.now() + 1).toString(),
-                role: "assistant",
-                content: assistantContent,
-                modelUsed: aiResponse.modelVersionUsed,
-                createdAt: aiResponse.timestamp, // Map từ timestamp của GeminiResponse
-                processingTimeMs: aiResponse.processingTimeMs, // Lấy thời gian xử lý
-            };
-
-            setMessages((prev) => [...prev, assistantMessage]);
-        } catch (error) {
-            console.error("Error communicating with AI:", error);
-            setMessages((prev) => [
-                ...prev,
-                {
+                const assistantMessage: Message = {
                     id: (Date.now() + 1).toString(),
                     role: "assistant",
-                    content: "Không thể kết nối đến máy chủ. Vui lòng thử lại.",
-                    createdAt: new Date().toISOString(),
-                },
-            ]);
+                    content:
+                        aiResponse.response || "Không có nội dung phản hồi.",
+                    modelUsed: aiResponse.modelVersionUsed,
+                    createdAt: aiResponse.timestamp,
+                    processingTimeMs: aiResponse.processingTimeMs,
+                };
+                setMessages((prev) => [...prev, assistantMessage]);
+            } else {
+                setErrorState({
+                    message:
+                        aiResponse.errorMessage ||
+                        "Yêu cầu không thành công. Vui lòng thử lại.",
+                    lastPrompt: trimmed,
+                });
+            }
+        } catch {
+            setErrorState({
+                message:
+                    "Không thể kết nối đến máy chủ AI. Vui lòng kiểm tra kết nối và thử lại.",
+                lastPrompt: trimmed,
+            });
         } finally {
             setLoading(false);
         }
     };
 
+    const handleSendMessage = () => {
+        void sendPrompt(input, true);
+    };
+
+    const handleRetry = () => {
+        if (!errorState) return;
+        void sendPrompt(errorState.lastPrompt, false);
+    };
+
     return (
-        <Card className="flex-1 flex flex-col p-5 overflow-hidden bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl h-[600px]">
-            {/* Header / Toolbar (Mới) */}
-            <div className="flex justify-between items-center pb-4 mb-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
-                <div className="flex gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setTaskType("syntax_check_llm")}
-                        className={`text-xs px-3 py-1 h-8 rounded-md transition-all ${
-                            taskType === "syntax_check_llm"
-                                ? "bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400 font-medium hover:bg-white dark:hover:bg-slate-900 hover:text-blue-700 dark:hover:text-blue-300"
-                                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                        }`}
-                    >
-                        <Code className="w-4 h-4 mr-1.5" />
-                        Syntax Check
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setTaskType("task_solver_llm")}
-                        className={`text-xs px-3 py-1 h-8 rounded-md transition-all ${
-                            taskType === "task_solver_llm"
-                                ? "bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400 font-medium hover:bg-white dark:hover:bg-slate-900 hover:text-blue-700 dark:hover:text-blue-300"
-                                : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                        }`}
-                    >
-                        <Lightbulb className="w-4 h-4 mr-1.5" />
-                        Task Solver
-                    </Button>
-                </div>
+        <Card className="flex min-h-[520px] flex-1 flex-col overflow-hidden p-4 sm:p-5">
+            {/* Header / Toolbar */}
+            <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+                <SegmentedTabs
+                    options={TASK_TYPE_OPTIONS}
+                    value={taskType}
+                    onChange={setTaskType}
+                    ariaLabel="Chọn chức năng hỏi đáp AI"
+                />
 
                 {messages.length > 0 && (
                     <Button
+                        type="button"
                         onClick={handleNewConversation}
                         variant="ghost"
                         size="sm"
-                        className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 h-8 text-xs"
+                        className="h-8 text-xs text-muted-foreground hover:text-foreground"
                     >
-                        <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Làm mới
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Cuộc trò chuyện mới
                     </Button>
                 )}
             </div>
 
+            {/* Error Alert Banner */}
+            {errorState && (
+                <InlineAlert
+                    variant="destructive"
+                    title="Gửi yêu cầu thất bại"
+                    message={errorState.message}
+                    actionLabel="Thử lại"
+                    onAction={handleRetry}
+                    onDismiss={() => setErrorState(null)}
+                    className="mb-4 shrink-0"
+                />
+            )}
+
             {/* Chat List */}
-            <div className="flex-1 overflow-y-auto mb-4 space-y-4 pr-2 scroll-smooth">
+            <div className="mb-4 min-h-0 flex-1 space-y-4 overflow-y-auto pr-1 scroll-smooth">
                 {messages.length === 0 ? (
-                    <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 dark:text-slate-400">
-                        <div className="bg-slate-100 dark:bg-slate-800 p-4 rounded-full mb-3">
-                            {taskType === "syntax_check_llm" ? (
-                                <Code className="w-6 h-6 text-blue-500" />
-                            ) : (
-                                <Lightbulb className="w-6 h-6 text-yellow-500" />
-                            )}
-                        </div>
-                        <p className="text-sm font-medium mb-1">
-                            {taskType === "syntax_check_llm"
-                                ? "Chế độ Kiểm tra Cú pháp"
-                                : "Chế độ Giải quyết Bài toán"}
-                        </p>
-                        <p className="text-xs max-w-[250px] text-slate-400">
-                            Nhập câu hỏi hoặc đoạn code của bạn để bắt đầu phân
-                            tích với LLM.
-                        </p>
+                    <div className="flex h-full items-center justify-center py-8">
+                        <StateMessage
+                            variant="empty"
+                            compact
+                            icon={
+                                taskType === "syntax_check_llm" ? (
+                                    <Code className="h-6 w-6 text-primary" />
+                                ) : (
+                                    <Lightbulb className="h-6 w-6 text-warning" />
+                                )
+                            }
+                            title={
+                                taskType === "syntax_check_llm"
+                                    ? "Chế độ kiểm tra cú pháp"
+                                    : "Chế độ giải bài toán"
+                            }
+                            description="Nhập đoạn mã nguồn hoặc câu hỏi thuật toán của bạn bên dưới để bắt đầu phân tích cùng trợ lý AI."
+                            className="w-full max-w-md border-none bg-transparent"
+                        />
                     </div>
                 ) : (
                     messages.map((message) => (
@@ -175,46 +203,47 @@ export default function LlmChatSection() {
                             }`}
                         >
                             <div
-                                className={`max-w-[85%] px-4 py-2.5 rounded-2xl shadow-sm text-sm whitespace-pre-wrap break-words leading-relaxed ${
+                                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words shadow-sm ${
                                     message.role === "user"
-                                        ? "bg-blue-600 text-white rounded-br-sm"
-                                        : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm border border-slate-200 dark:border-slate-800"
+                                        ? "rounded-br-sm bg-primary text-primary-foreground"
+                                        : "rounded-bl-sm border border-border bg-surface-subtle text-foreground"
                                 }`}
                             >
-                                {/* Nội dung tin nhắn */}
                                 <div>{message.content}</div>
 
-                                {/* Thông tin Metadata của Bot (Model & Time) */}
-                                {message.role === "assistant" && (
-                                    <div className="flex items-center gap-3 mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                                        {message.modelUsed && (
-                                            <span className="flex items-center gap-1">
-                                                🤖 {message.modelUsed}
-                                            </span>
-                                        )}
-                                        {message.processingTimeMs !==
-                                            undefined && (
-                                            <span className="flex items-center gap-1">
-                                                ⏱{" "}
-                                                {message.processingTimeMs.toFixed(
-                                                    2,
-                                                )}{" "}
-                                                ms
-                                            </span>
-                                        )}
-                                    </div>
-                                )}
+                                {message.role === "assistant" &&
+                                    (message.modelUsed ||
+                                        message.processingTimeMs !==
+                                            undefined) && (
+                                        <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-border/70 pt-2 text-[11px] font-medium text-muted-foreground">
+                                            {message.modelUsed && (
+                                                <span className="inline-flex items-center gap-1">
+                                                    <Bot className="h-3 w-3" />
+                                                    {message.modelUsed}
+                                                </span>
+                                            )}
+                                            {message.processingTimeMs !==
+                                                undefined && (
+                                                <span className="inline-flex items-center gap-1">
+                                                    <Clock className="h-3 w-3" />
+                                                    {message.processingTimeMs.toFixed(
+                                                        2,
+                                                    )}{" "}
+                                                    ms
+                                                </span>
+                                            )}
+                                        </div>
+                                    )}
                             </div>
                         </div>
                     ))
                 )}
 
-                {/* Loading Indicator */}
                 {loading && (
-                    <div className="flex justify-start animate-pulse">
-                        <div className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 px-4 py-3 rounded-2xl rounded-bl-sm border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-2">
-                            <Loader2 className="w-4 h-4 animate-spin text-blue-600 dark:text-blue-400" />
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <div className="flex justify-start">
+                        <div className="flex items-center gap-2 rounded-2xl rounded-bl-sm border border-border bg-surface-subtle px-4 py-3 text-foreground shadow-sm">
+                            <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Đang phân tích...
                             </span>
                         </div>
@@ -223,31 +252,35 @@ export default function LlmChatSection() {
             </div>
 
             {/* Input Area */}
-            <div className="flex gap-2 mt-auto pt-2 shrink-0">
+            <div className="mt-auto flex shrink-0 gap-2 pt-2">
                 <Input
                     placeholder={
                         taskType === "syntax_check_llm"
-                            ? "Nhập code cần kiểm tra..."
-                            : "Nhập bài toán cần giải quyết..."
+                            ? "Nhập đoạn mã nguồn cần kiểm tra..."
+                            : "Nhập đề bài hoặc câu hỏi thuật toán..."
                     }
+                    aria-label="Nội dung gửi tới trợ lý AI"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => {
-                        // Tránh gửi khi nhấn Shift + Enter (xuống dòng)
                         if (e.key === "Enter" && !e.shiftKey) {
                             e.preventDefault();
                             handleSendMessage();
                         }
                     }}
                     disabled={loading}
-                    className="flex-1 rounded-xl focus-visible:ring-blue-500 bg-slate-50 dark:bg-slate-950"
+                    className="h-10 flex-1 rounded-lg"
                 />
                 <Button
+                    type="button"
+                    variant="brand"
                     onClick={handleSendMessage}
                     disabled={loading || !input.trim()}
-                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4 shadow-sm"
+                    aria-label="Gửi tin nhắn"
+                    className="h-10 shrink-0 rounded-lg px-4"
                 >
-                    <Send className="w-4 h-4" />
+                    <Send className="h-4 w-4" />
+                    <span className="hidden sm:inline">Gửi</span>
                 </Button>
             </div>
         </Card>

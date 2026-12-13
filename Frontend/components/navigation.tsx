@@ -1,67 +1,127 @@
+import { BookOpen, CheckSquare, Cpu, Info } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { Book, CheckSquare, Cpu, Info } from "lucide-react";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from "../components/ui/dialog";
+import { cn } from "../lib/utils";
 
-type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
+export type PageType = "introduction" | "checklist" | "problems" | "ai-helper";
 
-interface NavigationProps {
+export interface NavigationProps {
     currentPage: string;
     setCurrentPage: (page: PageType) => void;
-    onToggleSidebar: () => void;
+    isSidebarOpen?: boolean;
+    isMobileMenuOpen?: boolean;
+    onCloseMobileMenu?: () => void;
+    onToggleSidebar?: () => void;
 }
+
+const NAV_ITEMS: Array<{
+    id: PageType;
+    label: string;
+    icon: typeof Info;
+}> = [
+    { id: "introduction", label: "Giới thiệu", icon: Info },
+    { id: "problems", label: "Bài tập", icon: BookOpen },
+    { id: "checklist", label: "Danh sách luyện tập", icon: CheckSquare },
+    { id: "ai-helper", label: "Trợ lý AI", icon: Cpu },
+];
 
 export default function Navigation({
     currentPage,
     setCurrentPage,
-    onToggleSidebar,
+    isSidebarOpen = true,
+    isMobileMenuOpen = false,
+    onCloseMobileMenu,
 }: NavigationProps) {
-    const navItems = [
-        { id: "introduction", label: "Giới thiệu", icon: Info },
-        { id: "checklist", label: "Checklist", icon: CheckSquare },
-        { id: "problems", label: "Bài tập", icon: Book },
-        { id: "ai-helper", label: "AI Helper", icon: Cpu },
-    ];
+    const handleSelect = (page: PageType) => {
+        setCurrentPage(page);
+        onCloseMobileMenu?.();
+    };
+
+    const renderNavList = () => (
+        <nav aria-label="Điều hướng chính" className="flex flex-col gap-1.5 p-3">
+            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+                const isActive = currentPage === id;
+                return (
+                    <Button
+                        key={id}
+                        type="button"
+                        onClick={() => handleSelect(id)}
+                        variant="ghost"
+                        aria-current={isActive ? "page" : undefined}
+                        className={cn(
+                            "group h-10 w-full justify-start gap-3 rounded-xl px-3.5 text-sm transition-colors",
+                            isActive
+                                ? "bg-primary font-semibold text-primary-foreground shadow-sm hover:bg-primary/95 hover:text-primary-foreground"
+                                : "font-medium text-muted-foreground hover:bg-surface-subtle hover:text-foreground"
+                        )}
+                    >
+                        <Icon
+                            aria-hidden="true"
+                            className={cn(
+                                "h-4 w-4 shrink-0 transition-colors",
+                                isActive
+                                    ? "text-primary-foreground"
+                                    : "text-muted-foreground group-hover:text-foreground"
+                            )}
+                        />
+                        <span className="truncate">{label}</span>
+                    </Button>
+                );
+            })}
+        </nav>
+    );
 
     return (
-        <aside className="w-64 h-screen bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-r border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between">
-            <div className="flex flex-col gap-2 p-4">
-                {navItems.map(({ id, label, icon: Icon }) => {
-                    const isActive = currentPage === id;
-                    return (
-                        <Button
-                            key={id}
-                            onClick={() => setCurrentPage(id as PageType)}
-                            variant="ghost"
-                            className={`flex items-center justify-start gap-3 px-4 py-2 rounded-xl transition-all duration-200 text-sm font-medium
-                                ${
-                                    isActive
-                                        ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md hover:shadow-lg"
-                                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
-                                }
-                            `}
-                        >
-                            <Icon
-                                className={`w-4 h-4 ${
-                                    isActive
-                                        ? "text-white"
-                                        : "text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-100"
-                                }`}
-                            />
-                            <span>{label}</span>
-                        </Button>
-                    );
-                })}
-            </div>
+        <>
+            {/* Desktop collapsible sidebar */}
+            <aside
+                aria-label="Thanh điều hướng"
+                className={cn(
+                    "hidden h-screen shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 md:flex",
+                    isSidebarOpen
+                        ? "w-64"
+                        : "w-0 overflow-hidden border-r-0"
+                )}
+            >
+                <div className="flex h-16 shrink-0 items-center border-b border-border px-4">
+                    <span className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Điều hướng
+                    </span>
+                </div>
+                <div className="flex-1 overflow-y-auto">{renderNavList()}</div>
+            </aside>
 
-            <div className="p-4">
-                <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 rounded-xl"
-                    onClick={onToggleSidebar}
-                >
-                    Ẩn sidebar
-                </Button>
-            </div>
-        </aside>
+            {/* Mobile drawer using Radix Dialog */}
+            <Dialog
+                open={isMobileMenuOpen}
+                onOpenChange={(open) => {
+                    if (!open) onCloseMobileMenu?.();
+                }}
+            >
+                <DialogContent className="left-0 top-0 flex h-full max-h-screen w-72 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-l-0 border-r border-border bg-card p-0 shadow-xl sm:max-w-72 md:hidden">
+                    <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-border px-4 pr-12">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-brand-accent text-primary-foreground shadow-sm">
+                            <BookOpen className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                            <DialogTitle className="truncate text-base font-bold tracking-tight text-foreground">
+                                TwinLearn
+                            </DialogTitle>
+                            <DialogDescription className="sr-only">
+                                Menu điều hướng các trang trong ứng dụng TwinLearn
+                            </DialogDescription>
+                        </div>
+                    </div>
+                    <div className="flex-1 overflow-y-auto">
+                        {renderNavList()}
+                    </div>
+                </DialogContent>
+            </Dialog>
+        </>
     );
 }

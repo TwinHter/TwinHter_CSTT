@@ -1,10 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, CheckCircle2, Circle, Trash2 } from "lucide-react";
+import { Plus, CheckCircle2, Circle, Trash2, ListChecks } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { Card } from "../components/ui/card";
+import {
+    Card,
+    CardHeader,
+    CardTitle,
+    CardContent,
+} from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
+import {
+    DifficultyBadge,
+    PageContainer,
+    PageHeader,
+    ProgressBar,
+    SegmentedTabs,
+    StateMessage,
+    type SegmentedTabOption,
+} from "./common";
 import AddChecklistModal from "./add-checklist-modal";
 import ProblemDetailModal from "./problem-detail-modal";
 import type { ChecklistItem, Problem } from "../lib/types";
@@ -14,32 +28,42 @@ import {
     useDeleteChecklistItem,
 } from "../hooks/useChecklist";
 
+type FilterMode = "all" | "completed" | "incomplete";
+
+const FILTER_OPTIONS: SegmentedTabOption<FilterMode>[] = [
+    { value: "all", label: "Tất cả" },
+    { value: "incomplete", label: "Chưa hoàn thành" },
+    { value: "completed", label: "Đã hoàn thành" },
+];
+
 export default function ChecklistPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [filterMode, setFilterMode] = useState<
-        "all" | "completed" | "incomplete"
-    >("all");
-    const [selectedProblem, setSelectedProblem] = useState<Problem | null>(
-        null,
-    );
+    const [filterMode, setFilterMode] = useState<FilterMode>("all");
+    const [selectedProblem, setSelectedProblem] = useState<Problem | null>(null);
+
     const updateChecklistItem = useUpdateChecklistItem();
     const deleteChecklistItem = useDeleteChecklistItem();
 
-    const { data: checklistData, isLoading } = useChecklist();
-    if (isLoading) return <div>Loading...</div>;
+    const {
+        data: checklistData,
+        isLoading,
+        isError,
+        refetch,
+    } = useChecklist();
 
-    const filteredItems = checklistData?.filter((item) => {
+    const items = checklistData ?? [];
+    const totalCount = items.length;
+    const completedCount = items.filter(
+        (item) => item.status === "Completed",
+    ).length;
+    const completionPercent =
+        totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+    const filteredItems = items.filter((item) => {
         if (filterMode === "completed") return item.status === "Completed";
         if (filterMode === "incomplete") return item.status !== "Completed";
         return true;
     });
-
-    const completedCount =
-        checklistData?.filter((item) => item.status === "Completed").length ||
-        0;
-    const completionPercent = checklistData
-        ? Math.round((completedCount / checklistData.length) * 100)
-        : 0;
 
     const toggleItem = (item: ChecklistItem) => {
         updateChecklistItem.mutate({
@@ -57,165 +81,255 @@ export default function ChecklistPage() {
     };
 
     return (
-        <div className="flex h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-white dark:to-slate-900 text-foreground">
-            {/* Main Content Area */}
-            <div className="flex-1 p-10 overflow-y-auto">
-                <div className="mb-10">
-                    <h2 className="text-3xl font-bold mb-2 text-blue-700 dark:text-blue-300">
-                        My Checklist
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                        Quản lý danh sách công việc luyện tập lập trình
-                    </p>
-                </div>
-
-                <Card className="p-6 shadow-lg border border-border/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-2xl transition-all duration-300 hover:shadow-xl">
-                    {/* Filter Buttons */}
-                    <div className="flex gap-3 mb-8">
-                        {[
-                            { mode: "all", label: "Tất cả" },
-                            { mode: "incomplete", label: "Chưa làm" },
-                            { mode: "completed", label: "Đã làm" },
-                        ].map((f) => (
-                            <button
-                                key={f.mode}
-                                onClick={() =>
-                                    setFilterMode(
-                                        f.mode as
-                                            | "all"
-                                            | "completed"
-                                            | "incomplete",
-                                    )
-                                }
-                                className={`px-4 py-2 rounded-lg font-medium text-sm transition-all border ${
-                                    filterMode === f.mode
-                                        ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                                        : "bg-white dark:bg-slate-900 text-foreground border-border hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400"
-                                }`}
-                            >
-                                {f.label}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* Checklist Items */}
-                    <div className="space-y-1 mb-8">
-                        {filteredItems && filteredItems.length > 0 ? (
-                            filteredItems.map((item, index) => (
-                                <div key={item.id}>
-                                    <div
-                                        className={`flex items-start gap-4 p-4 rounded-xl transition-all group ${
-                                            item.problemId
-                                                ? "cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-950/40"
-                                                : "hover:bg-secondary/40"
-                                        }`}
-                                        onClick={() => handleItemClick(item)}
-                                    >
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                toggleItem(item);
-                                            }}
-                                            className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 mt-1"
-                                        >
-                                            {item.status === "Completed" ? (
-                                                <CheckCircle2 className="w-6 h-6 text-blue-600 dark:text-blue-400 drop-shadow-sm" />
-                                            ) : (
-                                                <Circle className="w-6 h-6" />
-                                            )}
-                                        </button>
-
-                                        <div className="flex-1 min-w-0">
-                                            <div className="flex items-center gap-2 flex-wrap">
-                                                <span
-                                                    className={`text-sm ${
-                                                        item.status ===
-                                                        "Completed"
-                                                            ? "text-muted-foreground line-through"
-                                                            : "text-foreground font-medium"
-                                                    }`}
-                                                >
-                                                    {item.problem
-                                                        ? item.problem.title
-                                                        : item.description}
-                                                </span>
-                                                <Badge
-                                                    variant="outline"
-                                                    className={`text-xs rounded-full px-2 py-0.5 ${
-                                                        item.problemId
-                                                            ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800"
-                                                            : "bg-gray-100 text-gray-600 border-gray-300"
-                                                    }`}
-                                                >
-                                                    {item.problemId
-                                                        ? "Bài toán"
-                                                        : "Raw"}
-                                                </Badge>
-                                            </div>
-                                            {/* <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
-                                                {item.description ||
-                                                    item.problem?.description}
-                                            </p> */}
-                                        </div>
-
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                deleteItem(item.id);
-                                            }}
-                                            className="text-muted-foreground hover:text-red-500 transition-all opacity-0 group-hover:opacity-100 shrink-0"
-                                        >
-                                            <Trash2 className="w-4 h-4" />
-                                        </button>
-                                    </div>
-                                    {index < filteredItems.length - 1 && (
-                                        <div className="h-px bg-border mx-4 opacity-50" />
-                                    )}
-                                </div>
-                            ))
-                        ) : (
-                            <div className="py-10 text-center text-muted-foreground italic">
-                                {filterMode === "all"
-                                    ? "Chưa có nhiệm vụ nào. Hãy thêm một cái!"
-                                    : filterMode === "completed"
-                                      ? "Chưa hoàn thành nhiệm vụ nào."
-                                      : "Không có nhiệm vụ chưa làm."}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Add Button */}
+        <PageContainer>
+            <PageHeader
+                title="Danh sách luyện tập"
+                description="Quản lý lộ trình và theo dõi tiến độ hoàn thành các bài tập lập trình của bạn."
+                icon={<ListChecks className="h-5 w-5" />}
+                actions={
                     <Button
+                        type="button"
+                        variant="brand"
                         onClick={() => setIsModalOpen(true)}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm transition-all"
                     >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="h-4 w-4" />
                         Thêm nhiệm vụ mới
                     </Button>
-                </Card>
-            </div>
+                }
+            />
 
-            {/* Sidebar Progress */}
-            <div className="w-36 border-l border-border bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950 flex flex-col items-center justify-center p-4">
-                <div className="flex flex-col items-center gap-3 h-full justify-center">
-                    <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">
-                        {completionPercent}%
-                    </span>
-                    <div className="w-3 h-48 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden shadow-inner relative">
-                        <div
-                            className="absolute bottom-0 w-full bg-gradient-to-t from-blue-600 to-indigo-500 transition-all duration-500 rounded-full"
-                            style={{
-                                height: `${completionPercent}%`,
-                            }}
-                        />
-                    </div>
-                    <span className="text-xs text-muted-foreground text-center font-medium">
-                        {completedCount}/{checklistData?.length ?? 0}
-                    </span>
+            {isLoading ? (
+                <StateMessage
+                    variant="loading"
+                    title="Đang tải danh sách luyện tập..."
+                    description="Vui lòng chờ trong giây lát."
+                />
+            ) : isError ? (
+                <StateMessage
+                    variant="error"
+                    title="Không thể tải danh sách luyện tập"
+                    description="Đã xảy ra lỗi khi kết nối đến máy chủ. Vui lòng thử lại."
+                    actionLabel="Thử lại"
+                    onAction={() => {
+                        void refetch();
+                    }}
+                />
+            ) : (
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    {/* Main Checklist Card */}
+                    <Card className="lg:col-span-8">
+                        <CardHeader className="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <CardTitle className="text-lg font-bold tracking-tight text-foreground">
+                                    Nhiệm vụ của bạn
+                                </CardTitle>
+                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                    Hiển thị {filteredItems.length} / {totalCount}{" "}
+                                    nhiệm vụ
+                                </p>
+                            </div>
+
+                            {/* Filter Tabs */}
+                            <SegmentedTabs
+                                options={FILTER_OPTIONS}
+                                value={filterMode}
+                                onChange={setFilterMode}
+                                ariaLabel="Lọc danh sách luyện tập"
+                            />
+                        </CardHeader>
+
+                        <CardContent className="pt-5">
+                            {filteredItems.length > 0 ? (
+                                <div className="divide-y divide-border">
+                                    {filteredItems.map((item) => {
+                                        const isCompleted =
+                                            item.status === "Completed";
+                                        const hasProblem = Boolean(
+                                            item.problemId && item.problem,
+                                        );
+
+                                        return (
+                                            <div
+                                                key={item.id}
+                                                onClick={() =>
+                                                    handleItemClick(item)
+                                                }
+                                                className={`group flex items-start gap-3 py-3.5 first:pt-0 last:pb-0 sm:gap-4 ${
+                                                    hasProblem
+                                                        ? "cursor-pointer rounded-lg px-2 -mx-2 transition-colors hover:bg-accent/50"
+                                                        : "px-2 -mx-2"
+                                                }`}
+                                            >
+                                                <button
+                                                    type="button"
+                                                    disabled={
+                                                        updateChecklistItem.isPending
+                                                    }
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        toggleItem(item);
+                                                    }}
+                                                    aria-label={
+                                                        isCompleted
+                                                            ? "Đánh dấu chưa hoàn thành"
+                                                            : "Đánh dấu đã hoàn thành"
+                                                    }
+                                                    className="mt-0.5 shrink-0 rounded-full text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                                                >
+                                                    {isCompleted ? (
+                                                        <CheckCircle2 className="h-5 w-5 text-success" />
+                                                    ) : (
+                                                        <Circle className="h-5 w-5" />
+                                                    )}
+                                                </button>
+
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <span
+                                                            className={`text-sm break-words ${
+                                                                isCompleted
+                                                                    ? "text-muted-foreground line-through"
+                                                                    : "font-medium text-foreground"
+                                                            }`}
+                                                        >
+                                                            {item.problem
+                                                                ? item.problem
+                                                                      .title
+                                                                : item.description}
+                                                        </span>
+
+                                                        <Badge
+                                                            variant={
+                                                                item.problemId
+                                                                    ? "info"
+                                                                    : "neutral"
+                                                            }
+                                                        >
+                                                            {item.problemId
+                                                                ? "Bài toán"
+                                                                : "Tự tạo"}
+                                                        </Badge>
+
+                                                        {item.problem && (
+                                                            <DifficultyBadge
+                                                                difficulty={String(
+                                                                    item.problem
+                                                                        .difficulty,
+                                                                )}
+                                                            />
+                                                        )}
+                                                    </div>
+                                                </div>
+
+                                                <button
+                                                    type="button"
+                                                    disabled={
+                                                        deleteChecklistItem.isPending
+                                                    }
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        deleteItem(item.id);
+                                                    }}
+                                                    aria-label="Xóa nhiệm vụ"
+                                                    className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100"
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                </button>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            ) : (
+                                <StateMessage
+                                    variant="empty"
+                                    compact
+                                    title={
+                                        filterMode === "all"
+                                            ? "Chưa có nhiệm vụ nào"
+                                            : filterMode === "completed"
+                                              ? "Chưa hoàn thành nhiệm vụ nào"
+                                              : "Tuyệt vời! Không còn nhiệm vụ chưa làm"
+                                    }
+                                    description={
+                                        filterMode === "all"
+                                            ? "Hãy thêm bài tập hoặc mục tiêu học tập đầu tiên để bắt đầu theo dõi."
+                                            : "Chuyển bộ lọc hoặc thêm nhiệm vụ mới để tiếp tục luyện tập."
+                                    }
+                                    actionLabel={
+                                        filterMode === "all"
+                                            ? "Thêm nhiệm vụ mới"
+                                            : "Xem tất cả"
+                                    }
+                                    onAction={() => {
+                                        if (filterMode === "all") {
+                                            setIsModalOpen(true);
+                                        } else {
+                                            setFilterMode("all");
+                                        }
+                                    }}
+                                />
+                            )}
+                        </CardContent>
+                    </Card>
+
+                    {/* Progress Summary Card */}
+                    <Card className="h-fit lg:col-span-4">
+                        <CardHeader className="pb-4">
+                            <CardTitle className="text-lg font-bold tracking-tight text-foreground">
+                                Tiến độ hoàn thành
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="flex items-baseline justify-between">
+                                <span className="text-3xl font-bold tracking-tight text-foreground">
+                                    {completionPercent}%
+                                </span>
+                                <Badge
+                                    variant={
+                                        completionPercent === 100 &&
+                                        totalCount > 0
+                                            ? "success"
+                                            : "info"
+                                    }
+                                >
+                                    {completedCount}/{totalCount} hoàn thành
+                                </Badge>
+                            </div>
+
+                            <ProgressBar
+                                value={completionPercent}
+                                label="Tiến độ hoàn thành"
+                                showPercent
+                                variant={
+                                    completionPercent === 100
+                                        ? "success"
+                                        : "primary"
+                                }
+                            />
+
+                            <div className="grid grid-cols-2 gap-3 pt-2">
+                                <div className="rounded-lg border border-border bg-surface-subtle p-3">
+                                    <p className="text-xs text-muted-foreground">
+                                        Đã hoàn thành
+                                    </p>
+                                    <p className="mt-1 text-lg font-bold text-success">
+                                        {completedCount}
+                                    </p>
+                                </div>
+                                <div className="rounded-lg border border-border bg-surface-subtle p-3">
+                                    <p className="text-xs text-muted-foreground">
+                                        Còn lại
+                                    </p>
+                                    <p className="mt-1 text-lg font-bold text-foreground">
+                                        {totalCount - completedCount}
+                                    </p>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
                 </div>
-            </div>
+            )}
 
-            {/* Modals */}
             <AddChecklistModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
@@ -226,6 +340,6 @@ export default function ChecklistPage() {
                     onClose={() => setSelectedProblem(null)}
                 />
             )}
-        </div>
+        </PageContainer>
     );
 }
