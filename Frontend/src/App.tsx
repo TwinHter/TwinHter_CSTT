@@ -22,7 +22,7 @@ function AuthenticatedApp() {
     const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
 
     return (
-        <main className="flex h-screen bg-gradient-to-br from-slate-50 to-white text-foreground overflow-hidden">
+        <main className="flex h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-white dark:to-slate-900 text-foreground overflow-hidden">
             {/* Sidebar */}
             <AnimatePresence initial={false}>
                 {sidebarOpen && (
@@ -55,7 +55,7 @@ function AuthenticatedApp() {
                     onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
                 />
 
-                <div className="flex-1 overflow-auto p-6 bg-white/50 backdrop-blur-md">
+                <div className="flex-1 overflow-auto p-6 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md">
                     <AnimatePresence mode="wait">
                         {currentPage === "introduction" && (
                             <motion.div

@@ -11,7 +11,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
-var builder = WebApplication.CreateBuilder(args);
+// Database commands run before API service registration, CORS, migration and seed.
+var isDatabaseCommand = args.Length > 0 && args[0] == "db";
+var builder = WebApplication.CreateBuilder(isDatabaseCommand ? Array.Empty<string>() : args);
+if (isDatabaseCommand)
+{
+    Environment.ExitCode = await Api.Deployment.DatabaseCommands.RunAsync(builder.Configuration, args[1..]);
+    return;
+}
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -169,6 +176,7 @@ if (!isHttpOnlyContainer)
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Liveness endpoint used by Docker deployment health checks.
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.MapControllers();

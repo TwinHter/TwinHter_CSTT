@@ -57,11 +57,11 @@ export default function ChecklistPage() {
     };
 
     return (
-        <div className="flex h-screen bg-gradient-to-br from-slate-50 to-white text-foreground">
+        <div className="flex h-screen bg-gradient-to-br from-slate-50 dark:from-slate-950 to-white dark:to-slate-900 text-foreground">
             {/* Main Content Area */}
             <div className="flex-1 p-10 overflow-y-auto">
                 <div className="mb-10">
-                    <h2 className="text-3xl font-bold mb-2 text-blue-700">
+                    <h2 className="text-3xl font-bold mb-2 text-blue-700 dark:text-blue-300">
                         My Checklist
                     </h2>
                     <p className="text-muted-foreground text-sm">
@@ -69,7 +69,7 @@ export default function ChecklistPage() {
                     </p>
                 </div>
 
-                <Card className="p-6 shadow-lg border border-border/60 bg-white/80 backdrop-blur-sm rounded-2xl transition-all duration-300 hover:shadow-xl">
+                <Card className="p-6 shadow-lg border border-border/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-2xl transition-all duration-300 hover:shadow-xl">
                     {/* Filter Buttons */}
                     <div className="flex gap-3 mb-8">
                         {[
@@ -90,7 +90,7 @@ export default function ChecklistPage() {
                                 className={`px-4 py-2 rounded-lg font-medium text-sm transition-all border ${
                                     filterMode === f.mode
                                         ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                                        : "bg-white text-foreground border-border hover:bg-blue-50 hover:border-blue-400"
+                                        : "bg-white dark:bg-slate-900 text-foreground border-border hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:border-blue-400"
                                 }`}
                             >
                                 {f.label}
@@ -106,7 +106,7 @@ export default function ChecklistPage() {
                                     <div
                                         className={`flex items-start gap-4 p-4 rounded-xl transition-all group ${
                                             item.problemId
-                                                ? "cursor-pointer hover:bg-blue-50"
+                                                ? "cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-950/40"
                                                 : "hover:bg-secondary/40"
                                         }`}
                                         onClick={() => handleItemClick(item)}
@@ -116,10 +116,10 @@ export default function ChecklistPage() {
                                                 e.stopPropagation();
                                                 toggleItem(item);
                                             }}
-                                            className="text-muted-foreground hover:text-blue-600 transition-colors shrink-0 mt-1"
+                                            className="text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 mt-1"
                                         >
                                             {item.status === "Completed" ? (
-                                                <CheckCircle2 className="w-6 h-6 text-blue-600 drop-shadow-sm" />
+                                                <CheckCircle2 className="w-6 h-6 text-blue-600 dark:text-blue-400 drop-shadow-sm" />
                                             ) : (
                                                 <Circle className="w-6 h-6" />
                                             )}
@@ -143,7 +143,7 @@ export default function ChecklistPage() {
                                                     variant="outline"
                                                     className={`text-xs rounded-full px-2 py-0.5 ${
                                                         item.problemId
-                                                            ? "bg-blue-100 text-blue-700 border-blue-200"
+                                                            ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800"
                                                             : "bg-gray-100 text-gray-600 border-gray-300"
                                                     }`}
                                                 >
@@ -187,7 +187,7 @@ export default function ChecklistPage() {
                     {/* Add Button */}
                     <Button
                         onClick={() => setIsModalOpen(true)}
-                        className="w-full bg-blue-600 hover:bg-blue-700 gap-2 shadow-sm transition-all"
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm transition-all"
                     >
                         <Plus className="w-4 h-4" />
                         Thêm nhiệm vụ mới
@@ -196,12 +196,12 @@ export default function ChecklistPage() {
             </div>
 
             {/* Sidebar Progress */}
-            <div className="w-36 border-l border-border bg-gradient-to-b from-white to-slate-100 flex flex-col items-center justify-center p-4">
+            <div className="w-36 border-l border-border bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950 flex flex-col items-center justify-center p-4">
                 <div className="flex flex-col items-center gap-3 h-full justify-center">
-                    <span className="text-sm font-semibold text-blue-700">
+                    <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">
                         {completionPercent}%
                     </span>
-                    <div className="w-3 h-48 bg-slate-200 rounded-full overflow-hidden shadow-inner relative">
+                    <div className="w-3 h-48 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden shadow-inner relative">
                         <div
                             className="absolute bottom-0 w-full bg-gradient-to-t from-blue-600 to-indigo-500 transition-all duration-500 rounded-full"
                             style={{

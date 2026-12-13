@@ -11,12 +11,12 @@ case "$subject" in
     ;;
 esac
 
-# Check max length (<= 50 characters)
+# Check max length (<= 80 characters)
 char_len="$(printf '%s' "$subject" | wc -m | tr -d ' ')"
-if [ "$char_len" -gt 50 ]; then
-  echo "ERROR: Commit subject is too long ($char_len/50 chars)." >&2
+if [ "$char_len" -gt 80 ]; then
+  echo "ERROR: Commit subject is too long ($char_len/80 chars)." >&2
   echo "  Subject: $subject" >&2
-  echo "  Keep the first line <= 50 characters (put extra details in the body after a blank line)." >&2
+  echo "  Keep the first line <= 80 characters (put extra details in the body after a blank line)." >&2
   exit 1
 fi
 

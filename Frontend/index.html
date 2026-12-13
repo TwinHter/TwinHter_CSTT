@@ -7,21 +7,17 @@
         <title>TwinLearn</title>
         <script>
             (function () {
+                let stored;
                 try {
-                    const theme = localStorage.getItem("theme");
-                    if (
-                        theme === "dark" ||
-                        (!theme &&
-                            window.matchMedia("(prefers-color-scheme: dark)")
-                                .matches)
-                    ) {
-                        document.documentElement.classList.add("dark");
-                    } else {
-                        document.documentElement.classList.remove("dark");
-                    }
-                } catch (e) {
-                    /* ignore */
-                }
+                    stored = localStorage.getItem("theme");
+                } catch { /* ignore storage access error */ }
+                const theme = stored === "light" || stored === "dark"
+                    ? stored
+                    : window.matchMedia("(prefers-color-scheme: dark)").matches
+                        ? "dark"
+                        : "light";
+                document.documentElement.classList.toggle("dark", theme === "dark");
+                document.documentElement.style.colorScheme = theme;
             })();
         </script>
     </head>

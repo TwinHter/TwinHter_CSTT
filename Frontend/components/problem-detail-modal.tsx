@@ -64,7 +64,7 @@ export default function ProblemDetailModal({
                                 </Button>
                                 <Button
                                     onClick={confirmViewSolution}
-                                    className="bg-blue-600 hover:bg-blue-700 shadow-md"
+                                    className="bg-blue-600 hover:bg-blue-700 text-white shadow-md"
                                 >
                                     Xem giải pháp
                                 </Button>
@@ -122,7 +122,7 @@ export default function ProblemDetailModal({
                                 <div className="bg-slate-100 dark:bg-slate-900 rounded-lg p-6 flex items-center justify-center min-h-24 border border-dashed border-slate-300 dark:border-slate-700">
                                     <Button
                                         onClick={handleViewSolution}
-                                        className="bg-blue-600 hover:bg-blue-700 shadow-md"
+                                        className="bg-blue-600 hover:bg-blue-700 text-white shadow-md"
                                     >
                                         Xem giải pháp
                                     </Button>
@@ -161,7 +161,7 @@ export default function ProblemDetailModal({
                     {problem.link && (
                         <Button
                             onClick={() => window.open(problem.link, "_blank")}
-                            className="gap-2 bg-blue-600 hover:bg-blue-700 shadow-md"
+                            className="gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-md"
                         >
                             <ExternalLink className="w-4 h-4" />
                             Xem bài toán

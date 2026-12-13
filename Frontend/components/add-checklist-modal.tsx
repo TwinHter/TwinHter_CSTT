@@ -119,7 +119,7 @@ export default function AddChecklistModal({
                                 </Button>
                                 <Button
                                     onClick={handleAddRaw}
-                                    className="rounded-lg bg-blue-600 hover:bg-blue-700 gap-2 shadow-sm"
+                                    className="rounded-lg bg-blue-600 hover:bg-blue-700 text-white gap-2 shadow-sm"
                                     disabled={!rawText.trim()}
                                 >
                                     <Plus className="w-4 h-4" />

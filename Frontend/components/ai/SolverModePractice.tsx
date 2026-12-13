@@ -61,8 +61,8 @@ export default function SolverModePractice({
             <div className="flex-1 flex flex-col min-w-0">
                 <div className="p-5 h-full flex flex-col">
                     {/* TOOLBAR */}
-                    <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
-                        <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                    <div className="flex justify-between items-center mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                             <Puzzle className="w-5 h-5 text-orange-500" /> Quy
                             trình thiết kế của bạn
                         </h3>
@@ -71,7 +71,7 @@ export default function SolverModePractice({
                                 size="sm"
                                 variant="ghost"
                                 onClick={onReset}
-                                className="text-slate-500 hover:text-slate-700"
+                                className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                             >
                                 <RotateCcw className="w-4 h-4 mr-1" /> Làm lại
                             </Button>
@@ -119,18 +119,18 @@ export default function SolverModePractice({
                         <div
                             className={`mb-4 p-3 rounded-lg text-sm border flex items-start gap-3 shadow-sm ${
                                 isSuccess
-                                    ? "bg-green-50 border-green-200 text-green-800"
+                                    ? "bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 text-green-800 dark:text-green-200"
                                     : isError
-                                      ? "bg-red-50 border-red-200 text-red-800"
-                                      : "bg-amber-50 border-amber-200 text-amber-800"
+                                      ? "bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-200"
+                                      : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200"
                             }`}
                         >
                             {isSuccess ? (
-                                <CheckCircle2 className="w-5 h-5 shrink-0 text-green-600" />
+                                <CheckCircle2 className="w-5 h-5 shrink-0 text-green-600 dark:text-green-400" />
                             ) : isError ? (
-                                <XCircle className="w-5 h-5 shrink-0 text-red-600" />
+                                <XCircle className="w-5 h-5 shrink-0 text-red-600 dark:text-red-400" />
                             ) : (
-                                <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600" />
+                                <AlertTriangle className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />
                             )}
                             <div>
                                 <strong className="block mb-1">
@@ -154,10 +154,10 @@ export default function SolverModePractice({
                     <div
                         className={`flex-1 rounded-xl border-2 p-4 overflow-auto space-y-2 custom-scrollbar transition-colors ${
                             isSuccess
-                                ? "bg-green-50/40 border-green-300 border-solid"
+                                ? "bg-green-50/40 dark:bg-green-950/40 border-green-300 dark:border-green-700 border-solid"
                                 : isError
-                                  ? "bg-red-50/30 border-red-200 border-dashed"
-                                  : "bg-slate-50/50 border-slate-300 border-dashed"
+                                  ? "bg-red-50/30 dark:bg-red-950/30 border-red-200 dark:border-red-800 border-dashed"
+                                  : "bg-slate-50/50 dark:bg-slate-950/50 border-slate-300 dark:border-slate-700 border-dashed"
                         }`}
                     >
                         {userPipeline.length === 0 && (
@@ -173,13 +173,13 @@ export default function SolverModePractice({
                         {userPipeline.map((step, idx) => (
                             <div
                                 key={idx}
-                                className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 shadow-sm group bg-white hover:border-blue-300 transition-all"
+                                className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm group bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 transition-all"
                             >
-                                <span className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold bg-slate-100 text-slate-500">
+                                <span className="w-6 h-6 rounded flex items-center justify-center text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                     {idx + 1}
                                 </span>
                                 <div className="flex-1">
-                                    <div className="text-sm font-medium text-slate-700">
+                                    <div className="text-sm font-medium text-slate-700 dark:text-slate-200">
                                         {step.label}
                                     </div>
                                 </div>
@@ -190,7 +190,7 @@ export default function SolverModePractice({
                                         );
                                         if (!isSuccess) onReset(); // Reset khi chỉnh sửa
                                     }}
-                                    className="text-slate-300 hover:text-red-500 hover:bg-red-50 p-1.5 rounded transition-all opacity-0 group-hover:opacity-100"
+                                    className="text-slate-300 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 p-1.5 rounded transition-all opacity-0 group-hover:opacity-100"
                                     title="Xóa bước này"
                                 >
                                     <Trash2 className="w-4 h-4" />
@@ -202,14 +202,14 @@ export default function SolverModePractice({
             </div>
 
             {/* --- RIGHT: STEPS LIBRARY --- */}
-            <div className="w-80 bg-white rounded-xl border border-slate-200 flex flex-col overflow-hidden shrink-0 shadow-sm">
+            <div className="w-80 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shrink-0 shadow-sm">
                 {/* Header & Search */}
-                <div className="p-3 border-b border-slate-100 bg-slate-50">
+                <div className="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                     <div className="flex justify-between items-center mb-2">
-                        <span className="font-semibold text-sm text-slate-700">
+                        <span className="font-semibold text-sm text-slate-700 dark:text-slate-200">
                             Thư viện Steps
                         </span>
-                        <span className="text-xs bg-slate-200 px-2 py-0.5 rounded-full text-slate-600 font-mono">
+                        <span className="text-xs bg-slate-200 dark:bg-slate-700 px-2 py-0.5 rounded-full text-slate-600 dark:text-slate-300 font-mono">
                             {filteredSteps.length}
                         </span>
                     </div>
@@ -218,14 +218,14 @@ export default function SolverModePractice({
                         <input
                             type="text"
                             placeholder="Tìm kiếm step..."
-                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded border border-slate-200 outline-none focus:border-blue-400 transition-all"
+                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded border border-slate-200 dark:border-slate-800 bg-background outline-none focus:border-blue-400 dark:focus:border-blue-400 transition-all"
                             value={stepSearchTerm}
                             onChange={(e) => setStepSearchTerm(e.target.value)}
                         />
                         {stepSearchTerm && (
                             <button
                                 onClick={() => setStepSearchTerm("")}
-                                className="absolute right-2 top-2 text-slate-400 hover:text-slate-600"
+                                className="absolute right-2 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
                             >
                                 <X className="w-3 h-3" />
                             </button>
@@ -234,7 +234,7 @@ export default function SolverModePractice({
                 </div>
 
                 {/* List Steps */}
-                <div className="flex-1 overflow-auto p-2 space-y-2 custom-scrollbar bg-slate-50/30">
+                <div className="flex-1 overflow-auto p-2 space-y-2 custom-scrollbar bg-slate-50/30 dark:bg-slate-950/30">
                     {filteredSteps.length > 0 ? (
                         filteredSteps.map((step) => (
                             <button
@@ -244,15 +244,15 @@ export default function SolverModePractice({
                                     if (aiResult?.status !== "Success")
                                         onReset();
                                 }}
-                                className="w-full text-left p-3 bg-white border border-slate-200 rounded-lg shadow-sm hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all group active:scale-[0.98]"
+                                className="w-full text-left p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm hover:border-blue-400 dark:hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all group active:scale-[0.98]"
                             >
                                 <div className="flex justify-between items-start">
-                                    <span className="font-semibold text-xs text-slate-700 group-hover:text-blue-700 block mb-1">
+                                    <span className="font-semibold text-xs text-slate-700 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 block mb-1">
                                         {step.label}
                                     </span>
-                                    <Plus className="w-3 h-3 text-slate-300 group-hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                    <Plus className="w-3 h-3 text-slate-300 dark:text-slate-500 group-hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </div>
-                                <span className="text-[10px] text-slate-400 font-mono bg-slate-50 px-1 rounded inline-block">
+                                <span className="text-[10px] text-slate-400 font-mono bg-slate-50 dark:bg-slate-950 px-1 rounded inline-block">
                                     {step.id}
                                 </span>
                             </button>

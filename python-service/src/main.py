@@ -1,10 +1,10 @@
 import logging
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
-from db.db import create_db_and_tables, seed_data, engine
+from db.db import engine
 from routes import router as ai_router
 from sqlalchemy.orm import sessionmaker
 from cache import KbCache
@@ -18,13 +18,6 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("🚀 Server is starting up...")
-    try:
-        create_db_and_tables()
-        seed_data()
-        logger.info("✅ Database initialized successfully.")
-    except Exception as e:
-        logger.error(f"❌ Database init failed: {e}")
-        
     session_factory = sessionmaker(
         engine, expire_on_commit=False
     )
@@ -33,13 +26,10 @@ async def lifespan(app: FastAPI):
         with session_factory() as session:
             KbCache.initialize(session)
         logger.info("✅ KB Cache initialized successfully.")
-    except Exception as e:
-        logger.exception("❌ Database init failed")
-        raise
-
-    yield
-    
-    logger.info("🛑 Server is shutting down...")
+        yield
+    finally:
+        KbCache.reset()
+        logger.info("🛑 Server is shutting down...")
 
 app = FastAPI(
     title="CSTT Solver API",
@@ -65,6 +55,15 @@ async def root():
         "service": "CSTT Solver API"
     }
 
+# Liveness endpoint.
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+# Readiness endpoint used by Docker deployment health checks.
+@app.get("/ready")
+async def ready():
+    if not KbCache.is_ready():
+        raise HTTPException(status_code=503, detail="Knowledge base is not ready")
+    return {"status": "ready"}
