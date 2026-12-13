@@ -34,5 +34,31 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Username)
             .IsUnique();
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.RefreshTokenHash);
+
+        modelBuilder.Entity<Checklist>()
+            .HasIndex(c => new { c.UserId, c.ProblemId })
+            .IsUnique();
+
+        modelBuilder.Entity<Checklist>()
+            .HasOne(c => c.Problem)
+            .WithMany()
+            .HasForeignKey(c => c.ProblemId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<Topic>()
+            .HasIndex(t => t.Name);
+
+        modelBuilder.Entity<Problem>()
+            .HasIndex(p => p.Title);
+
+        modelBuilder.Entity<Problem>()
+            .HasIndex(p => p.Difficulty);
     }
 }

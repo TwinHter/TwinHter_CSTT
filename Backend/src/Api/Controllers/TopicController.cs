@@ -1,4 +1,5 @@
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,6 +11,7 @@ public class TopicController(TopicService topicService) : ControllerBase
 {
     // GET: api/topic
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> GetAllTopics()
     {
         var topics = await topicService.GetTopicsAsync();

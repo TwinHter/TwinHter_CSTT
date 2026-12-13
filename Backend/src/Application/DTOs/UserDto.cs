@@ -6,9 +6,12 @@ namespace Application.DTOs;
 public class UserDto
 {
     public int Id { get; set; }
-    public UserRole Role { get; set; }
     [Required]
     public required string Username { get; set; }
+    [Required]
+    [EmailAddress]
+    public required string Email { get; set; }
+    public UserRole Role { get; set; }
 }
 
 public class LoginResultDto

@@ -1,10 +1,15 @@
+using System.Text;
+using Application.Constants;
+using Application.Interfaces;
 using Application.Mappings;
 using Application.Services;
-using Infrastructure.Services;
-using Application.Interfaces;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
+using Infrastructure.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
 // Database commands run before API service registration, CORS, migration and seed.
 var isDatabaseCommand = args.Length > 0 && args[0] == "db";
@@ -22,7 +27,32 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
     });
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Enter JWT Bearer token."
+    });
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 // Configure PostgreSQL Database
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -42,12 +72,45 @@ builder.Services.AddHttpClient<IGeminiService, GeminiService_v2>();
 builder.Services.AddHttpClient<IKbService, KbService_v2>();
 builder.Services.AddHttpClient<IMetadataRepository, MetadataRepository>();
 
+builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
+builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
+
+builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProblemService>();
 builder.Services.AddScoped<TopicService>();
 builder.Services.AddScoped<ChecklistService>();
 builder.Services.AddScoped<HistoryService>();
 builder.Services.AddScoped<AiService>();
 builder.Services.AddScoped<MetadataService>();
+
+var jwtSection = builder.Configuration.GetSection("Jwt");
+var jwtSecret = jwtSection["Secret"];
+if (string.IsNullOrWhiteSpace(jwtSecret) || jwtSecret.Length < 32)
+{
+    throw new InvalidOperationException(ErrorCodes.ConfigJwtSecretInvalid);
+}
+
+var jwtIssuers = JwtTokenService.ResolveConfigList(jwtSection, "Issuers", "TwinLearn");
+var jwtAudiences = JwtTokenService.ResolveConfigList(jwtSection, "Audiences", "TwinLearn.Client");
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuers = jwtIssuers,
+            ValidAudiences = jwtAudiences,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
+            ClockSkew = TimeSpan.FromMinutes(1)
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 var corsAllowedOriginsRaw = builder.Configuration["Cors:AllowedOrigins"];
 var allowedOrigins = corsAllowedOriginsRaw?
@@ -109,6 +172,9 @@ if (!isHttpOnlyContainer)
 {
     app.UseHttpsRedirection();
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Liveness endpoint used by Docker deployment health checks.
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));

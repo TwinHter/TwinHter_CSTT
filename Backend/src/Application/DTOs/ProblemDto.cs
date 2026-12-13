@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Application.DTOs;
 using Core.Enums;
@@ -20,25 +21,49 @@ public class ProblemDto
 }
 public class CreateProblemDto
 {
+    [Required]
+    [StringLength(200, MinimumLength = 1)]
     public required string Title { get; set; }
-    public int Difficulty { get; set; }
-    public string? Description { get; set; }
-    public string? Link { get; set; }
-    [JsonConverter(typeof(JsonStringEnumConverter))]
 
+    [Range(0, 5000)]
+    public int Difficulty { get; set; }
+
+    [StringLength(5000)]
+    public string? Description { get; set; }
+
+    [Url]
+    [StringLength(500)]
+    public string? Link { get; set; }
+
+    [EnumDataType(typeof(ProblemSource))]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public ProblemSource Source { get; set; }
+
+    [StringLength(20000)]
     public string? SolutionCode { get; set; }
 
     public ICollection<int> TopicIds { get; set; } = new List<int>();
 }
 public class UpdateProblemDto
 {
+    [StringLength(200, MinimumLength = 1)]
     public string? Title { get; set; }
+
+    [Range(0, 5000)]
     public int Difficulty { get; set; }
+
+    [StringLength(5000)]
     public string? Description { get; set; }
+
+    [Url]
+    [StringLength(500)]
     public string? Link { get; set; }
+
+    [EnumDataType(typeof(ProblemSource))]
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public ProblemSource Source { get; set; }
+
+    [StringLength(20000)]
     public string? SolutionCode { get; set; }
 
     public ICollection<int> TopicIds { get; set; } = new List<int>();

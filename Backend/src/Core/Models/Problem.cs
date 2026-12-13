@@ -16,6 +16,8 @@ public class Problem
     public string? Link { get; set; }
 
     public ProblemSource Source { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation property for many-to-many relationship with Topic
     public ICollection<ProblemTopic> ProblemTopics { get; set; } = new List<ProblemTopic>();

@@ -15,11 +15,29 @@ def require_env(key: str) -> str:
 
 
 def get_database_url() -> URL:
+    db_host = require_env("DB_HOST")
+    db_sslmode = os.getenv("DB_SSLMODE", "").strip()
+    query: dict[str, str] = {}
+
+    if db_host.startswith("/"):
+        query["host"] = db_host
+        return URL.create(
+            "postgresql+psycopg2",
+            username=require_env("DB_USER"),
+            password=require_env("DB_PASSWORD"),
+            database=require_env("DB_NAME"),
+            query=query,
+        )
+
+    if db_sslmode:
+        query["sslmode"] = db_sslmode
+
     return URL.create(
         "postgresql+psycopg2",
         username=require_env("DB_USER"),
         password=require_env("DB_PASSWORD"),
-        host=require_env("DB_HOST"),
+        host=db_host,
         port=int(os.getenv("DB_PORT", "5432")),
         database=require_env("DB_NAME"),
+        query=query or None,
     )
