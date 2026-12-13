@@ -16,6 +16,8 @@ public class AuthServiceTests
 {
     private readonly Mock<IUnitOfWork> _uowMock = new();
     private readonly Mock<IUserRepository> _userRepoMock = new();
+    private readonly Mock<IProblemRepository> _problemRepoMock = new();
+    private readonly Mock<IChecklistRepository> _checklistRepoMock = new();
     private readonly Mock<IPasswordHasher> _hasherMock = new();
     private readonly Mock<IJwtTokenService> _jwtMock = new();
     private readonly IMapper _mapper;
@@ -24,7 +26,13 @@ public class AuthServiceTests
     public AuthServiceTests()
     {
         _uowMock.SetupGet(u => u.Users).Returns(_userRepoMock.Object);
+        _uowMock.SetupGet(u => u.Problems).Returns(_problemRepoMock.Object);
+        _uowMock.SetupGet(u => u.Checklists).Returns(_checklistRepoMock.Object);
         _uowMock.Setup(u => u.SaveChangesAsync()).ReturnsAsync(1);
+        _problemRepoMock.Setup(r => r.GetProblemsByNameAsync(It.IsAny<string>()))
+            .ReturnsAsync(Array.Empty<Problem>());
+        _checklistRepoMock.Setup(r => r.AddAsync(It.IsAny<Checklist>()))
+            .Returns(Task.CompletedTask);
         _jwtMock.SetupGet(j => j.RefreshTokenExpirationDays).Returns(7);
 
         var config = new MapperConfiguration(cfg => cfg.AddProfile<MappingProfiles>());
@@ -53,6 +61,16 @@ public class AuthServiceTests
         _jwtMock.Setup(j => j.GenerateAccessToken(It.IsAny<User>()))
             .Returns(("access-jwt", expectedExpiry));
 
+        _problemRepoMock.Setup(r => r.GetProblemsByNameAsync("Đảo ngược mảng"))
+            .ReturnsAsync(new[] { new Problem { Id = 1, Title = "Đảo ngược mảng" } });
+        _problemRepoMock.Setup(r => r.GetProblemsByNameAsync("Kiểm tra chuỗi Palindrome"))
+            .ReturnsAsync(new[] { new Problem { Id = 5, Title = "Kiểm tra chuỗi Palindrome" } });
+
+        var addedChecklists = new List<Checklist>();
+        _checklistRepoMock.Setup(r => r.AddAsync(It.IsAny<Checklist>()))
+            .Callback<Checklist>(c => addedChecklists.Add(c))
+            .Returns(Task.CompletedTask);
+
         User? addedUser = null;
         _userRepoMock.Setup(r => r.AddAsync(It.IsAny<User>()))
             .Callback<User>(u =>
@@ -75,6 +93,50 @@ public class AuthServiceTests
         Assert.Equal("hashed-pw", addedUser!.PasswordHash);
         Assert.Equal("hashed-refresh", addedUser.RefreshTokenHash);
         Assert.True(addedUser.RefreshTokenExpiry > DateTime.UtcNow.AddDays(6));
+
+        Assert.Equal(4, addedChecklists.Count);
+        Assert.All(addedChecklists, c => Assert.Equal(42, c.UserId));
+        Assert.Contains(addedChecklists, c => c.ProblemId == 1 && c.Description == null && c.Status == ChecklistStatus.NotCompleted);
+        Assert.Contains(addedChecklists, c => c.ProblemId == 5 && c.Description == null && c.Status == ChecklistStatus.Completed);
+        Assert.Contains(addedChecklists, c => c.ProblemId == null && c.Description == "Đọc lại lý thuyết về Quy hoạch động" && c.Status == ChecklistStatus.NotCompleted);
+        Assert.Contains(addedChecklists, c => c.ProblemId == null && c.Description == "Làm 5 bài tập về Sắp xếp trên LeetCode" && c.Status == ChecklistStatus.Completed);
+    }
+
+    [Fact]
+    public async Task RegisterAsync_MissingStarterProblems_StillSeedsDescriptionOnlyStarterChecklists()
+    {
+        var dto = new RegisterRequestDto
+        {
+            Username = "newbie",
+            Email = "newbie@example.com",
+            Password = "Password123!"
+        };
+
+        _userRepoMock.Setup(r => r.GetByUsernameAsync("newbie")).ReturnsAsync((User?)null);
+        _userRepoMock.Setup(r => r.GetByEmailAsync("newbie@example.com")).ReturnsAsync((User?)null);
+        _hasherMock.Setup(h => h.Hash("Password123!")).Returns("hashed-pw");
+        _jwtMock.Setup(j => j.GenerateRefreshToken()).Returns("raw-refresh");
+        _jwtMock.Setup(j => j.HashToken("raw-refresh")).Returns("hashed-refresh");
+        _jwtMock.Setup(j => j.GenerateAccessToken(It.IsAny<User>()))
+            .Returns(("access-jwt", DateTime.UtcNow.AddMinutes(60)));
+        _userRepoMock.Setup(r => r.AddAsync(It.IsAny<User>()))
+            .Callback<User>(u => u.Id = 99)
+            .Returns(Task.CompletedTask);
+
+        var addedChecklists = new List<Checklist>();
+        _checklistRepoMock.Setup(r => r.AddAsync(It.IsAny<Checklist>()))
+            .Callback<Checklist>(c => addedChecklists.Add(c))
+            .Returns(Task.CompletedTask);
+
+        var result = await _service.RegisterAsync(dto);
+
+        Assert.Equal(99, result.User.Id);
+        Assert.Equal(2, addedChecklists.Count);
+        Assert.All(addedChecklists, c =>
+        {
+            Assert.Equal(99, c.UserId);
+            Assert.Null(c.ProblemId);
+        });
     }
 
     [Fact]

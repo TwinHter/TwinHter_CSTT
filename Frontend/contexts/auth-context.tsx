@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         let cancelled = false;
 
         apiClient
-            .get<AuthUser>("/api/auth/me")
+            .get<AuthUser>("/auth/me")
             .then((res) => {
                 if (cancelled) return;
                 setUser(res.data);
@@ -98,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const login = useCallback(
         async (payload: LoginPayload) => {
             const response = await apiClient.post<AuthResponse>(
-                "/api/auth/login",
+                "/auth/login",
                 payload
             );
             setAuthSession(response.data);
@@ -112,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const register = useCallback(
         async (payload: RegisterPayload) => {
             const response = await apiClient.post<AuthResponse>(
-                "/api/auth/register",
+                "/auth/register",
                 payload
             );
             setAuthSession(response.data);
@@ -126,7 +126,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const logout = useCallback(async () => {
         if (getAccessToken()) {
             try {
-                await apiClient.post("/api/auth/logout");
+                await apiClient.post("/auth/logout");
             } catch {
                 // Best-effort server logout
             }

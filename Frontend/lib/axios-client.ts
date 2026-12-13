@@ -22,10 +22,10 @@ if (!API_BASE_URL) {
 const NORMALIZED_BASE_URL = API_BASE_URL.replace(/\/+$/, "");
 
 const AUTH_SKIP_REFRESH_PATHS = [
-    "/api/auth/login",
-    "/api/auth/register",
-    "/api/auth/refresh",
-    "/api/auth/logout",
+    "/auth/login",
+    "/auth/register",
+    "/auth/refresh",
+    "/auth/logout",
 ];
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
@@ -67,7 +67,7 @@ async function refreshAccessToken(): Promise<AuthResponse> {
     }
 
     const response = await axios.post<AuthResponse>(
-        `${NORMALIZED_BASE_URL}/api/auth/refresh`,
+        `${NORMALIZED_BASE_URL}/auth/refresh`,
         { refreshToken },
         {
             headers: {
