@@ -39,17 +39,15 @@ public class JwtTokenService : IJwtTokenService
 
     public static string[] ResolveConfigList(IConfigurationSection section, string key, string defaultValue)
     {
-        var arrayValues = section.GetSection(key).Get<string[]>();
-        if (arrayValues is { Length: > 0 })
+        var arrayValues = section.GetSection(key)
+            .GetChildren()
+            .Select(child => child.Value)
+            .Where(v => !string.IsNullOrWhiteSpace(v))
+            .Select(v => v!.Trim())
+            .ToArray();
+        if (arrayValues.Length > 0)
         {
-            var cleaned = arrayValues
-                .Where(v => !string.IsNullOrWhiteSpace(v))
-                .Select(v => v.Trim())
-                .ToArray();
-            if (cleaned.Length > 0)
-            {
-                return cleaned;
-            }
+            return arrayValues;
         }
 
         var csvValues = section[key]?
