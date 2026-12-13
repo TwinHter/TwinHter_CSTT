@@ -1,0 +1,77 @@
+name: CD Frontend GCP Dev
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'Frontend/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: frontend-dev
+      url: https://twinlearn-gcp.web.app
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: |
+          test -n "$VITE_API_BASE_URL"
+          npm run build
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15.39.0
+
+      - name: Authenticate to GCP
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Deploy Hosting
+        env:
+          DEPLOY_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          test -n "$DEPLOY_PROJECT_ID"
+          firebase deploy --only hosting --project "$DEPLOY_PROJECT_ID" \
+            --non-interactive --message "GitHub $GITHUB_SHA run $GITHUB_RUN_ID"
+
+      - name: Check website response
+        run: |
+          curl --fail --silent --show-error --retry 3 \
+            --connect-timeout 10 --max-time 30 \
+            --output /dev/null https://twinlearn-gcp.web.app/
